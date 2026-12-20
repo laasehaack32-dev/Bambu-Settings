@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from . import export as exp
+from . import profiles as prof
 from . import site
 import shutil
 
@@ -82,15 +83,15 @@ def print_detail(s: dict) -> None:
         print(f"{dim('Materialien:')} {', '.join(s['materials'])}")
     print(f"{dim('Tags:')} {cyan(' '.join('#' + t for t in s.get('tags', [])))}")
     print()
-    print(textwrap.fill(s["summary"], width))
+    print(textwrap.fill(s["summary"], width, break_on_hyphens=False))
     print()
     print(bold("Warum es hilft"))
     for para in s["explanation"].strip().split("\n\n"):
-        print(textwrap.fill(" ".join(para.split()), width))
+        print(textwrap.fill(" ".join(para.split()), width, break_on_hyphens=False))
         print()
     if s.get("tradeoffs"):
         print(bold("Nachteile"))
-        print(textwrap.fill(" ".join(s["tradeoffs"].split()), width))
+        print(textwrap.fill(" ".join(s["tradeoffs"].split()), width, break_on_hyphens=False))
         print()
     preset = s.get("preset") or {}
     if preset.get("values"):
@@ -160,17 +161,20 @@ def cmd_validate(args) -> int:
     cat = load_catalog()
     if SUGGESTIONS_DIR.exists():
         cat.problems.extend(load_catalog(SUGGESTIONS_DIR).problems)
+    profiles, profile_problems = prof.load_profiles(cat)
+    cat.problems.extend(profile_problems)
     for p in cat.problems:
         print(red(str(p)) if p.level == "error" else yellow(str(p)))
     n_err, n_warn = len(cat.errors), len(cat.warnings)
     failed = n_err > 0 or (args.strict and n_warn > 0)
-    summary = f"{len(cat.settings)} Settings, {n_err} Fehler, {n_warn} Warnung(en)"
+    summary = f"{len(cat.settings)} Settings, {len(profiles)} Profil(e), {n_err} Fehler, {n_warn} Warnung(en)"
     print(red(summary) if failed else green(summary))
     return 1 if failed else 0
 
 
 def cmd_build(args) -> int:
     cat = load_catalog()
+    cat.problems.extend(prof.load_profiles(cat)[1])
     if cat.errors:
         for p in cat.errors:
             print(red(str(p)), file=sys.stderr)
@@ -275,6 +279,181 @@ def cmd_adopt(args) -> int:
         shutil.copyfile(src, dst)
         print(green("hinzugefügt: ") + dst.relative_to(REPO_ROOT).as_posix() + dim("  (anpassen nach Wunsch)"))
     print(dim("Danach ausführen: bambu-settings build"))
+    return 0
+
+
+# --------------------------------------------------------------------------- profiles
+
+
+def _load_profile(cat, pid: str):
+    profiles, _ = prof.load_profiles(cat)
+    for p in profiles:
+        if p["id"] == pid:
+            return p
+    print(red(f"Kein Profil mit der ID '{pid}'. Siehe: bambu-settings profile list"), file=sys.stderr)
+    return None
+
+
+def cmd_profile_list(args) -> int:
+    cat = load_catalog()
+    profiles, _ = prof.load_profiles(cat)
+    if not profiles:
+        print(yellow("Noch keine Profile. Anlegen mit: bambu-settings profile new  oder  profile import <datei>"))
+        return 0
+    for p in profiles:
+        values, _ = prof.resolved_values(p, cat)
+        tags = " ".join("#" + t for t in p.get("tags") or [])
+        print(f"{bold(p['name'])}  {dim('(' + p['id'] + ')')}")
+        print(f"  {' '.join(p['description'].split())[:110]}")
+        print(f"  {len(p.get('settings') or [])} Katalog-Settings, {len(values)} Keys gesamt  {cyan(tags)}")
+        print()
+    return 0
+
+
+def cmd_profile_show(args) -> int:
+    cat = load_catalog()
+    p = _load_profile(cat, args.id)
+    if not p:
+        return 1
+    values, origin = prof.resolved_values(p, cat)
+    print(bold(p["name"]) + dim(f"   ({p['id']})"))
+    print(f"{dim('Basis-Preset:')} {p.get('base_preset') or exp.DEFAULT_BASE_PRESET}")
+    if p.get("tags"):
+        print(f"{dim('Tags:')} {cyan(' '.join('#' + t for t in p['tags']))}")
+    print()
+    print(textwrap.fill(" ".join(p["description"].split()), 88, break_on_hyphens=False))
+    print()
+    if p.get("settings"):
+        print(bold("Settings aus dem Katalog"))
+        for sid in p["settings"]:
+            s = cat.by_id(sid)
+            print(f"  - {s['title']}: {green(s['recommended'])}" if s else red(f"  - {sid} (fehlt im Katalog)"))
+        print()
+    print(bold("Bambu-Studio-Keys im Preset"))
+    for k in sorted(values):
+        v = values[k]
+        shown = v if not isinstance(v, list) else "[" + ", ".join(v) + "]"
+        print(f"  {k} = {shown}  {dim('(' + origin.get(k, '') + ')')}")
+    if p.get("notes"):
+        print()
+        print(bold("Notizen"))
+        print(textwrap.fill(" ".join(p["notes"].split()), 88, break_on_hyphens=False))
+    return 0
+
+
+def cmd_profile_export(args) -> int:
+    cat = load_catalog()
+    p = _load_profile(cat, args.id)
+    if not p:
+        return 1
+    try:
+        preset = prof.build_profile_preset(p, cat)
+    except exp.ExportConflict as exc:
+        print(red(f"Konflikt: {exc}"), file=sys.stderr)
+        return 1
+    out = Path(args.output) if args.output else REPO_ROOT / "exports" / (_slug(p["name"]) + ".json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(exp.dumps(preset))
+    print(green(f"Gespeichert: {out}"))
+    print(dim("In Bambu Studio importieren: File > Import > Import Configs..."))
+    return 0
+
+
+def _write_profile(p: dict) -> Path:
+    path = prof.PROFILES_DIR / f"{p['id']}.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(prof.format_profile(p))
+    return path
+
+
+def cmd_profile_new(args) -> int:
+    cat = load_catalog()
+    existing = {p["id"] for p in prof.load_profiles(cat)[0]}
+    print(bold("Neues Profil anlegen") + dim("  (z. B. 'Vase', 'Figur', 'Funktionsteil PETG')"))
+    name = _ask("Name des Presets in Bambu Studio", "Vase @H2D")
+    pid = _ask("ID", _slug(name.split("@")[0]))
+    if not ID_RE.match(pid) or pid in existing:
+        print(red(f"Ungültige oder schon vergebene ID '{pid}'."), file=sys.stderr)
+        return 1
+    description = _ask("Beschreibung: wofür ist das Profil, was hat sich bewährt? (Deutsch)")
+    base = _ask("Basis-Preset", exp.DEFAULT_BASE_PRESET)
+    tags = _ask("Tags, mit Komma getrennt (optional)", required=False)
+    print()
+    for s in cat.settings:
+        print(f"  {cyan(s['id'])}: {s['title']} = {s['recommended']}")
+    chosen = _ask("Settings aus dem Katalog übernehmen (IDs mit Komma, optional)", required=False)
+    ids = [x.strip() for x in chosen.split(",") if x.strip()]
+    unknown = [i for i in ids if not cat.by_id(i)]
+    if unknown:
+        print(red("Nicht im Katalog: " + ", ".join(unknown)), file=sys.stderr)
+        return 1
+    overrides: dict = {}
+    print(dim("Eigene Werte: Bambu-Studio-Key und Wert, z. B. 'spiral_mode=1'. Leer lassen zum Beenden."))
+    while True:
+        kv = _ask("Key=Wert", required=False)
+        if not kv:
+            break
+        if "=" not in kv:
+            print(yellow("  Format: key=wert"))
+            continue
+        k, v = (x.strip() for x in kv.split("=", 1))
+        overrides[k] = v
+    p = {
+        "id": pid, "name": name, "description": description, "base_preset": base,
+        "tags": [x.strip() for x in tags.split(",") if x.strip()], "settings": ids,
+        "overrides": overrides, "updated": date.today().isoformat(),
+    }
+    path = _write_profile(p)
+    print(green(f"\nAngelegt: {path.relative_to(REPO_ROOT).as_posix()}"))
+    print(dim("Danach ausführen: bambu-settings build"))
+    return 0
+
+
+def cmd_profile_import(args) -> int:
+    cat = load_catalog()
+    src = Path(args.file).expanduser()
+    if not src.exists():
+        print(red(f"Datei nicht gefunden: {src}"), file=sys.stderr)
+        return 1
+    try:
+        presets = prof.read_bambu_presets(src)
+    except (ValueError, OSError) as exc:
+        print(red(f"Konnte die Datei nicht lesen: {exc}"), file=sys.stderr)
+        return 1
+    if not presets:
+        print(red("In der Datei wurde kein Prozess-Preset gefunden."), file=sys.stderr)
+        return 1
+    if len(presets) > 1 and not args.pick:
+        print(bold("Die Datei enthält mehrere Prozess-Presets:"))
+        for i, (fname, data) in enumerate(presets, 1):
+            print(f"  {i:>2}. {data.get('name') or fname}")
+        if not sys.stdin.isatty():
+            print(yellow("Wähle eins mit --pick NAME."), file=sys.stderr)
+            return 1
+        choice = _ask("Nummer des Presets, das du als Profil speichern willst")
+        if not choice.isdigit() or not 1 <= int(choice) <= len(presets):
+            print(red("Ungültige Auswahl."), file=sys.stderr)
+            return 1
+        presets = [presets[int(choice) - 1]]
+    if args.pick:
+        presets = [x for x in presets if (x[1].get("name") or x[0]) == args.pick]
+        if not presets:
+            print(red(f"Kein Preset namens '{args.pick}' in der Datei."), file=sys.stderr)
+            return 1
+    _, data = presets[0]
+    name = args.name or str(data.get("name") or src.stem)
+    pid = args.id or _slug(name.split("@")[0])
+    existing = {p["id"] for p in prof.load_profiles(cat)[0]}
+    if pid in existing and not args.force:
+        print(red(f"Profil '{pid}' gibt es schon. Andere ID mit --id oder überschreiben mit --force."), file=sys.stderr)
+        return 1
+    p = prof.profile_from_bambu_preset(data, pid, name, args.description or "")
+    p["updated"] = date.today().isoformat()
+    path = _write_profile(p)
+    print(green(f"Importiert: {path.relative_to(REPO_ROOT).as_posix()} ({len(p['overrides'])} geänderte Keys, Basis '{p['base_preset']}')"))
+    print(dim("Tipp: Beschreibung und Tags in der Datei ergänzen, dann: bambu-settings build"))
     return 0
 
 
@@ -391,6 +570,28 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("adopt", help="copy suggestions into your catalog")
     s.add_argument("ids", nargs="+")
     s.set_defaults(func=cmd_adopt)
+
+    s = sub.add_parser("profile", help="Profilbibliothek: Profile anlegen, importieren, exportieren")
+    psub = s.add_subparsers(dest="profile_command", required=True)
+    ps = psub.add_parser("list", help="alle Profile auflisten")
+    ps.set_defaults(func=cmd_profile_list)
+    ps = psub.add_parser("show", help="ein Profil im Detail")
+    ps.add_argument("id")
+    ps.set_defaults(func=cmd_profile_show)
+    ps = psub.add_parser("new", help="neues Profil anlegen (fragt nach)")
+    ps.set_defaults(func=cmd_profile_new)
+    ps = psub.add_parser("import", help="Profil aus einem Bambu-Studio-Preset (.json oder .zip) anlegen")
+    ps.add_argument("file")
+    ps.add_argument("--id")
+    ps.add_argument("--name", help="Preset-Name (Standard: Name aus der Datei)")
+    ps.add_argument("--description")
+    ps.add_argument("--pick", help="welches Preset, wenn die Datei mehrere enthält")
+    ps.add_argument("--force", action="store_true", help="vorhandenes Profil überschreiben")
+    ps.set_defaults(func=cmd_profile_import)
+    ps = psub.add_parser("export", help="Profil als Bambu-Studio-Preset (.json) speichern")
+    ps.add_argument("id")
+    ps.add_argument("-o", "--output")
+    ps.set_defaults(func=cmd_profile_export)
 
     s = sub.add_parser("validate", help="check all setting files")
     s.add_argument("--strict", action="store_true", help="treat warnings as errors")
