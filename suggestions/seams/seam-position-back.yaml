@@ -1,35 +1,39 @@
 id: seam-position-back
-title: Seam position
+title: "Seam position"
 category: seams
-summary: Put the seam where you will not see it, usually on the back of the model.
-recommended: "Back (display parts) / Aligned (everything else)"
+summary: "Lege die Naht dorthin, wo man sie nicht sieht, meistens auf die Rückseite des Modells."
+recommended: "Back (Deko-Teile) / Aligned (alles andere)"
 bambu_default: "Aligned"
 location: "Process > Quality > Seam > Seam position"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, seam, beginner]
 explanation: |
-  Every closed wall loop has to start and end somewhere, and that point leaves a
-  small bump or notch: the seam. Bambu Studio offers four strategies:
+  Jede geschlossene Wandschleife muss irgendwo anfangen und enden. An dieser
+  Stelle entsteht eine kleine Erhebung oder Kerbe: die Naht. Bambu Studio bietet
+  vier Varianten:
 
-  Aligned stacks the seams on top of each other in one straight vertical line, so
-  the seam is visible but tidy. Back does the same but always places the line on
-  the side of the model facing the back of the plate, which is perfect for figures
-  and display parts that have a "front". Nearest picks the closest point (fast but
-  scatters the seam), and Random spreads seams all over the surface, which hides
-  the line but gives a slightly rough, "zitty" texture.
+  Aligned legt die Nähte übereinander in eine gerade senkrechte Linie. Die Naht
+  ist sichtbar, aber ordentlich. Back macht dasselbe, legt die Linie aber immer
+  auf die Seite, die zur Rückseite der Druckplatte zeigt. Das ist ideal für
+  Figuren und Deko-Teile mit einer "Vorderseite". Nearest nimmt den
+  nächstgelegenen Punkt (schnell, aber die Naht ist verstreut), und Random
+  verteilt die Nähte über die ganze Oberfläche. Dann sieht man keine Linie, aber
+  die Oberfläche wird leicht rau und pickelig.
 
-  For the cleanest look, use Back and rotate the part on the plate so its back
-  faces the rear. For full control you can also paint the seam with the seam
-  painting tool on a sharp edge or in a corner, where it is nearly invisible.
+  Für den saubersten Look: Back wählen und das Teil so auf der Platte drehen, dass
+  seine Rückseite nach hinten zeigt. Für volle Kontrolle kannst du die Naht auch
+  mit dem Seam-Painting-Werkzeug auf eine scharfe Kante oder in eine Ecke malen,
+  dort ist sie kaum zu sehen.
 tradeoffs: |
-  Back and Aligned make the seam a visible line instead of hiding it; Random
-  hides the line but roughens the whole surface. Seams on sharp corners are much
-  less visible than seams on smooth round surfaces (see scarf joint seam).
+  Bei Back und Aligned ist die Naht eine sichtbare Linie statt versteckt; Random
+  versteckt die Linie, macht aber die ganze Oberfläche rauer. Nähte an scharfen
+  Ecken sieht man viel weniger als auf glatten runden Flächen (siehe Scarf joint
+  seam).
 preset:
   type: process
   values:
-    seam_position: back
+    seam_position: "back"
 sources:
   - title: "Bambu Lab Wiki: Seam"
     url: "https://wiki.bambulab.com/en/software/bambu-studio/Seam"

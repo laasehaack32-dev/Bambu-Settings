@@ -1,7 +1,7 @@
 id: top-surface-monotonic-line
-title: Top surface pattern
+title: "Top surface pattern"
 category: surfaces
-summary: Monotonic line lays every top line in the same direction, so tops reflect light evenly.
+summary: "Monotonic line legt jede obere Linie in dieselbe Richtung, dadurch reflektieren Oberseiten das Licht gleichmäßig."
 recommended: "Monotonic line"
 bambu_default: "Monotonic line"
 location: "Process > Strength > Top/bottom shells > Top surface pattern"
@@ -9,20 +9,22 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, top-surface, default, beginner]
 explanation: |
-  With a plain rectilinear (zig-zag) pattern, neighbouring top lines are printed
-  in alternating directions and in a jumping order, so some lines overlap their
-  neighbours differently. Under light this shows as a patchy, uneven sheen.
+  Beim einfachen Rectilinear-Muster (Zickzack) werden benachbarte obere Linien in
+  wechselnder Richtung und in springender Reihenfolge gedruckt. Manche Linien
+  überlappen ihre Nachbarn deshalb unterschiedlich. Im Licht sieht man das als
+  fleckigen, ungleichmäßigen Glanz.
 
-  Monotonic patterns always print lines next to each other in one sweep, so every
-  line is laid against its neighbour the same way. The top looks uniform and
-  matte or glossy everywhere. Monotonic line is already the Bambu default; keep
-  it, and pair it with ironing for the smoothest result.
+  Monotone Muster drucken nebeneinanderliegende Linien immer in einem Zug, sodass
+  jede Linie gleich an ihre Nachbarin gelegt wird. Die Oberseite sieht überall
+  gleich matt oder glänzend aus. Monotonic line ist bereits der Bambu-Standard.
+  Behalte es und kombiniere es mit Ironing für das glatteste Ergebnis.
 tradeoffs: |
-  Slightly more travel than rectilinear; the difference in print time is tiny.
+  Etwas mehr Fahrwege als Rectilinear; der Unterschied in der Druckzeit ist
+  winzig.
 preset:
   type: process
   values:
-    top_surface_pattern: monotonicline
+    top_surface_pattern: "monotonicline"
 sources:
   - title: "Bambu Lab Wiki: Fill patterns"
     url: "https://wiki.bambulab.com/en/software/bambu-studio/fill-patterns"

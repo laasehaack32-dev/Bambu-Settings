@@ -35,9 +35,22 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("unknown category", text)
         self.assertIn("lower-case", text)
 
-    def test_validator_flags_german_text(self):
-        problems = validate_setting({"summary": "Schöner drucken"}, "x.yaml", [], {})
-        self.assertTrue(any("non-English" in p.message for p in problems))
+    def test_german_explanations_allowed_english_names_expected(self):
+        problems = validate_setting(
+            {"title": "Nahtposition", "summary": "Schöner drucken", "explanation": "Übergänge glätten"},
+            "x.yaml", [], {},
+        )
+        texts = [p.message for p in problems if "umlaut" in p.message]
+        self.assertEqual(len(texts), 0)
+        problems = validate_setting({"title": "Nahtpositiön"}, "x.yaml", [], {})
+        self.assertTrue(any("English Bambu Studio wording" in p.message for p in problems))
+
+    def test_format_setting_roundtrip(self):
+        import yaml
+        from bambu_settings.catalog import format_setting
+        for s in load_catalog(SUGGESTIONS_DIR).settings:
+            data = {k: v for k, v in s.items() if not k.startswith("_")}
+            self.assertEqual(yaml.safe_load(format_setting(data)), data)
 
 
 class ExportTests(unittest.TestCase):

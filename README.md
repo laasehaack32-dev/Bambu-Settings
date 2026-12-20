@@ -1,123 +1,139 @@
-# Bambu H2D Settings Catalog
+# Bambu H2D Settings-Katalog
 
-A personal, searchable catalog of **Bambu Studio slicer settings** for the
-**Bambu Lab H2D**, focused on cleaner, better-looking prints. **You decide what
-goes in:** every setting you document is a small English YAML file with your
-value, where to find it in Bambu Studio, an explanation, trade-offs, tags and
-sources.
+Dein persönlicher, durchsuchbarer Katalog für **Bambu-Studio-Einstellungen**
+am **Bambu Lab H2D**, damit deine Drucke sauberer werden. **Du entscheidest,
+was hineinkommt.**
 
-- `settings/` is **your catalog**. It starts with a single example file
-  (`settings/stringing/avoid-crossing-walls.yaml`) that you can edit or delete.
-- `suggestions/` holds optional, researched settings. They are **not** part of
-  your catalog or the web app. Browse them with `bambu-settings suggestions`
-  and copy the ones you want with `bambu-settings adopt <id>`.
+- **Englisch** bleibt alles, was du im Slicer siehst: Name des Settings, Wert und
+  Menüpfad (z. B. `Process > Quality > Seam > Seam position`). So findest du es in
+  Bambu Studio sofort wieder.
+- **Deutsch** sind die Erklärungen: Kurzbeschreibung, warum es hilft, Nachteile.
 
-From those files the tooling builds:
+Daraus entstehen:
 
-- 🌐 **An interactive web app** (`docs/index.html`): search, category and tag
-  filters, material filter, dark/light mode, detail panels, and a preset
-  builder. Hosted on GitHub Pages, and it also works offline by simply opening
-  the file.
-- 🧩 **Bambu Studio process presets** (`.json`): pick settings and import them
-  via *File → Import → Import Configs…*
-- 🖥️ **A command line tool** to add, search, validate and export settings, on
-  macOS, Windows and Linux.
+- 🌐 **Eine interaktive Web-App** (`docs/index.html`): Suche, Kategorien,
+  Schlagworte, Materialfilter, Dark Mode und ein Preset-Baukasten. Läuft auf
+  GitHub Pages und auch offline, wenn du die Datei einfach doppelklickst.
+- 🧩 **Bambu-Studio-Presets** (`.json`): Settings auswählen, Datei herunterladen,
+  in Bambu Studio über *File → Import → Import Configs…* importieren.
+- 🖥️ **Ein Kommandozeilen-Tool** zum Anlegen, Suchen, Prüfen und Exportieren,
+  für Mac und Windows.
 
-## Quick start
+## Ordner
 
-Requires Python 3.9+.
+| Ordner | Inhalt |
+| --- | --- |
+| `settings/` | **Dein Katalog.** Startet mit einem einzigen Beispiel (`settings/stringing/avoid-crossing-walls.yaml`), das du ändern oder löschen kannst. |
+| `suggestions/` | Optionale, recherchierte Vorschläge. **Nicht** in deinem Katalog und nicht in der Web-App, bis du sie übernimmst. |
+| `docs/` | Die erzeugte Web-App. Nicht von Hand bearbeiten. |
+| `bambu_settings/` | Das Python-Tool. |
+
+## Einrichtung (einmalig, Mac und Windows)
+
+1. **Python** installieren (3.9 oder neuer): <https://www.python.org/downloads/>.
+   Unter Windows beim Installieren „Add python.exe to PATH“ anhaken.
+2. **GitHub Desktop** installieren: <https://desktop.github.com/>. Damit holst du
+   das Repo auf deinen Rechner und lädst Änderungen hoch, ganz ohne Git-Befehle.
+3. In GitHub Desktop: *File → Clone repository* → `bambu-settings` auswählen.
+4. Im Repo-Ordner ein Terminal öffnen (GitHub Desktop: *Repository → Open in
+   Terminal* bzw. *Open in Command Prompt*) und einmal ausführen:
+
+   ```bash
+   python -m pip install -e .
+   ```
+
+   Unter Windows ggf. `py` statt `python`. Danach gibt es den Befehl `bambu-settings`.
+   Ohne Installation geht immer auch `python -m bambu_settings <befehl>`.
+
+## Ein Setting hinzufügen
 
 ```bash
-git clone https://github.com/laasehaack32-dev/bambu-settings.git
-cd bambu-settings
-python -m pip install -e .        # Windows: py -m pip install -e .
+bambu-settings add
 ```
 
-That installs the `bambu-settings` command. Without installing you can always
-use `python -m bambu_settings <command>` instead (`py -m bambu_settings` on Windows).
+Das Tool fragt nacheinander: Name (englisch, wie im Slicer), empfohlener Wert,
+Menüpfad, Kurzbeschreibung und Erklärung (deutsch), Tags. Dann:
 
-| Command | What it does |
+```bash
+bambu-settings build
+```
+
+Anschließend in GitHub Desktop eine kurze Beschreibung eintippen, **Commit to
+main** und **Push origin** klicken. Die Web-App aktualisiert sich danach von selbst.
+
+Einen Vorschlag übernehmen statt selbst schreiben:
+
+```bash
+bambu-settings suggestions          # Vorschläge ansehen
+bambu-settings adopt scarf-joint-seam
+bambu-settings build
+```
+
+## Alle Befehle
+
+| Befehl | Was er macht |
 | --- | --- |
-| `bambu-settings open` | Open the web app in your browser |
-| `bambu-settings list` | List all settings |
-| `bambu-settings search seam` | Full-text search |
-| `bambu-settings search -t stringing -m PETG` | Filter by tag(s) and material |
-| `bambu-settings show scarf-joint-seam` | Show one setting in detail |
-| `bambu-settings tags` | List tags and how often they are used |
-| `bambu-settings add` | Add a new setting (asks questions, writes the YAML) |
-| `bambu-settings suggestions` | Browse optional researched settings |
-| `bambu-settings adopt scarf-joint-seam` | Copy a suggestion into your catalog |
-| `bambu-settings validate` | Check every file |
-| `bambu-settings build` | Regenerate the web app in `docs/` |
-| `bambu-settings export scarf-joint-seam avoid-crossing-walls` | Build a preset from settings |
-| `bambu-settings export -t surface-quality -n "Show piece @H2D"` | Build a preset from a tag |
+| `bambu-settings open` | Web-App im Browser öffnen |
+| `bambu-settings list` | Alle Settings auflisten |
+| `bambu-settings search naht` | Volltextsuche |
+| `bambu-settings search -t stringing -m PETG` | Nach Tags und Material filtern |
+| `bambu-settings show avoid-crossing-walls` | Ein Setting im Detail |
+| `bambu-settings tags` | Alle Tags und wie oft sie vorkommen |
+| `bambu-settings add` | Neues Setting anlegen (Fragen, schreibt die YAML-Datei) |
+| `bambu-settings suggestions` | Vorschläge durchsehen |
+| `bambu-settings adopt <id>` | Vorschlag in den Katalog übernehmen |
+| `bambu-settings validate` | Alle Dateien prüfen |
+| `bambu-settings build` | Web-App in `docs/` neu erzeugen |
+| `bambu-settings export <id> <id>` | Preset aus Settings bauen |
+| `bambu-settings export -t surface-quality -n "Show piece @H2D"` | Preset aus einem Tag bauen |
 
-## Adding a setting
-
-1. Run `bambu-settings add` (or copy the example file, or `adopt` a suggestion).
-2. Write everything **in English**. The validator flags German umlauts.
-3. Run `bambu-settings validate` and `bambu-settings build`.
-4. Commit and push. GitHub Pages updates automatically.
-
-A setting file looks like this:
+## So sieht eine Setting-Datei aus
 
 ```yaml
-id: avoid-crossing-walls              # = file name, lower-case-with-dashes
-title: Avoid crossing wall
-category: stringing                   # one of settings/categories.yaml
-summary: One sentence shown on the card.
-recommended: "On"
+id: avoid-crossing-walls              # = Dateiname, klein-mit-bindestrichen
+title: "Avoid crossing wall"          # Englisch, wie in Bambu Studio
+category: stringing                   # aus settings/categories.yaml
+summary: "Ein Satz auf Deutsch für die Karte."
+recommended: "On"                     # Wert wie im Slicer
 bambu_default: "Off"                  # optional
 location: "Process > Quality > Advanced > Avoid crossing wall"
 printer: "Bambu Lab H2D"
-materials: [PLA, PETG, ABS, ASA, TPU] # optional
-tags: [stringing, surface-quality]    # see settings/tags.yaml
+materials: [PLA, PETG]                # optional
+tags: [stringing, surface-quality]    # siehe settings/tags.yaml
 explanation: |
-  Why it helps, in plain words. Blank lines start new paragraphs.
+  Warum es hilft, auf Deutsch. Eine Leerzeile beginnt einen neuen Absatz.
 tradeoffs: |                          # optional
-  What it costs.
-preset:                               # optional, enables export
+  Was es kostet.
+preset:                               # optional, für den Export
   type: process                       # process | manual
   values:
-    reduce_crossing_wall: true        # Bambu Studio config key: value
+    reduce_crossing_wall: true        # Bambu-Studio-Key: Wert
 sources:
   - title: "Bambu Lab Wiki"
     url: "https://wiki.bambulab.com/..."
 updated: "2026-12-20"
 ```
 
-Use `type: manual` for settings that depend on your setup (for example filament
-slots) and cannot be put into a preset.
+`type: manual` ist für Einstellungen, die von deinem Setup abhängen (z. B.
+Filament-Slots) und nicht in ein Preset passen.
 
-## About the preset export
+## Zum Preset-Export
 
-The exported file is a *user process preset* that inherits from an H2D system
-preset (default `0.20mm Standard @BBL H2D`, change with `--base` or in the web
-app) and only overrides the keys you selected. Keys were checked against the
-Bambu Studio source (`PrintConfig.cpp`, H2D profiles, v2.x). On the H2D, speed
-and acceleration keys hold one value per nozzle/flow variant; the exporter
-writes the same value for all of them.
+Die exportierte Datei ist ein *User Process Preset*, das von einem H2D-System-Preset
+erbt (Standard `0.20mm Standard @BBL H2D`, änderbar mit `--base` oder in der
+Web-App) und nur die ausgewählten Keys überschreibt. Die Keys wurden mit dem
+Quellcode von Bambu Studio 2.x abgeglichen. Beim H2D gibt es viele
+Geschwindigkeits-Keys einmal pro Düse/Variante; der Export schreibt den Wert für
+alle Varianten.
 
-After importing, open the preset once in Bambu Studio and check the values. If
-a future Bambu Studio version renames a key, it is simply ignored on import.
-
-## Project layout
-
-```
-settings/                 your catalog (one YAML file per setting)
-  categories.yaml         categories and their order
-  tags.yaml               known tags
-suggestions/              optional researched settings, not published
-bambu_settings/           Python tooling (CLI, validator, site builder, exporter)
-  templates/index.html    web app template
-docs/                     generated web app (served by GitHub Pages)
-tests/                    unit tests (python -m unittest)
-```
+Nach dem Import das Preset einmal in Bambu Studio öffnen und die Werte prüfen.
+Benennt eine künftige Bambu-Studio-Version einen Key um, wird er beim Import
+einfach ignoriert.
 
 ## GitHub Pages
 
-Settings → Pages → *Build and deployment*: Source **Deploy from a branch**,
-Branch **main**, folder **/docs**. The site is then available at
-`https://laasehaack32-dev.github.io/bambu-settings/`.
-Note: Pages for private repositories requires a paid GitHub plan; for a free
-account the repository must be public.
+Repo-Seite → *Settings* → *Pages* → *Source*: **Deploy from a branch**, Branch
+**main**, Ordner **/docs** → *Save*. Danach ist die Seite unter
+`https://laasehaack32-dev.github.io/Bambu-Settings/` erreichbar.
+Hinweis: Für private Repos braucht Pages einen bezahlten GitHub-Plan. Mit einem
+kostenlosen Konto muss das Repo öffentlich sein.

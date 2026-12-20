@@ -1,26 +1,27 @@
 id: fine-layer-height
-title: Layer height for curved surfaces
+title: "Layer height for curved surfaces"
 category: layers
-summary: Thinner layers (0.12 mm) make domes, slopes and organic shapes much smoother.
-recommended: "0.12 mm (or Variable layer height on curved parts)"
+summary: "Dünnere Schichten (0,12 mm) machen Kuppeln, Schrägen und organische Formen deutlich glatter."
+recommended: "0.12 mm (oder Variable layer height bei gewölbten Teilen)"
 bambu_default: "0.20 mm"
 location: "Process > Quality > Layer height (or pick the '0.12mm Fine @BBL H2D' system preset)"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, fine-detail, slower, beginner]
 explanation: |
-  On vertical walls layer height hardly matters, but on shallow slopes and domes
-  every layer leaves a visible step ("stair-stepping"). Halving the layer height
-  halves the step size, so curved tops and organic models look much smoother.
+  An senkrechten Wänden spielt die Schichthöhe kaum eine Rolle, aber auf flachen
+  Schrägen und Kuppeln hinterlässt jede Schicht eine sichtbare Stufe
+  ("Treppeneffekt"). Halbe Schichthöhe heißt halbe Stufengröße, gewölbte
+  Oberseiten und organische Modelle sehen dadurch viel glatter aus.
 
-  The easiest way is to start from the "0.12mm Fine @BBL H2D" system preset. For
-  parts that are only partly curved, use Variable layer height instead (right-click
-  the object > Variable layer height > Adaptive, then Smooth): Bambu Studio then
-  uses thin layers only where the surface is shallow and thick ones elsewhere.
+  Am einfachsten startest du mit dem System-Preset "0.12mm Fine @BBL H2D". Für
+  Teile, die nur teilweise gewölbt sind, nimm stattdessen Variable layer height
+  (Rechtsklick auf das Objekt > Variable layer height > Adaptive, dann Smooth).
+  Bambu Studio verwendet dann nur dort dünne Schichten, wo die Fläche flach
+  ansteigt, und sonst dicke.
 tradeoffs: |
-  Print time grows almost proportionally: 0.12 mm takes roughly 1.6x as long as
-  0.20 mm. Layers also bond a little differently, so very thin layers are not
-  stronger by default.
+  Die Druckzeit steigt fast proportional: 0,12 mm dauert etwa 1,6-mal so lang wie
+  0,20 mm. Sehr dünne Schichten sind auch nicht automatisch stabiler.
 preset:
   type: process
   values:

@@ -1,7 +1,7 @@
 id: wall-order-inner-outer-inner
-title: Order of walls
+title: "Order of walls"
 category: walls
-summary: Print inner, then outer, then remaining inner walls for crisp outer surfaces and accurate sizes.
+summary: "Erst eine Innenwand, dann die Außenwand, dann die restlichen Innenwände: knackige Außenflächen und genaue Maße."
 recommended: "inner wall/outer wall/inner wall"
 bambu_default: "inner/outer"
 location: "Process > Quality > Advanced > Order of walls"
@@ -9,23 +9,24 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, dimensional-accuracy, advanced]
 explanation: |
-  The order in which wall loops are printed changes how the outside looks.
+  Die Reihenfolge, in der die Wandschleifen gedruckt werden, verändert, wie die
+  Außenseite aussieht.
 
-  Inner/outer (default) prints the inner walls first and then the outer wall
-  against them. That is great for overhangs, but the outer wall gets pushed
-  slightly outwards, which can show the inner seams and slightly oversize parts.
+  Inner/outer (Standard) druckt zuerst die Innenwände und dann die Außenwand
+  daran. Das ist gut für Überhänge, aber die Außenwand wird leicht nach außen
+  gedrückt. Dadurch können sich die inneren Nähte abzeichnen und Teile werden
+  etwas zu groß.
 
-  Outer/inner prints the outer wall first onto nothing, which gives the most
-  accurate outer dimensions but hurts overhangs.
+  Outer/inner druckt die Außenwand zuerst ins Leere. Das gibt die genauesten
+  Außenmaße, schadet aber Überhängen.
 
-  Inner-outer-inner is the compromise: it prints one inner wall, then the outer
-  wall, then the remaining inner walls. The outer wall has support on one side
-  (good for overhangs) and is not squeezed outwards by several inner walls, so you
-  get crisper surfaces and better dimensions. It needs at least 3 walls to make a
-  difference.
+  Inner-outer-inner ist der Kompromiss: eine Innenwand, dann die Außenwand, dann
+  die restlichen Innenwände. Die Außenwand hat auf einer Seite Halt (gut für
+  Überhänge) und wird nicht von mehreren Innenwänden nach außen gedrückt.
+  Ergebnis: sauberere Oberflächen und bessere Maße. Wirkt erst ab 3 Wänden.
 tradeoffs: |
-  Needs 3 or more wall loops to have an effect. Very steep overhangs can be
-  slightly worse than with inner/outer.
+  Braucht 3 oder mehr Wandschleifen, um etwas zu bewirken. Sehr steile Überhänge
+  können etwas schlechter werden als mit inner/outer.
 preset:
   type: process
   values:

@@ -1,37 +1,39 @@
 id: scarf-joint-seam
-title: Scarf joint seam
+title: "Scarf joint seam"
 category: seams
-summary: Ramp the start and end of each outer wall so the seam almost disappears on round surfaces.
-recommended: "Contour (with Smart scarf seam application on)"
+summary: "Start und Ende jeder Außenwand werden als Rampe gedruckt, sodass die Naht auf runden Flächen fast verschwindet."
+recommended: "Contour (mit Smart scarf seam application an)"
 bambu_default: "None"
 location: "Process > Quality > Seam > Scarf seam type (enable 'Override filament scarf seam setting' first)"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, seam, advanced]
 explanation: |
-  A normal seam starts the outer wall at full height, which leaves a visible step
-  or blob. A scarf joint instead starts the loop low and ramps it up over a length
-  (default 10 mm), and the end of the loop ramps down over the start, like two
-  pieces of wood joined with a scarf cut. On smooth, round surfaces such as vases,
-  cylinders and organic shapes the seam becomes nearly invisible.
+  Eine normale Naht startet die Außenwand in voller Höhe, das hinterlässt eine
+  sichtbare Stufe oder einen Blob. Ein Scarf Joint startet die Schleife dagegen
+  niedrig und lässt sie über eine Strecke (Standard 10 mm) ansteigen. Das Ende der
+  Schleife läuft als Rampe über den Anfang, wie bei einer Schäftung in der
+  Holzverarbeitung. Auf glatten, runden Flächen wie Vasen, Zylindern und
+  organischen Formen wird die Naht dadurch fast unsichtbar.
 
-  "Contour" applies the scarf to outer walls only, "Contour and hole" also to the
-  walls around holes. With "Smart scarf seam application" enabled, the scarf is
-  only used where the loop has no sharp corner to hide a normal seam in, so boxy
-  parts keep their classic corner seams.
+  "Contour" wendet den Scarf nur auf Außenwände an, "Contour and hole" auch auf
+  die Wände um Löcher. Mit "Smart scarf seam application" wird der Scarf nur dort
+  verwendet, wo die Schleife keine scharfe Ecke hat, in der man eine normale Naht
+  verstecken könnte. Kantige Teile behalten also ihre klassischen Ecknähte.
 
-  In Bambu Studio 2.x the scarf type is a filament setting. To set it per print in
-  the process preset, enable "Override filament scarf seam setting"; the exported
-  preset does that for you.
+  In Bambu Studio 2.x ist der Scarf-Typ eine Filament-Einstellung. Um ihn pro
+  Druck im Prozess-Preset festzulegen, muss "Override filament scarf seam setting"
+  aktiviert sein. Das exportierte Preset macht das automatisch.
 tradeoffs: |
-  Slightly longer slicing and a few extra moves. On some filaments (especially
-  stringy PETG) the ramp can leave a faint diagonal mark or a small string; tune
-  "Scarf length" and "Scarf start height" if you see that.
+  Etwas längeres Slicen und ein paar zusätzliche Bewegungen. Bei manchen
+  Filamenten (besonders fädenziehendes PETG) kann die Rampe eine leichte schräge
+  Spur oder einen kleinen Faden hinterlassen. Dann "Scarf length" und "Scarf start
+  height" anpassen.
 preset:
   type: process
   values:
     override_filament_scarf_seam_setting: true
-    seam_slope_type: external
+    seam_slope_type: "external"
     seam_slope_conditional: true
 sources:
   - title: "Bambu Studio source: PrintConfig.cpp (seam_slope_* options)"

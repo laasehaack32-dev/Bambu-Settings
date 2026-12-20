@@ -1,28 +1,30 @@
 id: support-interface-material
-title: Different material for support interface
+title: "Different material for support interface"
 category: multi-material
-summary: Use PETG as the support interface for PLA (or vice versa) on the H2D's second nozzle for near-perfect undersides.
-recommended: "PLA part + PETG support interface (or PETG part + PLA interface)"
-bambu_default: "Default (same filament as the part)"
+summary: "PETG als Stützen-Kontaktschicht für PLA (oder umgekehrt) auf der zweiten Düse des H2D ergibt nahezu perfekte Unterseiten."
+recommended: "PLA-Teil + PETG-Interface (oder PETG-Teil + PLA-Interface)"
+bambu_default: "Default (gleiches Filament wie das Teil)"
 location: "Process > Support > Support filament > Support/raft interface"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG]
 tags: [supports, multi-material, dual-nozzle, surface-quality, advanced]
 explanation: |
-  PLA and PETG barely stick to each other. If the layers that touch the model
-  (the support interface) are printed in the other material, the support can sit
-  with a top Z distance of 0 mm and still pop off by hand. The underside of the
-  overhang comes out almost as smooth as a top surface.
+  PLA und PETG haften kaum aneinander. Wenn die Schichten, die das Modell berühren
+  (das Support Interface), aus dem jeweils anderen Material gedruckt werden, kann
+  die Stütze mit einem Top Z distance von 0 mm direkt anliegen und lässt sich
+  trotzdem mit der Hand abnehmen. Die Unterseite des Überhangs wird fast so glatt
+  wie eine Oberseite.
 
-  On single-nozzle printers this costs a lot of purging for every interface layer.
-  On the H2D you load the interface material on the other nozzle, so switching is
-  fast and wastes much less filament. Set the main support filament to the part's
-  material (it is cheaper) and only the interface to the other one, then set
-  "Top Z distance" to 0 mm.
+  Bei Druckern mit einer Düse kostet das für jede Kontaktschicht viel
+  Spülmaterial. Beim H2D lädst du das Kontaktmaterial auf die andere Düse, der
+  Wechsel geht schnell und verschwendet viel weniger Filament. Setze das normale
+  Stützfilament auf das Material des Teils (günstiger) und nur das Interface auf
+  das andere, dann "Top Z distance" auf 0 mm.
 tradeoffs: |
-  Needs the second filament loaded and a prime tower. Not suitable for parts that
-  must be food-safe or single-material. The filament slot numbers depend on your
-  AMS setup, so this setting cannot be exported to a preset.
+  Braucht das zweite Filament und einen Prime Tower. Nicht geeignet für Teile, die
+  lebensmittelecht oder aus einem Material sein müssen. Die Filament-Slots hängen
+  von deinem AMS ab, deshalb lässt sich diese Einstellung nicht in ein Preset
+  exportieren.
 preset:
   type: manual
 sources:

@@ -1,54 +1,54 @@
 {
   "categories": [
     {
-      "description": "Where each wall loop starts and ends, and how visible that point is.",
+      "description": "Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist.",
       "id": "seams",
-      "name": "Seams"
+      "name": "Nähte (Seams)"
     },
     {
-      "description": "How the outer and inner perimeters are generated and ordered.",
+      "description": "Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden.",
       "id": "walls",
-      "name": "Walls"
+      "name": "Wände (Walls)"
     },
     {
-      "description": "Flat top faces, ironing and top shell patterns.",
+      "description": "Flache Oberseiten, Ironing und Muster der oberen Schichten.",
       "id": "surfaces",
-      "name": "Top surfaces"
+      "name": "Oberseiten (Top surfaces)"
     },
     {
-      "description": "Vertical resolution, layer lines on curved surfaces.",
+      "description": "Vertikale Auflösung und Schichtlinien auf gewölbten Flächen.",
       "id": "layers",
-      "name": "Layer height"
+      "name": "Schichthöhe (Layer height)"
     },
     {
-      "description": "Dimensional accuracy and first-layer compensation.",
+      "description": "Maßgenauigkeit und Ausgleich der ersten Schicht.",
       "id": "precision",
-      "name": "Precision"
+      "name": "Präzision (Precision)"
     },
     {
-      "description": "Print speeds and accelerations that affect surface finish.",
+      "description": "Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen.",
       "id": "speed",
-      "name": "Speed & overhangs"
+      "name": "Geschwindigkeit & Überhänge"
     },
     {
-      "description": "Travel moves, oozing and zits on visible surfaces.",
+      "description": "Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen.",
       "id": "stringing",
-      "name": "Stringing & blobs"
+      "name": "Fäden & Pickel (Stringing)"
     },
     {
-      "description": "Support structures that remove cleanly and leave good undersides.",
+      "description": "Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen.",
       "id": "supports",
-      "name": "Supports"
+      "name": "Stützen (Supports)"
     },
     {
-      "description": "Brims and other help to keep parts flat on the plate.",
+      "description": "Brims und andere Hilfen, damit Teile flach auf der Platte bleiben.",
       "id": "adhesion",
-      "name": "Bed adhesion"
+      "name": "Haftung (Bed adhesion)"
     },
     {
-      "description": "Dual-nozzle and multi-filament features of the H2D.",
+      "description": "Funktionen für zwei Düsen und mehrere Filamente beim H2D.",
       "id": "multi-material",
-      "name": "Multi-material (H2D)"
+      "name": "Mehrmaterial (H2D)"
     }
   ],
   "export": {
@@ -101,7 +101,7 @@
     {
       "bambu_default": "Off",
       "category": "stringing",
-      "explanation": "When the nozzle travels from one spot to another, it normally takes the shortest\npath, even straight across an outer wall. Any plastic oozing out on the way, or\nthe nozzle tip touching the wall, leaves small blobs, zits or fine strings on\nthe outside of the part.\n\nWith \"Avoid crossing wall\" the travel is routed around the walls (inside the\npart) whenever the detour is not too long. This is especially helpful with PETG\nand TPU, which ooze more, and on parts with several separate islands per layer.\n",
+      "explanation": "Wenn die Düse von einer Stelle zur nächsten fährt, nimmt sie normalerweise den\nkürzesten Weg, auch quer über eine Außenwand. Plastik, das dabei aus der Düse\ntropft, oder die Düsenspitze selbst hinterlassen kleine Pickel, Blobs oder feine\nFäden außen am Teil.\n\nMit \"Avoid crossing wall\" wird die Leerfahrt um die Wände herum (innerhalb des\nTeils) geführt, solange der Umweg nicht zu lang ist. Das hilft besonders bei\nPETG und TPU, die stärker nachtropfen, und bei Teilen mit mehreren getrennten\nInseln pro Schicht.\n",
       "id": "avoid-crossing-walls",
       "location": "Process > Quality > Advanced > Avoid crossing wall",
       "materials": [
@@ -125,7 +125,7 @@
           "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
         }
       ],
-      "summary": "Travel moves go around walls instead of over them, so fewer blobs and strings land on visible surfaces.",
+      "summary": "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen.",
       "tags": [
         "example",
         "stringing",
@@ -133,34 +133,34 @@
         "beginner"
       ],
       "title": "Avoid crossing wall",
-      "tradeoffs": "Slightly longer travel paths and print time. \"Max detour length\" limits how far\nthe slicer will go out of its way.\n",
+      "tradeoffs": "Etwas längere Fahrwege und Druckzeit. \"Max detour length\" begrenzt, wie weit der\nSlicer einen Umweg fahren darf.\n",
       "updated": "2026-12-20"
     }
   ],
   "tags": {
-    "ABS": "Recommended for ABS.",
-    "ASA": "Recommended for ASA.",
-    "PETG": "Recommended for PETG.",
-    "PLA": "Recommended for PLA.",
-    "TPU": "Recommended for TPU.",
-    "advanced": "Change only when you know why.",
-    "beginner": "Safe to change, easy to understand.",
-    "default": "The recommended value is already the Bambu Studio default for the H2D.",
-    "dimensional-accuracy": "Helps parts match their designed size.",
-    "dual-nozzle": "Specific to the H2D's two nozzles.",
-    "example": "Example entry that shows the file format.",
-    "fine-detail": "Helps small features and text.",
-    "first-layer": "Affects the first layer on the build plate.",
-    "multi-material": "Relevant for prints with more than one filament.",
-    "overhangs": "Helps steep overhangs and bridges.",
-    "seam": "Affects the seam (start/end point of wall loops).",
-    "slower": "Makes the print take longer.",
-    "speed": "Changes print speed or time noticeably.",
-    "strength": "Affects part strength.",
-    "stringing": "Reduces strings, hairs or blobs between parts.",
-    "supports": "Affects support structures.",
-    "surface-quality": "Makes visible surfaces look cleaner.",
-    "top-surface": "Affects flat top faces.",
-    "warping": "Helps against corners lifting off the plate."
+    "ABS": "Empfohlen für ABS.",
+    "ASA": "Empfohlen für ASA.",
+    "PETG": "Empfohlen für PETG.",
+    "PLA": "Empfohlen für PLA.",
+    "TPU": "Empfohlen für TPU.",
+    "advanced": "Nur ändern, wenn du weißt, warum.",
+    "beginner": "Sicher zu ändern, leicht verständlich.",
+    "default": "Der empfohlene Wert ist schon der Bambu-Standard für den H2D.",
+    "dimensional-accuracy": "Teile werden maßhaltiger.",
+    "dual-nozzle": "Speziell für die zwei Düsen des H2D.",
+    "example": "Beispiel-Eintrag, der das Format zeigt.",
+    "fine-detail": "Hilft bei kleinen Details und Schrift.",
+    "first-layer": "Betrifft die erste Schicht auf der Druckplatte.",
+    "multi-material": "Wichtig bei Drucken mit mehreren Filamenten.",
+    "overhangs": "Hilft bei steilen Überhängen und Brücken.",
+    "seam": "Betrifft die Naht (Start-/Endpunkt der Wandschleifen).",
+    "slower": "Der Druck dauert länger.",
+    "speed": "Ändert Geschwindigkeit oder Druckzeit spürbar.",
+    "strength": "Beeinflusst die Festigkeit.",
+    "stringing": "Weniger Fäden, Härchen oder Pickel.",
+    "supports": "Betrifft Stützstrukturen.",
+    "surface-quality": "Macht sichtbare Oberflächen sauberer.",
+    "top-surface": "Betrifft flache Oberseiten.",
+    "warping": "Hilft gegen hochgezogene Ecken."
   }
 }

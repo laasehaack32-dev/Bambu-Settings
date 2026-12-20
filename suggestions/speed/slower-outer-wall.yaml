@@ -1,26 +1,28 @@
 id: slower-outer-wall
-title: Outer wall speed and acceleration
+title: "Outer wall speed and acceleration"
 category: speed
-summary: A slower, gentler outer wall reduces ringing and gives more even, glossier walls.
-recommended: "120 mm/s, acceleration 3000 mm/s² (show pieces)"
-bambu_default: "200 mm/s, 5000 mm/s² (standard nozzle, 0.20mm Standard)"
+summary: "Eine langsamere, sanftere Außenwand reduziert Ringing und ergibt gleichmäßigere, glänzendere Wände."
+recommended: "120 mm/s, Beschleunigung 3000 mm/s² (Schaustücke)"
+bambu_default: "200 mm/s, 5000 mm/s² (Standarddüse, 0.20mm Standard)"
 location: "Process > Speed > Other layers speed > Outer wall / Acceleration > Outer wall"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, speed, slower]
 explanation: |
-  The outer wall is the only part of a print you actually see. The H2D can print
-  it very fast thanks to input shaping, but at high speed and acceleration small
-  vibrations can still show as ripples after corners ("ringing"), and the flow is
-  less even, which makes walls look duller and less uniform.
+  Die Außenwand ist der einzige Teil eines Drucks, den man wirklich sieht. Der H2D
+  kann sie dank Input Shaping sehr schnell drucken, aber bei hoher Geschwindigkeit
+  und Beschleunigung können kleine Vibrationen trotzdem als Wellen nach Ecken
+  auftauchen ("Ringing"), und der Materialfluss ist weniger gleichmäßig. Wände
+  sehen dann matter und unruhiger aus.
 
-  Lowering only the outer wall speed and acceleration costs surprisingly little
-  time, because inner walls and infill keep their full speed. For figures, cosmetic
-  parts and anything with large visible walls, 100-150 mm/s with about 3000 mm/s²
-  is a good starting point. PETG in particular looks better when printed slower.
+  Nur die Außenwand langsamer und sanfter zu drucken kostet überraschend wenig
+  Zeit, weil Innenwände und Infill ihre volle Geschwindigkeit behalten. Für
+  Figuren, Deko-Teile und alles mit großen sichtbaren Wänden sind 100 bis 150 mm/s
+  mit etwa 3000 mm/s² ein guter Startpunkt. Besonders PETG sieht langsamer
+  gedruckt besser aus.
 tradeoffs: |
-  Prints take a bit longer, mostly on tall parts with lots of outer wall.
-  Functional parts rarely benefit.
+  Drucke dauern etwas länger, vor allem hohe Teile mit viel Außenwand.
+  Funktionsteile profitieren selten.
 preset:
   type: process
   values:

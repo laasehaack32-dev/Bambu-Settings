@@ -1,30 +1,30 @@
 id: mouse-ear-brim
-title: Brim type
+title: "Brim type"
 category: adhesion
-summary: Mouse-ear brims hold sharp corners down without leaving a brim edge around the whole part.
-recommended: "Mouse ear (ABS/ASA, tall or sharp-cornered parts); Auto otherwise"
+summary: "Mouse-Ear-Brims halten scharfe Ecken unten, ohne einen Brim-Rand um das ganze Teil zu hinterlassen."
+recommended: "Mouse ear (ABS/ASA, hohe oder eckige Teile), sonst Auto"
 bambu_default: "Auto"
 location: "Process > Others > Bed adhesion > Brim type"
 printer: "Bambu Lab H2D"
 materials: [ABS, ASA, PETG]
 tags: [warping, first-layer, ABS, ASA]
 explanation: |
-  Materials that shrink while cooling, like ABS and ASA, pull the corners of a
-  part up off the plate. A full brim helps, but it leaves a rough edge all the way
-  around the bottom that you have to trim.
+  Materialien, die beim Abkühlen schrumpfen, wie ABS und ASA, ziehen die Ecken
+  eines Teils von der Platte hoch. Ein voller Brim hilft, hinterlässt aber rundum
+  an der Unterkante einen rauen Rand, den man wegschneiden muss.
 
-  Mouse ears are small round brim discs placed only at sharp corners, where
-  warping starts. They hold the corners down just as well and peel off with
-  almost no trace. In the H2D's heated, enclosed chamber you often need nothing
-  more than this for ABS and ASA. "Auto" lets Bambu Studio decide per object and
-  is fine for PLA.
+  Mouse Ears sind kleine runde Brim-Scheiben nur an scharfen Ecken, wo das
+  Verziehen beginnt. Sie halten die Ecken genauso gut unten und lassen sich fast
+  spurlos abziehen. Im beheizten, geschlossenen Bauraum des H2D reicht das für ABS
+  und ASA oft schon aus. "Auto" lässt Bambu Studio pro Objekt entscheiden und ist
+  für PLA in Ordnung.
 tradeoffs: |
-  Ears still leave small marks at the corners. For very large flat ABS parts a
-  full outer brim can still be safer.
+  Auch Ears hinterlassen kleine Spuren an den Ecken. Bei sehr großen flachen ABS-
+  Teilen ist ein voller Außen-Brim manchmal sicherer.
 preset:
   type: process
   values:
-    brim_type: brim_ears
+    brim_type: "brim_ears"
 sources:
   - title: "Bambu Lab Wiki: Auto brim"
     url: "https://wiki.bambulab.com/en/software/bambu-studio/auto-brim"

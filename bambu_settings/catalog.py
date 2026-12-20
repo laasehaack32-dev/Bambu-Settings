@@ -176,12 +176,13 @@ def validate_setting(
         elif tag not in known_tags:
             problems.append(Problem(rel, f"tag '{tag}' is not in settings/tags.yaml", "warning"))
 
-    # Content must be stored in English. A cheap heuristic: German umlauts
-    # and ß never appear in the English catalog.
-    for key in ("title", "summary", "explanation", "tradeoffs", "recommended"):
+    # Names, values and menu paths match the (English) Bambu Studio UI.
+    for key in ("title", "location"):
         val = data.get(key)
         if isinstance(val, str) and re.search(r"[äöüÄÖÜß]", val):
-            problems.append(Problem(rel, f"'{key}' looks non-English (umlaut found); store settings in English"))
+            problems.append(
+                Problem(rel, f"'{key}' should use the English Bambu Studio wording (umlaut found)", "warning")
+            )
 
     preset = data.get("preset")
     if isinstance(preset, dict):
@@ -238,3 +239,64 @@ def search(catalog: Catalog, query: str = "", tags: list[str] | None = None,
 def public_setting(s: dict[str, Any]) -> dict[str, Any]:
     """Setting without internal fields, for JSON output."""
     return {k: v for k, v in s.items() if not k.startswith("_")}
+
+
+FIELD_ORDER = [
+    "id", "title", "category", "summary", "recommended", "bambu_default", "location",
+    "printer", "materials", "tags", "explanation", "tradeoffs", "preset", "sources", "updated",
+]
+
+
+def _scalar(value: Any) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _block(text: str, indent: str = "  ") -> str:
+    import textwrap
+
+    paras = [" ".join(p.split()) for p in str(text).strip().split("\n\n") if p.strip()]
+    lines: list[str] = []
+    for i, para in enumerate(paras):
+        if i:
+            lines.append("")
+        lines.extend(indent + ln for ln in textwrap.wrap(para, 80))
+    return "|\n" + "\n".join(lines) + "\n"
+
+
+def format_setting(data: dict[str, Any], header: str = "") -> str:
+    """Write a setting as tidy, human-friendly YAML (stable field order,
+    long texts as wrapped blocks)."""
+    out = header
+    keys = [k for k in FIELD_ORDER if k in data] + [
+        k for k in data if k not in FIELD_ORDER and not k.startswith("_")
+    ]
+    for key in keys:
+        val = data[key]
+        if val is None:
+            continue
+        if key in ("explanation", "tradeoffs"):
+            out += f"{key}: " + _block(val)
+        elif key in ("id", "category"):
+            out += f"{key}: {val}\n"
+        elif key in ("materials", "tags"):
+            out += f"{key}: [" + ", ".join(str(v) for v in val) + "]\n"
+        elif key == "preset":
+            out += "preset:\n" + f"  type: {val.get('type')}\n"
+            if val.get("values"):
+                out += "  values:\n" + "".join(
+                    f"    {k}: {_scalar(v)}\n" for k, v in val["values"].items()
+                )
+        elif key == "sources":
+            if not val:
+                out += "sources: []\n"
+            else:
+                out += "sources:\n" + "".join(
+                    f"  - title: {_scalar(s.get('title', ''))}\n    url: {_scalar(s['url'])}\n" for s in val
+                )
+        else:
+            out += f"{key}: {_scalar(val)}\n"
+    return out

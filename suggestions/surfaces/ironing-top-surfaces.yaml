@@ -1,32 +1,32 @@
 id: ironing-top-surfaces
-title: Ironing
+title: "Ironing"
 category: surfaces
-summary: Run the hot nozzle over flat top faces again with very little flow to make them smooth and shiny.
-recommended: "Top surfaces (flow 10 %, spacing 0.15 mm)"
+summary: "Die heiße Düse fährt mit sehr wenig Material noch einmal über flache Oberseiten und macht sie glatt und glänzend."
+recommended: "Top surfaces (Flow 10 %, Abstand 0.15 mm)"
 bambu_default: "No ironing"
 location: "Process > Quality > Ironing > Ironing type"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG]
 tags: [surface-quality, top-surface, slower]
 explanation: |
-  After the last top layer, ironing drives the nozzle over the same surface again
-  while extruding only a tiny amount of plastic. The hot nozzle melts down the
-  ridges between the top lines and fills tiny gaps, so flat tops come out almost
-  glossy and without visible lines.
+  Nach der letzten oberen Schicht fährt die Düse beim Ironing (Bügeln) noch einmal
+  über dieselbe Fläche und extrudiert dabei nur eine winzige Menge Plastik. Die
+  heiße Düse schmilzt die Rillen zwischen den Linien glatt und füllt kleine
+  Lücken. Flache Oberseiten werden so fast glänzend und ohne sichtbare Linien.
 
-  "Top surfaces" irons every surface that faces up (also lower steps of a part),
-  "Topmost surface" only the very highest one, and "All solid layer" every solid
-  layer (rarely useful). Start with the Bambu defaults of 10 % flow and 0.15 mm
-  spacing; if you see grooves, raise the flow a little, if you see ridges or
-  blobs, lower it.
+  "Top surfaces" bügelt jede nach oben zeigende Fläche (auch tiefere Stufen eines
+  Teils), "Topmost surface" nur die höchste, und "All solid layer" jede massive
+  Schicht (selten sinnvoll). Starte mit den Bambu-Standardwerten 10 % Flow und
+  0,15 mm Abstand. Siehst du Rillen, erhöhe den Flow etwas; siehst du Wülste oder
+  Blobs, senke ihn.
 tradeoffs: |
-  Adds noticeable time on parts with large flat tops. Only flat, horizontal
-  surfaces benefit; curved tops do not. With PETG keep an eye on residue building
-  up on the nozzle.
+  Kostet bei Teilen mit großen flachen Oberseiten spürbar Zeit. Nur flache,
+  waagerechte Flächen profitieren, gewölbte nicht. Bei PETG darauf achten, dass
+  sich kein Material an der Düse ansammelt.
 preset:
   type: process
   values:
-    ironing_type: top
+    ironing_type: "top"
     ironing_flow: "10%"
     ironing_spacing: "0.15"
 sources:

@@ -1,28 +1,29 @@
 id: prime-tower
-title: Prime tower
+title: "Prime tower"
 category: multi-material
-summary: Keep the prime tower on for multi-filament prints so ooze and color bleed end up on the tower, not on the part.
-recommended: "On for multi-material prints (width 60 mm)"
+summary: "Bei Drucken mit mehreren Filamenten den Prime Tower anlassen, damit Tropfen und Farbreste auf dem Turm landen statt auf dem Teil."
+recommended: "On bei Mehrmaterial-Drucken (Breite 60 mm)"
 bambu_default: "On, width 60 mm"
 location: "Process > Others > Prime tower > Enable"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [multi-material, dual-nozzle, stringing, surface-quality, default]
 explanation: |
-  On the H2D, filament changes happen either by switching between the left and
-  right nozzle or by swapping filament in one nozzle via the AMS. In both cases
-  the nozzle that starts printing may have leaked a little plastic, may still
-  contain the previous color, or may not yet be at full pressure.
+  Beim H2D wird das Filament entweder durch Wechsel zwischen linker und rechter
+  Düse oder per AMS in einer Düse getauscht. In beiden Fällen kann die Düse, die
+  wieder druckt, etwas Material verloren haben, noch die vorherige Farbe enthalten
+  oder noch nicht den vollen Druck haben.
 
-  The prime tower gives the nozzle a place to purge and re-prime before it goes
-  back to the part. Without it, the first centimeters after each change print
-  under-extruded or in the wrong color, and blobs from the idle nozzle end up on
-  the model. Keep it enabled for anything with more than one filament.
-  If towers fall over on tall prints, increase "Prime tower brim width" or enable
-  the internal ribs option.
+  Der Prime Tower gibt der Düse einen Ort zum Spülen und Vorfüllen, bevor sie
+  zurück zum Teil fährt. Ohne ihn werden die ersten Zentimeter nach jedem Wechsel
+  unterextrudiert oder in der falschen Farbe gedruckt, und Tropfen der wartenden
+  Düse landen auf dem Modell. Lass ihn bei allem mit mehr als einem Filament an.
+  Wenn der Turm bei hohen Drucken umfällt, erhöhe "Prime tower brim width" oder
+  aktiviere die Option für innere Rippen.
 tradeoffs: |
-  Uses extra filament and plate space. It is only generated when a print actually
-  uses more than one filament (or smooth time-lapse mode).
+  Verbraucht zusätzliches Filament und Platz auf der Platte. Er wird nur erzeugt,
+  wenn ein Druck wirklich mehr als ein Filament nutzt (oder im Smooth-
+  Zeitraffermodus).
 preset:
   type: process
   values:

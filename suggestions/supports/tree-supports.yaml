@@ -1,26 +1,26 @@
 id: tree-supports
-title: Tree supports
+title: "Tree supports"
 category: supports
-summary: Tree supports touch the model only where needed and break away cleanly.
-recommended: "tree(auto), top Z distance 0.2 mm"
-bambu_default: "tree(auto) when supports are enabled on H2D presets"
+summary: "Baumstützen berühren das Modell nur, wo nötig, und lassen sich sauber abbrechen."
+recommended: "tree(auto), Top Z distance 0.2 mm"
+bambu_default: "tree(auto), wenn Stützen aktiviert sind"
 location: "Process > Support > Type"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [supports, surface-quality, overhangs, beginner]
 explanation: |
-  Normal supports build a dense block under every overhang. Tree supports grow
-  thin branches from the plate that only touch the model at the overhangs, so
-  there are far fewer contact marks, less material and much easier removal,
-  especially on figures and organic models.
+  Normale Stützen bauen einen dichten Block unter jeden Überhang. Baumstützen
+  wachsen als dünne Äste von der Platte und berühren das Modell nur an den
+  Überhängen. Das bedeutet viel weniger Kontaktspuren, weniger Material und viel
+  leichteres Entfernen, besonders bei Figuren und organischen Modellen.
 
-  The top Z distance (gap between support and model) decides how cleanly they
-  come off: 0.2 mm is a good balance for PLA and PETG at 0.2 mm layers. Smaller
-  gaps give smoother undersides but stick harder.
+  Der Top Z distance (Abstand zwischen Stütze und Modell) bestimmt, wie sauber sie
+  sich lösen: 0,2 mm ist bei 0,2-mm-Schichten ein guter Kompromiss für PLA und
+  PETG. Kleinere Abstände ergeben glattere Unterseiten, haften aber stärker.
 tradeoffs: |
-  On large flat overhangs (for example the underside of a box lid) normal supports
-  can give a flatter underside. Remember to enable supports first ("Enable
-  support"); the type only matters when they are on.
+  Bei großen flachen Überhängen (z. B. die Unterseite eines Deckels) ergeben
+  normale Stützen oft eine ebenere Unterseite. Stützen müssen zuerst aktiviert
+  werden ("Enable support"); der Typ spielt nur dann eine Rolle.
 preset:
   type: process
   values:

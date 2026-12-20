@@ -1,31 +1,33 @@
 id: wall-generator-classic
-title: Wall generator
+title: "Wall generator"
 category: walls
-summary: Classic gives the smoothest outer walls; switch to Arachne only when fine details go missing.
-recommended: "Classic (Arachne for tiny text and thin features)"
-bambu_default: "Classic (H2D system presets)"
+summary: "Classic ergibt die glattesten Außenwände; nur auf Arachne wechseln, wenn feine Details fehlen."
+recommended: "Classic (Arachne für kleine Schrift und dünne Details)"
+bambu_default: "Classic (H2D-System-Presets)"
 location: "Process > Quality > Wall generator"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, fine-detail, default]
 explanation: |
-  Classic prints every wall with a constant line width. Each wall is one closed
-  loop with exactly one seam per layer, which gives very even, clean surfaces.
+  Classic druckt jede Wand mit konstanter Linienbreite. Jede Wand ist eine
+  geschlossene Schleife mit genau einer Naht pro Schicht, das ergibt sehr
+  gleichmäßige, saubere Oberflächen.
 
-  Arachne varies the line width to fill narrow areas. That lets it print small
-  text, thin fins and pointy details that Classic would simply drop, but its wall
-  paths can be broken into several pieces, which adds extra seams and can make
-  the surface less uniform.
+  Arachne variiert die Linienbreite, um schmale Bereiche zu füllen. Dadurch kann
+  es kleine Schrift, dünne Stege und spitze Details drucken, die Classic einfach
+  weglassen würde. Seine Wandpfade können aber in mehrere Stücke zerfallen, was
+  zusätzliche Nähte erzeugt und die Oberfläche ungleichmäßiger machen kann.
 
-  Rule of thumb: use Classic for anything where looks matter, and only switch to
-  Arachne (per object, if needed) when the slicer preview shows missing details.
+  Faustregel: Classic für alles, bei dem die Optik zählt. Nur auf Arachne wechseln
+  (bei Bedarf pro Objekt), wenn in der Slicer-Vorschau Details fehlen.
 tradeoffs: |
-  Classic can lose features thinner than about two line widths. Arachne keeps them
-  but may add extra seams and slight width variations.
+  Classic kann Strukturen verlieren, die dünner als etwa zwei Linienbreiten sind.
+  Arachne behält sie, kann aber zusätzliche Nähte und leichte Breitenunterschiede
+  erzeugen.
 preset:
   type: process
   values:
-    wall_generator: classic
+    wall_generator: "classic"
 sources:
   - title: "Bambu Lab Wiki: Wall generator"
     url: "https://wiki.bambulab.com/en/software/bambu-studio/wall-generator"

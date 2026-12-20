@@ -1,27 +1,27 @@
 id: elephant-foot-compensation
-title: Elephant foot compensation
+title: "Elephant foot compensation"
 category: precision
-summary: Shrinks the first layer slightly so the bottom edge does not bulge outwards.
-recommended: "0.15 mm (tune 0.1-0.2 mm)"
+summary: "Verkleinert die erste Schicht leicht, damit die Unterkante nicht nach außen quillt."
+recommended: "0.15 mm (anpassen zwischen 0.1 und 0.2 mm)"
 bambu_default: "0.15 mm"
 location: "Process > Quality > Precision > Elephant foot compensation"
 printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [dimensional-accuracy, first-layer, default]
 explanation: |
-  The first layer is squished onto the hot plate, and the layers above press down
-  on it while it is still soft. The result is a lip around the bottom of the
-  part, called elephant foot. It looks untidy and stops parts from fitting
-  together.
+  Die erste Schicht wird auf die heiße Platte gedrückt, und die Schichten darüber
+  drücken auf sie, solange sie noch weich ist. Das Ergebnis ist eine Lippe rund um
+  die Unterseite des Teils, der sogenannte Elefantenfuß. Er sieht unsauber aus und
+  verhindert, dass Teile zusammenpassen.
 
-  Elephant foot compensation shrinks the outline of the first layer inwards by the
-  given amount. The Bambu default of 0.15 mm works well on a smooth or textured PEI
-  plate. If you still see a lip, raise it in 0.05 mm steps; if the bottom edge
-  looks rounded or the corners lift, lower it. A hotter bed (for example for PETG)
-  usually needs a little more.
+  Die Elephant foot compensation schiebt die Kontur der ersten Schicht um den
+  eingestellten Wert nach innen. Der Bambu-Standard von 0,15 mm funktioniert gut
+  auf glatten oder strukturierten PEI-Platten. Siehst du noch eine Lippe, erhöhe
+  in 0,05-mm-Schritten; wirkt die Unterkante abgerundet oder heben sich Ecken,
+  senke den Wert. Ein heißeres Bett (z. B. für PETG) braucht meist etwas mehr.
 tradeoffs: |
-  Too much compensation rounds off the bottom edge and makes small first-layer
-  details disappear.
+  Zu viel Kompensation rundet die Unterkante ab und lässt kleine Details der
+  ersten Schicht verschwinden.
 preset:
   type: process
   values:

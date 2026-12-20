@@ -1,9 +1,9 @@
-# EXAMPLE SETTING: shows the file format. Keep it, edit it or delete it.
-# Add your own with:  bambu-settings add
+# BEISPIEL: zeigt nur das Format. Du kannst es bearbeiten oder löschen.
+# Eigene Settings anlegen mit:  bambu-settings add
 id: avoid-crossing-walls
-title: Avoid crossing wall
+title: "Avoid crossing wall"
 category: stringing
-summary: Travel moves go around walls instead of over them, so fewer blobs and strings land on visible surfaces.
+summary: "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen."
 recommended: "On"
 bambu_default: "Off"
 location: "Process > Quality > Advanced > Avoid crossing wall"
@@ -11,17 +11,18 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [example, stringing, surface-quality, beginner]
 explanation: |
-  When the nozzle travels from one spot to another, it normally takes the shortest
-  path, even straight across an outer wall. Any plastic oozing out on the way, or
-  the nozzle tip touching the wall, leaves small blobs, zits or fine strings on
-  the outside of the part.
+  Wenn die Düse von einer Stelle zur nächsten fährt, nimmt sie normalerweise den
+  kürzesten Weg, auch quer über eine Außenwand. Plastik, das dabei aus der Düse
+  tropft, oder die Düsenspitze selbst hinterlassen kleine Pickel, Blobs oder feine
+  Fäden außen am Teil.
 
-  With "Avoid crossing wall" the travel is routed around the walls (inside the
-  part) whenever the detour is not too long. This is especially helpful with PETG
-  and TPU, which ooze more, and on parts with several separate islands per layer.
+  Mit "Avoid crossing wall" wird die Leerfahrt um die Wände herum (innerhalb des
+  Teils) geführt, solange der Umweg nicht zu lang ist. Das hilft besonders bei
+  PETG und TPU, die stärker nachtropfen, und bei Teilen mit mehreren getrennten
+  Inseln pro Schicht.
 tradeoffs: |
-  Slightly longer travel paths and print time. "Max detour length" limits how far
-  the slicer will go out of its way.
+  Etwas längere Fahrwege und Druckzeit. "Max detour length" begrenzt, wie weit der
+  Slicer einen Umweg fahren darf.
 preset:
   type: process
   values:

@@ -1,32 +1,32 @@
-# Categories shown in the web app, in this order.
-# Each setting file lives in settings/<category-id>/<setting-id>.yaml
+# Kategorien in der Web-App, in dieser Reihenfolge.
+# Jede Setting-Datei liegt in settings/<kategorie-id>/<setting-id>.yaml
 - id: seams
-  name: Seams
-  description: Where each wall loop starts and ends, and how visible that point is.
+  name: Nähte (Seams)
+  description: Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist.
 - id: walls
-  name: Walls
-  description: How the outer and inner perimeters are generated and ordered.
+  name: Wände (Walls)
+  description: Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden.
 - id: surfaces
-  name: Top surfaces
-  description: Flat top faces, ironing and top shell patterns.
+  name: Oberseiten (Top surfaces)
+  description: Flache Oberseiten, Ironing und Muster der oberen Schichten.
 - id: layers
-  name: Layer height
-  description: Vertical resolution, layer lines on curved surfaces.
+  name: Schichthöhe (Layer height)
+  description: Vertikale Auflösung und Schichtlinien auf gewölbten Flächen.
 - id: precision
-  name: Precision
-  description: Dimensional accuracy and first-layer compensation.
+  name: Präzision (Precision)
+  description: Maßgenauigkeit und Ausgleich der ersten Schicht.
 - id: speed
-  name: Speed & overhangs
-  description: Print speeds and accelerations that affect surface finish.
+  name: Geschwindigkeit & Überhänge
+  description: Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen.
 - id: stringing
-  name: Stringing & blobs
-  description: Travel moves, oozing and zits on visible surfaces.
+  name: Fäden & Pickel (Stringing)
+  description: Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen.
 - id: supports
-  name: Supports
-  description: Support structures that remove cleanly and leave good undersides.
+  name: Stützen (Supports)
+  description: Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen.
 - id: adhesion
-  name: Bed adhesion
-  description: Brims and other help to keep parts flat on the plate.
+  name: Haftung (Bed adhesion)
+  description: Brims und andere Hilfen, damit Teile flach auf der Platte bleiben.
 - id: multi-material
-  name: Multi-material (H2D)
-  description: Dual-nozzle and multi-filament features of the H2D.
+  name: Mehrmaterial (H2D)
+  description: Funktionen für zwei Düsen und mehrere Filamente beim H2D.

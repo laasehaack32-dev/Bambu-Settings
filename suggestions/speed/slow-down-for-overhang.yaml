@@ -1,7 +1,7 @@
 id: slow-down-for-overhang
-title: Slow down for overhang
+title: "Slow down for overhang"
 category: speed
-summary: Print overhanging walls slower so they have time to cool and do not curl or droop.
+summary: "Überhängende Wände langsamer drucken, damit sie abkühlen können und sich nicht aufrollen oder durchhängen."
 recommended: "On"
 bambu_default: "On"
 location: "Process > Speed > Other layers speed > Slow down for overhang"
@@ -9,18 +9,19 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [overhangs, surface-quality, default, beginner]
 explanation: |
-  The more a wall hangs out over the layer below, the less support it has and the
-  more it needs cooling before the next layer. With this option on, Bambu Studio
-  measures how far each wall section overhangs (10 %, 25 %, 50 %, 75 % of the
-  line width and fully unsupported) and uses the slower speeds you set for each
-  range.
+  Je weiter eine Wand über die Schicht darunter hinausragt, desto weniger Halt hat
+  sie und desto mehr Kühlung braucht sie vor der nächsten Schicht. Ist die Option
+  aktiv, misst Bambu Studio, wie weit jeder Wandabschnitt übersteht (10 %, 25 %,
+  50 %, 75 % der Linienbreite und komplett frei), und nutzt für jeden Bereich die
+  langsamere Geschwindigkeit, die du eingestellt hast.
 
-  Keep it on. If overhangs still curl up, lower the speeds for the 50 %, 75 % and
-  100 % ranges a bit and make sure the part cooling fan is not limited by the
-  filament profile.
+  Lass sie an. Wenn Überhänge sich trotzdem hochbiegen, senke die
+  Geschwindigkeiten für 50 %, 75 % und 100 % etwas und prüfe, ob der Bauteillüfter
+  im Filamentprofil nicht begrenzt ist.
 tradeoffs: |
-  Parts with many overhangs take a little longer. Sudden speed changes can show a
-  slight band on the wall in rare cases.
+  Teile mit vielen Überhängen dauern etwas länger. Plötzliche
+  Geschwindigkeitswechsel können in seltenen Fällen ein leichtes Band auf der Wand
+  zeigen.
 preset:
   type: process
   values:
