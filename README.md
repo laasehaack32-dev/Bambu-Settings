@@ -25,7 +25,7 @@ Daraus entstehen:
 
 | Ordner | Inhalt |
 | --- | --- |
-| `settings/` | **Dein Katalog.** Startet mit einem einzigen Beispiel (`settings/stringing/avoid-crossing-walls.yaml`), das du ändern oder löschen kannst. |
+| `settings/` | **Dein Katalog.** Nur Settings, die du ausgewählt hast. |
 | `profiles/` | **Deine Profilbibliothek**: fertige Presets für bestimmte Drucke (z. B. Vase). Startet mit einem Beispiel. |
 | `suggestions/` | Optionale, recherchierte Vorschläge. **Nicht** in deinem Katalog und nicht in der Web-App, bis du sie übernimmst. |
 | `docs/` | Die erzeugte Web-App. Nicht von Hand bearbeiten. |

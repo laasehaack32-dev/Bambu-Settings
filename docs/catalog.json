@@ -23,6 +23,7 @@
       "updated": "2026-12-20",
       "origin": {
         "reduce_crossing_wall": "avoid-crossing-walls",
+        "max_travel_detour_distance": "avoid-crossing-walls",
         "bottom_shell_layers": "override",
         "sparse_infill_density": "override",
         "spiral_mode": "override",
@@ -37,6 +38,7 @@
         "print_settings_id": "Beispiel Vase @H2D",
         "version": "2.0.0.0",
         "bottom_shell_layers": "4",
+        "max_travel_detour_distance": "300",
         "reduce_crossing_wall": "1",
         "sparse_infill_density": "0%",
         "spiral_mode": "1",
@@ -129,33 +131,41 @@
       "id": "avoid-crossing-walls",
       "title": "Avoid crossing wall",
       "category": "stringing",
-      "summary": "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen.",
-      "recommended": "On",
-      "bambu_default": "Off",
-      "location": "Process > Quality > Advanced > Avoid crossing wall",
+      "summary": "Leerfahrten werden innerhalb des Teils um die Außenwände herumgeführt, maximal 300 mm Umweg. Für saubere Außenwände ohne Blobs, besonders bei PETG.",
+      "recommended": "On + Max detour length 300 mm",
+      "bambu_default": "Off, Max detour length 0 (= ohne Limit)",
+      "location": "Process > Quality > Advanced > Avoid crossing wall / Avoid crossing wall - Max detour length",
       "printer": "Bambu Lab H2D",
       "materials": [
-        "PLA",
         "PETG",
+        "PLA",
         "ABS",
         "ASA",
         "TPU"
       ],
       "tags": [
-        "example",
         "stringing",
         "surface-quality",
-        "beginner"
+        "PETG"
       ],
-      "explanation": "Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und\nnächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse\ndie bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann\nArtefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone\netwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die\nDüsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.\nErgebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.\n\nMit \"Avoid crossing wall\" (Key `reduce_crossing_wall`) berechnet Bambu Studio\neinen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht\nschneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er\nunsichtbar bleibt. \"Avoid crossing wall - Max detour length\" begrenzt den Umweg,\nabsolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine\nBegrenzung (H2D-Standard). Mit \"Includes support\" werden auch Stützstrukturen\numfahren.\n\nDer Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem\nNachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen\nLeerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt\nsie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die\nÜberfahrt ganz.\n",
-      "tradeoffs": "Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während\nder Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen\nInseln kann der Umweg spürbar werden, dann \"Max detour length\" z. B. auf 200 %\nsetzen. Etwas längere Slicing-Zeit.\n",
+      "explanation": "Ohne diese Option plant Bambu Studio jede Leerfahrt als Gerade vom letzten Punkt\nzum nächsten Startpunkt. Schneidet diese Gerade eine Außenkontur des aktuellen\nLayers, fährt die Düse knapp über die gerade gedruckte, noch warme Außenwand.\nDort entstehen die typischen Artefakte: Restdruck in der Schmelzzone drückt\ntrotz Retraction Material heraus, das an der Wandkante hängen bleibt (Blob/Zit),\nder Faden zwischen Düse und Wand reißt außen ab (Stringing), und die Düsenspitze\nkann die Wand streifen und eine matte Spur ziehen.\n\nMit \"Avoid crossing wall\" (`reduce_crossing_wall`) baut Bambu Studio pro Layer\neine Grenzkontur: die Layer-Slices, um etwa das 1,5-Fache des Perimeterabstands\nnach innen versetzt. Leerfahrten, die diese Kontur verlassen würden, werden über\nPunkte entlang der Kontur umgeleitet, sodass die Düse im Inneren des Teils (über\nInfill und Innenwänden) bleibt. Was dort heraustropft, landet unsichtbar im\nInneren. Geplant wird ein Umweg nur, wenn die direkte Fahrt länger ist als der\n\"Travel distance threshold\" (`retraction_minimum_travel`) des Filaments; kürzere\nFahrten bleiben gerade. Bleibt der Umweg komplett im Teil, kann der Slicer\nzusätzlich den Wipe-Weg zurücksetzen, weil kein sichtbarer Faden entstehen kann.\n\n\"Max detour length\" (`max_travel_detour_distance`) begrenzt den Mehrweg:\nVerglichen wird (Länge des Umwegs minus direkte Strecke) mit dem Grenzwert, als\nabsoluter Wert in mm oder in % der direkten Strecke. Wird er überschritten,\nfällt Bambu Studio auf die gerade Fahrt zurück, inklusive normaler Retraction\nund Z-Hop. 0 bedeutet kein Limit. 300 mm ist bewusst großzügig: Praktisch jeder\nUmweg innerhalb eines Teils auf der H2D-Platte wird gefahren, nur extreme Wege\n(z. B. um sehr große, verschachtelte Konturen herum) werden abgeschnitten, damit\ndie Druckzeit nicht ausufert. Bei 1000 mm/s Fahrgeschwindigkeit kosten selbst\n300 mm Umweg nur rund 0,3 s plus Beschleunigungsphasen.\n\nBesonders wirksam ist das bei PETG: Es hat bei Drucktemperatur eine niedrige\nSchmelzviskosität und neigt stark zum Nachlaufen. Gleichzeitig haftet es gut an\nbereits gedrucktem PETG, sodass jeder Tropfen an der Außenwand kleben bleibt.\nAuch TPU (lange Retraction-Wege ungünstig) und Teile mit vielen Inseln pro Layer\nprofitieren deutlich. Die Option ergänzt Retraction, Wipe und Z-Hop, ersetzt sie\naber nicht: Z-Hop hebt die Düse nur über die Wand, Avoid crossing wall vermeidet\ndie Überfahrt ganz. Mit \"Avoid crossing wall - Includes support\" werden\nzusätzlich Stützstrukturen als Grenze behandelt.\n",
+      "tradeoffs": "Längere Fahrwege und damit etwas mehr Druckzeit, vor allem bei vielen Inseln pro\nLayer. Während des längeren Umwegs hat die Düse mehr Zeit zum Nachlaufen; das\nMaterial landet aber im Inneren. Fahrten zwischen getrennten Objekten oder\nInseln, die zwangsläufig eine Außenwand verlassen, bleiben gerade und werden\nüber Retraction und Z-Hop abgesichert. Etwas längere Slicing-Zeit bei komplexen\nLayern.\n",
       "preset": {
         "type": "process",
         "values": {
-          "reduce_crossing_wall": true
+          "reduce_crossing_wall": true,
+          "max_travel_detour_distance": "300"
         }
       },
       "sources": [
+        {
+          "title": "Bambu Studio source: PrintConfig.cpp (reduce_crossing_wall, max_travel_detour_distance)",
+          "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+        },
+        {
+          "title": "Bambu Studio source: AvoidCrossingPerimeters.cpp (travel_to, max detour check)",
+          "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/GCode/AvoidCrossingPerimeters.cpp"
+        },
         {
           "title": "Bambu Lab Wiki: Quality advance settings",
           "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
