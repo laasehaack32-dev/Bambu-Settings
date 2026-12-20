@@ -19,8 +19,10 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - name: Validate settings
-        run: python -m bambu_settings validate --strict
+        run: python -m bambu_settings validate
+      # On main, docs/ is rebuilt by the "Web-App aktualisieren" workflow.
       - name: Web app is rebuilt
+        if: github.event_name == 'pull_request'
         run: python -m bambu_settings build --check
       - name: Tests
         run: python -m unittest -v

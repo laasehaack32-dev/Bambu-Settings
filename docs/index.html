@@ -61,7 +61,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  button, input, select { font: inherit; color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   a { color: var(--accent); }
 
   /* Header */
@@ -149,6 +149,23 @@
   table.kv td.o { color: var(--muted); white-space: nowrap; }
   .linklist button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; }
   .linklist button:hover { border-color: var(--accent); }
+  .form label.f { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+  .form label.f small { font-weight: 400; color: var(--muted); }
+  .form input[type=text], .form select, .form textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; outline: none;
+  }
+  .form textarea { min-height: 90px; resize: vertical; line-height: 1.45; }
+  .form textarea.big { min-height: 220px; }
+  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form .kvrow { display: grid; grid-template-columns: 1fr 1fr 34px; gap: 8px; margin-bottom: 6px; }
+  .form .err { color: #e5484d; font-size: 13px; margin-top: 4px; }
+  .form .checks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .form .checks label { display: inline-flex; gap: 6px; align-items: center; background: var(--chip); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+  .form details { margin-top: 18px; }
+  .form summary { cursor: pointer; font-weight: 600; }
+  .form pre.keys { max-height: 260px; }
+  .hint { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 16px; }
   .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .results-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
   .results-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
@@ -300,6 +317,10 @@
         <h2 id="resultTitle">Alle Settings</h2>
         <p id="resultSub"></p>
       </div>
+      <button class="btn primary" id="newSetting">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Neues Setting
+      </button>
     </div>
     <div class="active-filters" id="active"></div>
     <div class="grid" id="grid"></div>
@@ -324,7 +345,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script id="catalog-data" type="application/json">{"profiles": [{"id": "example-vase", "name": "Beispiel Vase @H2D", "description": "BEISPIEL-Profil, zeigt nur das Format. Einwandige Vase im Spiral-Vase-Modus: Die\nAußenwand wird als durchgehende Spirale ohne Z-Sprung gedruckt, dadurch gibt es\nkeine Naht. Bodenschichten massiv, kein Deckel, kein Infill.\n", "base_preset": "0.20mm Standard @BBL H2D", "tags": ["example", "vase"], "settings": ["avoid-crossing-walls"], "overrides": {"bottom_shell_layers": "4", "sparse_infill_density": "0%", "spiral_mode": "1", "top_shell_layers": "0", "wall_loops": "1"}, "notes": "Ersetze dieses Beispiel durch dein eigenes Vasen-Profil, z. B. mit:\nbambu-settings profile import <deine-vase.json>\n", "updated": "2026-12-20", "origin": {"reduce_crossing_wall": "avoid-crossing-walls", "max_travel_detour_distance": "avoid-crossing-walls", "bottom_shell_layers": "override", "sparse_infill_density": "override", "spiral_mode": "override", "top_shell_layers": "override", "wall_loops": "override"}, "preset": {"from": "User", "inherits": "0.20mm Standard @BBL H2D", "is_custom_defined": "0", "name": "Beispiel Vase @H2D", "print_settings_id": "Beispiel Vase @H2D", "version": "2.0.0.0", "bottom_shell_layers": "4", "max_travel_detour_distance": "300", "reduce_crossing_wall": "1", "sparse_infill_density": "0%", "spiral_mode": "1", "top_shell_layers": "0", "wall_loops": "1"}}], "categories": [{"id": "seams", "name": "Nähte (Seams)", "description": "Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist."}, {"id": "walls", "name": "Wände (Walls)", "description": "Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden."}, {"id": "surfaces", "name": "Oberseiten (Top surfaces)", "description": "Flache Oberseiten, Ironing und Muster der oberen Schichten."}, {"id": "layers", "name": "Schichthöhe (Layer height)", "description": "Vertikale Auflösung und Schichtlinien auf gewölbten Flächen."}, {"id": "precision", "name": "Präzision (Precision)", "description": "Maßgenauigkeit und Ausgleich der ersten Schicht."}, {"id": "speed", "name": "Geschwindigkeit & Überhänge", "description": "Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen."}, {"id": "stringing", "name": "Fäden & Pickel (Stringing)", "description": "Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen."}, {"id": "supports", "name": "Stützen (Supports)", "description": "Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen."}, {"id": "adhesion", "name": "Haftung (Bed adhesion)", "description": "Brims und andere Hilfen, damit Teile flach auf der Platte bleiben."}, {"id": "multi-material", "name": "Mehrmaterial (H2D)", "description": "Funktionen für zwei Düsen und mehrere Filamente beim H2D."}], "tags": {"example": "Beispiel-Eintrag, der das Format zeigt.", "surface-quality": "Macht sichtbare Oberflächen sauberer.", "seam": "Betrifft die Naht (Start-/Endpunkt der Wandschleifen).", "stringing": "Weniger Fäden, Härchen oder Pickel.", "dimensional-accuracy": "Teile werden maßhaltiger.", "overhangs": "Hilft bei steilen Überhängen und Brücken.", "top-surface": "Betrifft flache Oberseiten.", "first-layer": "Betrifft die erste Schicht auf der Druckplatte.", "warping": "Hilft gegen hochgezogene Ecken.", "supports": "Betrifft Stützstrukturen.", "speed": "Ändert Geschwindigkeit oder Druckzeit spürbar.", "slower": "Der Druck dauert länger.", "strength": "Beeinflusst die Festigkeit.", "fine-detail": "Hilft bei kleinen Details und Schrift.", "multi-material": "Wichtig bei Drucken mit mehreren Filamenten.", "dual-nozzle": "Speziell für die zwei Düsen des H2D.", "beginner": "Sicher zu ändern, leicht verständlich.", "advanced": "Nur ändern, wenn du weißt, warum.", "default": "Der empfohlene Wert ist schon der Bambu-Standard für den H2D.", "PLA": "Empfohlen für PLA.", "PETG": "Empfohlen für PETG.", "ABS": "Empfohlen für ABS.", "ASA": "Empfohlen für ASA.", "TPU": "Empfohlen für TPU.", "vase": "Vasen und einwandige Drucke."}, "settings": [{"id": "avoid-crossing-walls", "title": "Avoid crossing wall", "category": "stringing", "summary": "Leerfahrten werden innerhalb des Teils um die Außenwände herumgeführt, maximal 300 mm Umweg. Für saubere Außenwände ohne Blobs, besonders bei PETG.", "recommended": "On + Max detour length 300 mm", "bambu_default": "Off, Max detour length 0 (= ohne Limit)", "location": "Process > Quality > Advanced > Avoid crossing wall / Avoid crossing wall - Max detour length", "printer": "Bambu Lab H2D", "materials": ["PETG", "PLA", "ABS", "ASA", "TPU"], "tags": ["stringing", "surface-quality", "PETG"], "explanation": "Ohne diese Option plant Bambu Studio jede Leerfahrt als Gerade vom letzten Punkt\nzum nächsten Startpunkt. Schneidet diese Gerade eine Außenkontur des aktuellen\nLayers, fährt die Düse knapp über die gerade gedruckte, noch warme Außenwand.\nDort entstehen die typischen Artefakte: Restdruck in der Schmelzzone drückt\ntrotz Retraction Material heraus, das an der Wandkante hängen bleibt (Blob/Zit),\nder Faden zwischen Düse und Wand reißt außen ab (Stringing), und die Düsenspitze\nkann die Wand streifen und eine matte Spur ziehen.\n\nMit \"Avoid crossing wall\" (`reduce_crossing_wall`) baut Bambu Studio pro Layer\neine Grenzkontur: die Layer-Slices, um etwa das 1,5-Fache des Perimeterabstands\nnach innen versetzt. Leerfahrten, die diese Kontur verlassen würden, werden über\nPunkte entlang der Kontur umgeleitet, sodass die Düse im Inneren des Teils (über\nInfill und Innenwänden) bleibt. Was dort heraustropft, landet unsichtbar im\nInneren. Geplant wird ein Umweg nur, wenn die direkte Fahrt länger ist als der\n\"Travel distance threshold\" (`retraction_minimum_travel`) des Filaments; kürzere\nFahrten bleiben gerade. Bleibt der Umweg komplett im Teil, kann der Slicer\nzusätzlich den Wipe-Weg zurücksetzen, weil kein sichtbarer Faden entstehen kann.\n\n\"Max detour length\" (`max_travel_detour_distance`) begrenzt den Mehrweg:\nVerglichen wird (Länge des Umwegs minus direkte Strecke) mit dem Grenzwert, als\nabsoluter Wert in mm oder in % der direkten Strecke. Wird er überschritten,\nfällt Bambu Studio auf die gerade Fahrt zurück, inklusive normaler Retraction\nund Z-Hop. 0 bedeutet kein Limit. 300 mm ist bewusst großzügig: Praktisch jeder\nUmweg innerhalb eines Teils auf der H2D-Platte wird gefahren, nur extreme Wege\n(z. B. um sehr große, verschachtelte Konturen herum) werden abgeschnitten, damit\ndie Druckzeit nicht ausufert. Bei 1000 mm/s Fahrgeschwindigkeit kosten selbst\n300 mm Umweg nur rund 0,3 s plus Beschleunigungsphasen.\n\nBesonders wirksam ist das bei PETG: Es hat bei Drucktemperatur eine niedrige\nSchmelzviskosität und neigt stark zum Nachlaufen. Gleichzeitig haftet es gut an\nbereits gedrucktem PETG, sodass jeder Tropfen an der Außenwand kleben bleibt.\nAuch TPU (lange Retraction-Wege ungünstig) und Teile mit vielen Inseln pro Layer\nprofitieren deutlich. Die Option ergänzt Retraction, Wipe und Z-Hop, ersetzt sie\naber nicht: Z-Hop hebt die Düse nur über die Wand, Avoid crossing wall vermeidet\ndie Überfahrt ganz. Mit \"Avoid crossing wall - Includes support\" werden\nzusätzlich Stützstrukturen als Grenze behandelt.\n", "tradeoffs": "Längere Fahrwege und damit etwas mehr Druckzeit, vor allem bei vielen Inseln pro\nLayer. Während des längeren Umwegs hat die Düse mehr Zeit zum Nachlaufen; das\nMaterial landet aber im Inneren. Fahrten zwischen getrennten Objekten oder\nInseln, die zwangsläufig eine Außenwand verlassen, bleiben gerade und werden\nüber Retraction und Z-Hop abgesichert. Etwas längere Slicing-Zeit bei komplexen\nLayern.\n", "preset": {"type": "process", "values": {"reduce_crossing_wall": true, "max_travel_detour_distance": "300"}}, "sources": [{"title": "Bambu Studio source: PrintConfig.cpp (reduce_crossing_wall, max_travel_detour_distance)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"}, {"title": "Bambu Studio source: AvoidCrossingPerimeters.cpp (travel_to, max detour check)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/GCode/AvoidCrossingPerimeters.cpp"}, {"title": "Bambu Lab Wiki: Quality advance settings", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"}], "updated": "2026-12-20"}], "export": {"basePreset": "0.20mm Standard @BBL H2D", "version": "2.0.0.0", "variantCount": 7, "perExtruderKeys": ["bridge_speed", "default_acceleration", "enable_height_slowdown", "enable_overhang_speed", "gap_infill_speed", "initial_layer_acceleration", "initial_layer_infill_speed", "initial_layer_speed", "initial_layer_travel_acceleration", "inner_wall_acceleration", "inner_wall_speed", "internal_solid_infill_speed", "outer_wall_acceleration", "outer_wall_speed", "overhang_1_4_speed", "overhang_2_4_speed", "overhang_3_4_speed", "overhang_4_4_speed", "overhang_totally_speed", "slowdown_end_acc", "slowdown_end_height", "slowdown_end_speed", "slowdown_start_acc", "slowdown_start_height", "slowdown_start_speed", "small_perimeter_speed", "small_perimeter_threshold", "sparse_infill_acceleration", "sparse_infill_speed", "support_interface_speed", "support_speed", "top_solid_infill_flow_ratio", "top_surface_acceleration", "top_surface_speed", "travel_acceleration", "travel_short_distance_acceleration", "travel_speed", "travel_speed_z", "vertical_shell_speed"]}}</script>
+<script id="catalog-data" type="application/json">{"profiles": [{"id": "example-vase", "name": "Beispiel Vase @H2D", "description": "BEISPIEL-Profil, zeigt nur das Format. Einwandige Vase im Spiral-Vase-Modus: Die\nAußenwand wird als durchgehende Spirale ohne Z-Sprung gedruckt, dadurch gibt es\nkeine Naht. Bodenschichten massiv, kein Deckel, kein Infill.\n", "base_preset": "0.20mm Standard @BBL H2D", "tags": ["example", "vase"], "settings": ["avoid-crossing-walls"], "overrides": {"bottom_shell_layers": "4", "sparse_infill_density": "0%", "spiral_mode": "1", "top_shell_layers": "0", "wall_loops": "1"}, "notes": "Ersetze dieses Beispiel durch dein eigenes Vasen-Profil, z. B. mit:\nbambu-settings profile import <deine-vase.json>\n", "updated": "2026-12-20", "origin": {"reduce_crossing_wall": "avoid-crossing-walls", "max_travel_detour_distance": "avoid-crossing-walls", "bottom_shell_layers": "override", "sparse_infill_density": "override", "spiral_mode": "override", "top_shell_layers": "override", "wall_loops": "override"}, "preset": {"from": "User", "inherits": "0.20mm Standard @BBL H2D", "is_custom_defined": "0", "name": "Beispiel Vase @H2D", "print_settings_id": "Beispiel Vase @H2D", "version": "2.0.0.0", "bottom_shell_layers": "4", "max_travel_detour_distance": "300", "reduce_crossing_wall": "1", "sparse_infill_density": "0%", "spiral_mode": "1", "top_shell_layers": "0", "wall_loops": "1"}}], "categories": [{"id": "seams", "name": "Nähte (Seams)", "description": "Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist."}, {"id": "walls", "name": "Wände (Walls)", "description": "Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden."}, {"id": "surfaces", "name": "Oberseiten (Top surfaces)", "description": "Flache Oberseiten, Ironing und Muster der oberen Schichten."}, {"id": "layers", "name": "Schichthöhe (Layer height)", "description": "Vertikale Auflösung und Schichtlinien auf gewölbten Flächen."}, {"id": "precision", "name": "Präzision (Precision)", "description": "Maßgenauigkeit und Ausgleich der ersten Schicht."}, {"id": "speed", "name": "Geschwindigkeit & Überhänge", "description": "Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen."}, {"id": "stringing", "name": "Fäden & Pickel (Stringing)", "description": "Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen."}, {"id": "supports", "name": "Stützen (Supports)", "description": "Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen."}, {"id": "adhesion", "name": "Haftung (Bed adhesion)", "description": "Brims und andere Hilfen, damit Teile flach auf der Platte bleiben."}, {"id": "multi-material", "name": "Mehrmaterial (H2D)", "description": "Funktionen für zwei Düsen und mehrere Filamente beim H2D."}], "tags": {"example": "Beispiel-Eintrag, der das Format zeigt.", "surface-quality": "Macht sichtbare Oberflächen sauberer.", "seam": "Betrifft die Naht (Start-/Endpunkt der Wandschleifen).", "stringing": "Weniger Fäden, Härchen oder Pickel.", "dimensional-accuracy": "Teile werden maßhaltiger.", "overhangs": "Hilft bei steilen Überhängen und Brücken.", "top-surface": "Betrifft flache Oberseiten.", "first-layer": "Betrifft die erste Schicht auf der Druckplatte.", "warping": "Hilft gegen hochgezogene Ecken.", "supports": "Betrifft Stützstrukturen.", "speed": "Ändert Geschwindigkeit oder Druckzeit spürbar.", "slower": "Der Druck dauert länger.", "strength": "Beeinflusst die Festigkeit.", "fine-detail": "Hilft bei kleinen Details und Schrift.", "multi-material": "Wichtig bei Drucken mit mehreren Filamenten.", "dual-nozzle": "Speziell für die zwei Düsen des H2D.", "beginner": "Sicher zu ändern, leicht verständlich.", "advanced": "Nur ändern, wenn du weißt, warum.", "default": "Der empfohlene Wert ist schon der Bambu-Standard für den H2D.", "PLA": "Empfohlen für PLA.", "PETG": "Empfohlen für PETG.", "ABS": "Empfohlen für ABS.", "ASA": "Empfohlen für ASA.", "TPU": "Empfohlen für TPU.", "vase": "Vasen und einwandige Drucke."}, "settings": [{"id": "avoid-crossing-walls", "title": "Avoid crossing wall", "category": "stringing", "summary": "Leerfahrten werden innerhalb des Teils um die Außenwände herumgeführt, maximal 300 mm Umweg. Für saubere Außenwände ohne Blobs, besonders bei PETG.", "recommended": "On + Max detour length 300 mm", "bambu_default": "Off, Max detour length 0 (= ohne Limit)", "location": "Process > Quality > Advanced > Avoid crossing wall / Avoid crossing wall - Max detour length", "printer": "Bambu Lab H2D", "materials": ["PETG", "PLA", "ABS", "ASA", "TPU"], "tags": ["stringing", "surface-quality", "PETG"], "explanation": "Ohne diese Option plant Bambu Studio jede Leerfahrt als Gerade vom letzten Punkt\nzum nächsten Startpunkt. Schneidet diese Gerade eine Außenkontur des aktuellen\nLayers, fährt die Düse knapp über die gerade gedruckte, noch warme Außenwand.\nDort entstehen die typischen Artefakte: Restdruck in der Schmelzzone drückt\ntrotz Retraction Material heraus, das an der Wandkante hängen bleibt (Blob/Zit),\nder Faden zwischen Düse und Wand reißt außen ab (Stringing), und die Düsenspitze\nkann die Wand streifen und eine matte Spur ziehen.\n\nMit \"Avoid crossing wall\" (`reduce_crossing_wall`) baut Bambu Studio pro Layer\neine Grenzkontur: die Layer-Slices, um etwa das 1,5-Fache des Perimeterabstands\nnach innen versetzt. Leerfahrten, die diese Kontur verlassen würden, werden über\nPunkte entlang der Kontur umgeleitet, sodass die Düse im Inneren des Teils (über\nInfill und Innenwänden) bleibt. Was dort heraustropft, landet unsichtbar im\nInneren. Geplant wird ein Umweg nur, wenn die direkte Fahrt länger ist als der\n\"Travel distance threshold\" (`retraction_minimum_travel`) des Filaments; kürzere\nFahrten bleiben gerade. Bleibt der Umweg komplett im Teil, kann der Slicer\nzusätzlich den Wipe-Weg zurücksetzen, weil kein sichtbarer Faden entstehen kann.\n\n\"Max detour length\" (`max_travel_detour_distance`) begrenzt den Mehrweg:\nVerglichen wird (Länge des Umwegs minus direkte Strecke) mit dem Grenzwert, als\nabsoluter Wert in mm oder in % der direkten Strecke. Wird er überschritten,\nfällt Bambu Studio auf die gerade Fahrt zurück, inklusive normaler Retraction\nund Z-Hop. 0 bedeutet kein Limit. 300 mm ist bewusst großzügig: Praktisch jeder\nUmweg innerhalb eines Teils auf der H2D-Platte wird gefahren, nur extreme Wege\n(z. B. um sehr große, verschachtelte Konturen herum) werden abgeschnitten, damit\ndie Druckzeit nicht ausufert. Bei 1000 mm/s Fahrgeschwindigkeit kosten selbst\n300 mm Umweg nur rund 0,3 s plus Beschleunigungsphasen.\n\nBesonders wirksam ist das bei PETG: Es hat bei Drucktemperatur eine niedrige\nSchmelzviskosität und neigt stark zum Nachlaufen. Gleichzeitig haftet es gut an\nbereits gedrucktem PETG, sodass jeder Tropfen an der Außenwand kleben bleibt.\nAuch TPU (lange Retraction-Wege ungünstig) und Teile mit vielen Inseln pro Layer\nprofitieren deutlich. Die Option ergänzt Retraction, Wipe und Z-Hop, ersetzt sie\naber nicht: Z-Hop hebt die Düse nur über die Wand, Avoid crossing wall vermeidet\ndie Überfahrt ganz. Mit \"Avoid crossing wall - Includes support\" werden\nzusätzlich Stützstrukturen als Grenze behandelt.\n", "tradeoffs": "Längere Fahrwege und damit etwas mehr Druckzeit, vor allem bei vielen Inseln pro\nLayer. Während des längeren Umwegs hat die Düse mehr Zeit zum Nachlaufen; das\nMaterial landet aber im Inneren. Fahrten zwischen getrennten Objekten oder\nInseln, die zwangsläufig eine Außenwand verlassen, bleiben gerade und werden\nüber Retraction und Z-Hop abgesichert. Etwas längere Slicing-Zeit bei komplexen\nLayern.\n", "preset": {"type": "process", "values": {"reduce_crossing_wall": true, "max_travel_detour_distance": "300"}}, "sources": [{"title": "Bambu Studio source: PrintConfig.cpp (reduce_crossing_wall, max_travel_detour_distance)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"}, {"title": "Bambu Studio source: AvoidCrossingPerimeters.cpp (travel_to, max detour check)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/GCode/AvoidCrossingPerimeters.cpp"}, {"title": "Bambu Lab Wiki: Quality advance settings", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"}], "updated": "2026-12-20", "file": "settings/stringing/avoid-crossing-walls.yaml"}], "repo": "https://github.com/laasehaack32-dev/Bambu-Settings", "export": {"basePreset": "0.20mm Standard @BBL H2D", "version": "2.0.0.0", "variantCount": 7, "perExtruderKeys": ["bridge_speed", "default_acceleration", "enable_height_slowdown", "enable_overhang_speed", "gap_infill_speed", "initial_layer_acceleration", "initial_layer_infill_speed", "initial_layer_speed", "initial_layer_travel_acceleration", "inner_wall_acceleration", "inner_wall_speed", "internal_solid_infill_speed", "outer_wall_acceleration", "outer_wall_speed", "overhang_1_4_speed", "overhang_2_4_speed", "overhang_3_4_speed", "overhang_4_4_speed", "overhang_totally_speed", "slowdown_end_acc", "slowdown_end_height", "slowdown_end_speed", "slowdown_start_acc", "slowdown_start_height", "slowdown_start_speed", "small_perimeter_speed", "small_perimeter_threshold", "sparse_infill_acceleration", "sparse_infill_speed", "support_interface_speed", "support_speed", "top_solid_infill_flow_ratio", "top_surface_acceleration", "top_surface_speed", "travel_acceleration", "travel_short_distance_acceleration", "travel_speed", "travel_speed_z", "vertical_shell_speed"]}}</script>
 <script>
 (function () {
   "use strict";
@@ -476,7 +497,9 @@
       (keys ? '<button class="btn" id="copyKeys">Keys kopieren</button>' : "") + "</div>" +
       (s.sources && s.sources.length ? "<h4>Quellen</h4><div class='sources'>" + s.sources.map(function (x) {
         return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.url) + "</a>";
-      }).join("") + "</div>" : "");
+      }).join("") + "</div>" : "") +
+      (DATA.repo && s.file ? '<h4>Bearbeiten</h4><a class="btn" href="' + esc(DATA.repo + "/edit/main/" + s.file) +
+        '" target="_blank" rel="noopener">Auf GitHub bearbeiten</a><p class="muted" style="font-size:13px">Nach dem Speichern („Commit changes“) ist die Änderung nach 1–2 Minuten hier sichtbar.</p>' : "");
     $("panel").classList.add("open");
     $("panel").setAttribute("aria-hidden", "false");
     $("scrim").classList.add("open");
@@ -638,9 +661,129 @@
     $("tabSettings").classList.toggle("on", v === "settings");
     $("tabProfiles").classList.toggle("on", v === "profiles");
     $("layout").classList.toggle("profiles", v === "profiles");
+    $("newSetting").style.display = v === "profiles" ? "none" : "";
     $("q").placeholder = v === "profiles" ? "Profile suchen, z. B. Vase…" : "Settings suchen, z. B. Naht, seam, PETG…";
     save("bs-view", v);
     render();
+  }
+
+  // ---------------------------------------------------------------- new setting form
+  function slug(x) {
+    return String(x).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function yq(v) { return JSON.stringify(String(v)); }
+  function yblock(text) {
+    var lines = String(text).replace(/\r/g, "").trim().split("\n");
+    return "|\n" + lines.map(function (l) { return l.trim() ? "  " + l.replace(/\s+$/, "") : ""; }).join("\n") + "\n";
+  }
+  function yval(v) {
+    v = String(v).trim();
+    if (/^(true|false)$/i.test(v)) return v.toLowerCase();
+    return yq(v);
+  }
+  function formHtml() {
+    var cats = CATS.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>"; }).join("");
+    var mats = MATERIALS.map(function (m) { return '<label><input type="checkbox" name="mat" value="' + m + '"> ' + m + "</label>"; }).join("");
+    var tags = Object.keys(DATA.tags).filter(function (x) { return MATERIALS.indexOf(x) < 0 && x !== "example"; })
+      .map(function (x) { return '<label title="' + esc(DATA.tags[x]) + '"><input type="checkbox" name="tag" value="' + esc(x) + '"> #' + esc(x) + "</label>"; }).join("");
+    return '<div class="panel-top"><span class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Neues Setting</span><button class="icon-btn" id="closePanel" aria-label="Schließen">✕</button></div>' +
+      '<h2 id="pTitle">Setting hinzufügen</h2>' +
+      '<p class="muted">Name, Wert und Menüpfad englisch wie in Bambu Studio, Beschreibung und Erklärung auf Deutsch.</p>' +
+      '<div class="form" id="form">' +
+      '<label class="f">Name in Bambu Studio *</label><input type="text" id="fTitle" placeholder="z. B. Seam position">' +
+      '<div class="row"><div><label class="f">Kategorie *</label><select id="fCat">' + cats + '</select></div>' +
+      '<div><label class="f">ID <small>(automatisch)</small></label><input type="text" id="fId" placeholder="seam-position"></div></div>' +
+      '<div class="row"><div><label class="f">Empfohlener Wert *</label><input type="text" id="fRec" placeholder="z. B. Aligned"></div>' +
+      '<div><label class="f">Bambu-Standard</label><input type="text" id="fDef" placeholder="optional"></div></div>' +
+      '<label class="f">Wo in Bambu Studio *</label><input type="text" id="fLoc" value="Process > Quality > ">' +
+      '<label class="f">Kurzbeschreibung * <small>(ein Satz für die Karte)</small></label><input type="text" id="fSum">' +
+      '<label class="f">Erklärung * <small>(Leerzeile = neuer Absatz)</small></label><textarea class="big" id="fExp"></textarea>' +
+      '<label class="f">Nachteile</label><textarea id="fTrade"></textarea>' +
+      '<label class="f">Materialien</label><div class="checks">' + mats + "</div>" +
+      '<label class="f">Schlagworte</label><div class="checks">' + tags + "</div>" +
+      '<input type="text" id="fTagsExtra" placeholder="weitere Tags, mit Komma getrennt (klein-mit-bindestrich)" style="margin-top:8px">' +
+      '<details><summary>Für den Preset-Export (optional)</summary>' +
+      '<p class="muted" style="font-size:13px">Bambu-Studio-Config-Key und Wert, z. B. <code>seam_position</code> = <code>back</code>. Ohne Key wird das Setting nur dokumentiert.</p>' +
+      '<div id="fKeys"></div><button class="btn" type="button" id="fAddKey">+ Key hinzufügen</button></details>' +
+      '<details><summary>Quellen (optional)</summary><div id="fSrc"></div><button class="btn" type="button" id="fAddSrc">+ Quelle hinzufügen</button></details>' +
+      '<div class="err" id="fErr"></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">' +
+      '<button class="btn primary" type="button" id="fSave">Auf GitHub speichern</button>' +
+      '<button class="btn" type="button" id="fCopy">YAML kopieren</button></div>' +
+      '<div class="hint">So geht es weiter: GitHub öffnet sich mit der fertigen Datei. Dort unten bzw. oben rechts auf <b>„Commit changes…“</b> und nochmal <b>„Commit changes“</b> klicken. Nach 1–2 Minuten ist das Setting hier in der Web-App.</div>' +
+      '<details open><summary>Vorschau der Datei</summary><pre class="keys" id="fPreview"></pre></details>' +
+      "</div>";
+  }
+  function kvRow(a, b, pa, pb) {
+    var d = document.createElement("div"); d.className = "kvrow";
+    d.innerHTML = '<input type="text" placeholder="' + pa + '" value="' + esc(a || "") + '"><input type="text" placeholder="' + pb + '" value="' + esc(b || "") + '"><button class="icon-btn" type="button" aria-label="Entfernen" style="width:34px;height:38px">✕</button>';
+    d.querySelector("button").onclick = function () { d.remove(); updateForm(); };
+    return d;
+  }
+  function collectForm() {
+    function v(id) { return $(id).value.trim(); }
+    var title = v("fTitle"), id = v("fId") || slug(title), cat = $("fCat").value;
+    var mats = [].slice.call(document.querySelectorAll('#form input[name=mat]:checked')).map(function (x) { return x.value; });
+    var tags = [].slice.call(document.querySelectorAll('#form input[name=tag]:checked')).map(function (x) { return x.value; });
+    v("fTagsExtra").split(",").forEach(function (x) { x = slug(x); if (x && tags.indexOf(x) < 0) tags.push(x); });
+    mats.forEach(function (m) { if (tags.indexOf(m) < 0) tags.push(m); });
+    var keys = [].slice.call($("fKeys").children).map(function (r) { var i = r.querySelectorAll("input"); return [i[0].value.trim(), i[1].value.trim()]; }).filter(function (x) { return x[0]; });
+    var srcs = [].slice.call($("fSrc").children).map(function (r) { var i = r.querySelectorAll("input"); return [i[0].value.trim(), i[1].value.trim()]; }).filter(function (x) { return x[1]; });
+    var errs = [];
+    if (!title) errs.push("Name fehlt.");
+    if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) errs.push("Die ID darf nur kleine Buchstaben, Zahlen und Bindestriche enthalten.");
+    if (byId(id)) errs.push("Die ID „" + id + "“ gibt es schon. Bitte eine andere wählen oder das bestehende Setting bearbeiten.");
+    if (!v("fRec")) errs.push("Empfohlener Wert fehlt.");
+    if (!v("fLoc")) errs.push("Menüpfad fehlt.");
+    if (!v("fSum")) errs.push("Kurzbeschreibung fehlt.");
+    if (!v("fExp")) errs.push("Erklärung fehlt.");
+    keys.forEach(function (k) { if (!/^[a-z0-9_]+$/.test(k[0])) errs.push("Key „" + k[0] + "“: nur kleine Buchstaben, Zahlen und _."); if (!k[1]) errs.push("Wert für „" + k[0] + "“ fehlt."); });
+    srcs.forEach(function (s) { if (!/^https?:\/\//.test(s[1])) errs.push("Quelle muss mit http beginnen: " + s[1]); });
+    var y = "id: " + id + "\n" + "title: " + yq(title) + "\n" + "category: " + cat + "\n" + "summary: " + yq(v("fSum")) + "\n" +
+      "recommended: " + yq(v("fRec")) + "\n" + (v("fDef") ? "bambu_default: " + yq(v("fDef")) + "\n" : "") +
+      "location: " + yq(v("fLoc")) + "\n" + 'printer: "Bambu Lab H2D"\n' +
+      (mats.length ? "materials: [" + mats.join(", ") + "]\n" : "") +
+      "tags: [" + tags.join(", ") + "]\n" + "explanation: " + yblock(v("fExp") || "-") +
+      (v("fTrade") ? "tradeoffs: " + yblock(v("fTrade")) : "") +
+      (keys.length ? "preset:\n  type: process\n  values:\n" + keys.map(function (k) { return "    " + k[0] + ": " + yval(k[1]) + "\n"; }).join("")
+                   : "preset:\n  type: manual\n") +
+      (srcs.length ? "sources:\n" + srcs.map(function (s) { return "  - title: " + yq(s[0] || s[1]) + "\n    url: " + yq(s[1]) + "\n"; }).join("") : "sources: []\n") +
+      'updated: "' + new Date().toISOString().slice(0, 10) + '"\n';
+    return { id: id, path: "settings/" + cat + "/" + id + ".yaml", yaml: y, errors: errs };
+  }
+  var idTouched = false;
+  function updateForm() {
+    if (!idTouched) $("fId").value = slug($("fTitle").value);
+    var r = collectForm();
+    $("fPreview").textContent = "# " + r.path + "\n" + r.yaml;
+    $("fErr").innerHTML = "";
+    return r;
+  }
+  function openForm() {
+    lastFocus = document.activeElement;
+    idTouched = false;
+    $("panelInner").innerHTML = formHtml();
+    $("panel").classList.add("open");
+    $("panel").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("open");
+    $("panel").scrollTop = 0;
+    if (state.cat) $("fCat").value = state.cat;
+    $("form").addEventListener("input", updateForm);
+    $("form").addEventListener("change", updateForm);
+    $("fId").addEventListener("input", function () { idTouched = true; });
+    $("fAddKey").onclick = function () { $("fKeys").appendChild(kvRow("", "", "key, z. B. seam_position", "Wert, z. B. back")); };
+    $("fAddSrc").onclick = function () { $("fSrc").appendChild(kvRow("", "", "Titel", "https://…")); };
+    $("fCopy").onclick = function () { copy(updateForm().yaml); };
+    $("fSave").onclick = function () {
+      var r = updateForm();
+      if (r.errors.length) { $("fErr").innerHTML = r.errors.map(esc).join("<br>"); $("fErr").scrollIntoView({ block: "center" }); return; }
+      if (!DATA.repo) { toast("Kein GitHub-Repo konfiguriert – bitte YAML kopieren."); return; }
+      var url = DATA.repo + "/new/main?filename=" + encodeURIComponent(r.path) + "&value=" + encodeURIComponent(r.yaml);
+      window.open(url, "_blank", "noopener");
+    };
+    updateForm();
+    $("fTitle").focus();
   }
 
   function render() {
@@ -681,6 +824,7 @@
     }
   });
   $("scrim").addEventListener("click", closePanel);
+  $("newSetting").addEventListener("click", openForm);
   $("tabSettings").addEventListener("click", function () { closePanel(); setView("settings"); });
   $("tabProfiles").addEventListener("click", function () { closePanel(); setView("profiles"); });
   $("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
