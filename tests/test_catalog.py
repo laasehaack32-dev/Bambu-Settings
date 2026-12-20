@@ -92,8 +92,11 @@ class SiteTests(unittest.TestCase):
         data = json.loads(html[start:html.index("</script>", start)])
         self.assertEqual(len(data["settings"]), len(cat.settings))
 
-    def test_docs_up_to_date(self):
-        self.assertTrue(site.is_up_to_date(load_catalog()), "run: python -m bambu_settings build")
+    def test_payload_has_edit_links(self):
+        data = site.catalog_payload(load_catalog())
+        self.assertTrue(data["repo"].startswith("https://github.com/"))
+        for s in data["settings"]:
+            self.assertTrue(s["file"].startswith("settings/") and s["file"].endswith(".yaml"))
 
 
 if __name__ == "__main__":

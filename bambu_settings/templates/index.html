@@ -61,7 +61,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  button, input, select { font: inherit; color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
   a { color: var(--accent); }
 
   /* Header */
@@ -149,6 +149,23 @@
   table.kv td.o { color: var(--muted); white-space: nowrap; }
   .linklist button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; }
   .linklist button:hover { border-color: var(--accent); }
+  .form label.f { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+  .form label.f small { font-weight: 400; color: var(--muted); }
+  .form input[type=text], .form select, .form textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; outline: none;
+  }
+  .form textarea { min-height: 90px; resize: vertical; line-height: 1.45; }
+  .form textarea.big { min-height: 220px; }
+  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form .kvrow { display: grid; grid-template-columns: 1fr 1fr 34px; gap: 8px; margin-bottom: 6px; }
+  .form .err { color: #e5484d; font-size: 13px; margin-top: 4px; }
+  .form .checks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .form .checks label { display: inline-flex; gap: 6px; align-items: center; background: var(--chip); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+  .form details { margin-top: 18px; }
+  .form summary { cursor: pointer; font-weight: 600; }
+  .form pre.keys { max-height: 260px; }
+  .hint { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 16px; }
   .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .results-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
   .results-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
@@ -300,6 +317,10 @@
         <h2 id="resultTitle">Alle Settings</h2>
         <p id="resultSub"></p>
       </div>
+      <button class="btn primary" id="newSetting">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Neues Setting
+      </button>
     </div>
     <div class="active-filters" id="active"></div>
     <div class="grid" id="grid"></div>
@@ -476,7 +497,9 @@
       (keys ? '<button class="btn" id="copyKeys">Keys kopieren</button>' : "") + "</div>" +
       (s.sources && s.sources.length ? "<h4>Quellen</h4><div class='sources'>" + s.sources.map(function (x) {
         return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.url) + "</a>";
-      }).join("") + "</div>" : "");
+      }).join("") + "</div>" : "") +
+      (DATA.repo && s.file ? '<h4>Bearbeiten</h4><a class="btn" href="' + esc(DATA.repo + "/edit/main/" + s.file) +
+        '" target="_blank" rel="noopener">Auf GitHub bearbeiten</a><p class="muted" style="font-size:13px">Nach dem Speichern („Commit changes“) ist die Änderung nach 1–2 Minuten hier sichtbar.</p>' : "");
     $("panel").classList.add("open");
     $("panel").setAttribute("aria-hidden", "false");
     $("scrim").classList.add("open");
@@ -638,9 +661,129 @@
     $("tabSettings").classList.toggle("on", v === "settings");
     $("tabProfiles").classList.toggle("on", v === "profiles");
     $("layout").classList.toggle("profiles", v === "profiles");
+    $("newSetting").style.display = v === "profiles" ? "none" : "";
     $("q").placeholder = v === "profiles" ? "Profile suchen, z. B. Vase…" : "Settings suchen, z. B. Naht, seam, PETG…";
     save("bs-view", v);
     render();
+  }
+
+  // ---------------------------------------------------------------- new setting form
+  function slug(x) {
+    return String(x).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function yq(v) { return JSON.stringify(String(v)); }
+  function yblock(text) {
+    var lines = String(text).replace(/\r/g, "").trim().split("\n");
+    return "|\n" + lines.map(function (l) { return l.trim() ? "  " + l.replace(/\s+$/, "") : ""; }).join("\n") + "\n";
+  }
+  function yval(v) {
+    v = String(v).trim();
+    if (/^(true|false)$/i.test(v)) return v.toLowerCase();
+    return yq(v);
+  }
+  function formHtml() {
+    var cats = CATS.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>"; }).join("");
+    var mats = MATERIALS.map(function (m) { return '<label><input type="checkbox" name="mat" value="' + m + '"> ' + m + "</label>"; }).join("");
+    var tags = Object.keys(DATA.tags).filter(function (x) { return MATERIALS.indexOf(x) < 0 && x !== "example"; })
+      .map(function (x) { return '<label title="' + esc(DATA.tags[x]) + '"><input type="checkbox" name="tag" value="' + esc(x) + '"> #' + esc(x) + "</label>"; }).join("");
+    return '<div class="panel-top"><span class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Neues Setting</span><button class="icon-btn" id="closePanel" aria-label="Schließen">✕</button></div>' +
+      '<h2 id="pTitle">Setting hinzufügen</h2>' +
+      '<p class="muted">Name, Wert und Menüpfad englisch wie in Bambu Studio, Beschreibung und Erklärung auf Deutsch.</p>' +
+      '<div class="form" id="form">' +
+      '<label class="f">Name in Bambu Studio *</label><input type="text" id="fTitle" placeholder="z. B. Seam position">' +
+      '<div class="row"><div><label class="f">Kategorie *</label><select id="fCat">' + cats + '</select></div>' +
+      '<div><label class="f">ID <small>(automatisch)</small></label><input type="text" id="fId" placeholder="seam-position"></div></div>' +
+      '<div class="row"><div><label class="f">Empfohlener Wert *</label><input type="text" id="fRec" placeholder="z. B. Aligned"></div>' +
+      '<div><label class="f">Bambu-Standard</label><input type="text" id="fDef" placeholder="optional"></div></div>' +
+      '<label class="f">Wo in Bambu Studio *</label><input type="text" id="fLoc" value="Process > Quality > ">' +
+      '<label class="f">Kurzbeschreibung * <small>(ein Satz für die Karte)</small></label><input type="text" id="fSum">' +
+      '<label class="f">Erklärung * <small>(Leerzeile = neuer Absatz)</small></label><textarea class="big" id="fExp"></textarea>' +
+      '<label class="f">Nachteile</label><textarea id="fTrade"></textarea>' +
+      '<label class="f">Materialien</label><div class="checks">' + mats + "</div>" +
+      '<label class="f">Schlagworte</label><div class="checks">' + tags + "</div>" +
+      '<input type="text" id="fTagsExtra" placeholder="weitere Tags, mit Komma getrennt (klein-mit-bindestrich)" style="margin-top:8px">' +
+      '<details><summary>Für den Preset-Export (optional)</summary>' +
+      '<p class="muted" style="font-size:13px">Bambu-Studio-Config-Key und Wert, z. B. <code>seam_position</code> = <code>back</code>. Ohne Key wird das Setting nur dokumentiert.</p>' +
+      '<div id="fKeys"></div><button class="btn" type="button" id="fAddKey">+ Key hinzufügen</button></details>' +
+      '<details><summary>Quellen (optional)</summary><div id="fSrc"></div><button class="btn" type="button" id="fAddSrc">+ Quelle hinzufügen</button></details>' +
+      '<div class="err" id="fErr"></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">' +
+      '<button class="btn primary" type="button" id="fSave">Auf GitHub speichern</button>' +
+      '<button class="btn" type="button" id="fCopy">YAML kopieren</button></div>' +
+      '<div class="hint">So geht es weiter: GitHub öffnet sich mit der fertigen Datei. Dort unten bzw. oben rechts auf <b>„Commit changes…“</b> und nochmal <b>„Commit changes“</b> klicken. Nach 1–2 Minuten ist das Setting hier in der Web-App.</div>' +
+      '<details open><summary>Vorschau der Datei</summary><pre class="keys" id="fPreview"></pre></details>' +
+      "</div>";
+  }
+  function kvRow(a, b, pa, pb) {
+    var d = document.createElement("div"); d.className = "kvrow";
+    d.innerHTML = '<input type="text" placeholder="' + pa + '" value="' + esc(a || "") + '"><input type="text" placeholder="' + pb + '" value="' + esc(b || "") + '"><button class="icon-btn" type="button" aria-label="Entfernen" style="width:34px;height:38px">✕</button>';
+    d.querySelector("button").onclick = function () { d.remove(); updateForm(); };
+    return d;
+  }
+  function collectForm() {
+    function v(id) { return $(id).value.trim(); }
+    var title = v("fTitle"), id = v("fId") || slug(title), cat = $("fCat").value;
+    var mats = [].slice.call(document.querySelectorAll('#form input[name=mat]:checked')).map(function (x) { return x.value; });
+    var tags = [].slice.call(document.querySelectorAll('#form input[name=tag]:checked')).map(function (x) { return x.value; });
+    v("fTagsExtra").split(",").forEach(function (x) { x = slug(x); if (x && tags.indexOf(x) < 0) tags.push(x); });
+    mats.forEach(function (m) { if (tags.indexOf(m) < 0) tags.push(m); });
+    var keys = [].slice.call($("fKeys").children).map(function (r) { var i = r.querySelectorAll("input"); return [i[0].value.trim(), i[1].value.trim()]; }).filter(function (x) { return x[0]; });
+    var srcs = [].slice.call($("fSrc").children).map(function (r) { var i = r.querySelectorAll("input"); return [i[0].value.trim(), i[1].value.trim()]; }).filter(function (x) { return x[1]; });
+    var errs = [];
+    if (!title) errs.push("Name fehlt.");
+    if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) errs.push("Die ID darf nur kleine Buchstaben, Zahlen und Bindestriche enthalten.");
+    if (byId(id)) errs.push("Die ID „" + id + "“ gibt es schon. Bitte eine andere wählen oder das bestehende Setting bearbeiten.");
+    if (!v("fRec")) errs.push("Empfohlener Wert fehlt.");
+    if (!v("fLoc")) errs.push("Menüpfad fehlt.");
+    if (!v("fSum")) errs.push("Kurzbeschreibung fehlt.");
+    if (!v("fExp")) errs.push("Erklärung fehlt.");
+    keys.forEach(function (k) { if (!/^[a-z0-9_]+$/.test(k[0])) errs.push("Key „" + k[0] + "“: nur kleine Buchstaben, Zahlen und _."); if (!k[1]) errs.push("Wert für „" + k[0] + "“ fehlt."); });
+    srcs.forEach(function (s) { if (!/^https?:\/\//.test(s[1])) errs.push("Quelle muss mit http beginnen: " + s[1]); });
+    var y = "id: " + id + "\n" + "title: " + yq(title) + "\n" + "category: " + cat + "\n" + "summary: " + yq(v("fSum")) + "\n" +
+      "recommended: " + yq(v("fRec")) + "\n" + (v("fDef") ? "bambu_default: " + yq(v("fDef")) + "\n" : "") +
+      "location: " + yq(v("fLoc")) + "\n" + 'printer: "Bambu Lab H2D"\n' +
+      (mats.length ? "materials: [" + mats.join(", ") + "]\n" : "") +
+      "tags: [" + tags.join(", ") + "]\n" + "explanation: " + yblock(v("fExp") || "-") +
+      (v("fTrade") ? "tradeoffs: " + yblock(v("fTrade")) : "") +
+      (keys.length ? "preset:\n  type: process\n  values:\n" + keys.map(function (k) { return "    " + k[0] + ": " + yval(k[1]) + "\n"; }).join("")
+                   : "preset:\n  type: manual\n") +
+      (srcs.length ? "sources:\n" + srcs.map(function (s) { return "  - title: " + yq(s[0] || s[1]) + "\n    url: " + yq(s[1]) + "\n"; }).join("") : "sources: []\n") +
+      'updated: "' + new Date().toISOString().slice(0, 10) + '"\n';
+    return { id: id, path: "settings/" + cat + "/" + id + ".yaml", yaml: y, errors: errs };
+  }
+  var idTouched = false;
+  function updateForm() {
+    if (!idTouched) $("fId").value = slug($("fTitle").value);
+    var r = collectForm();
+    $("fPreview").textContent = "# " + r.path + "\n" + r.yaml;
+    $("fErr").innerHTML = "";
+    return r;
+  }
+  function openForm() {
+    lastFocus = document.activeElement;
+    idTouched = false;
+    $("panelInner").innerHTML = formHtml();
+    $("panel").classList.add("open");
+    $("panel").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("open");
+    $("panel").scrollTop = 0;
+    if (state.cat) $("fCat").value = state.cat;
+    $("form").addEventListener("input", updateForm);
+    $("form").addEventListener("change", updateForm);
+    $("fId").addEventListener("input", function () { idTouched = true; });
+    $("fAddKey").onclick = function () { $("fKeys").appendChild(kvRow("", "", "key, z. B. seam_position", "Wert, z. B. back")); };
+    $("fAddSrc").onclick = function () { $("fSrc").appendChild(kvRow("", "", "Titel", "https://…")); };
+    $("fCopy").onclick = function () { copy(updateForm().yaml); };
+    $("fSave").onclick = function () {
+      var r = updateForm();
+      if (r.errors.length) { $("fErr").innerHTML = r.errors.map(esc).join("<br>"); $("fErr").scrollIntoView({ block: "center" }); return; }
+      if (!DATA.repo) { toast("Kein GitHub-Repo konfiguriert – bitte YAML kopieren."); return; }
+      var url = DATA.repo + "/new/main?filename=" + encodeURIComponent(r.path) + "&value=" + encodeURIComponent(r.yaml);
+      window.open(url, "_blank", "noopener");
+    };
+    updateForm();
+    $("fTitle").focus();
   }
 
   function render() {
@@ -681,6 +824,7 @@
     }
   });
   $("scrim").addEventListener("click", closePanel);
+  $("newSetting").addEventListener("click", openForm);
   $("tabSettings").addEventListener("click", function () { closePanel(); setView("settings"); });
   $("tabProfiles").addEventListener("click", function () { closePanel(); setView("profiles"); });
   $("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });

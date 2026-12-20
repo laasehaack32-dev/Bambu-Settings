@@ -7,6 +7,7 @@ GitHub Pages and when opened from disk (double-click docs/index.html).
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from . import profiles as prof
@@ -16,6 +17,8 @@ from .export import DEFAULT_BASE_PRESET, H2D_VARIANT_COUNT, PER_EXTRUDER_KEYS, P
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "index.html"
 DOCS_DIR = REPO_ROOT / "docs"
 PLACEHOLDER = "/*__CATALOG_DATA__*/null"
+# GitHub repository used by the web app for "add" and "edit" links.
+REPO_URL = os.environ.get("BAMBU_SETTINGS_REPO", "https://github.com/laasehaack32-dev/Bambu-Settings")
 
 
 def profiles_payload(catalog: Catalog) -> list[dict]:
@@ -34,7 +37,8 @@ def catalog_payload(catalog: Catalog) -> dict:
         "profiles": profiles_payload(catalog),
         "categories": catalog.categories,
         "tags": catalog.tags,
-        "settings": [public_setting(s) for s in catalog.settings],
+        "settings": [dict(public_setting(s), file=s.get("_path")) for s in catalog.settings],
+        "repo": REPO_URL,
         "export": {
             "basePreset": DEFAULT_BASE_PRESET,
             "version": PRESET_VERSION,

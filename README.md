@@ -50,6 +50,25 @@ Daraus entstehen:
 
 ## Ein Setting hinzufügen
 
+### Am einfachsten: das Formular in der Web-App
+
+1. In der Web-App oben rechts auf **„Neues Setting“** klicken.
+2. Felder ausfüllen: Name, Wert und Menüpfad englisch wie in Bambu Studio,
+   Kurzbeschreibung und Erklärung auf Deutsch. Unten siehst du eine Vorschau der Datei.
+3. **„Auf GitHub speichern“** klicken. GitHub öffnet sich mit der fertigen Datei
+   (du musst dort eingeloggt sein). Auf **„Commit changes…“** und dann nochmal
+   **„Commit changes“** klicken.
+4. Fertig. Nach 1–2 Minuten baut sich die Web-App automatisch neu und zeigt das Setting.
+
+Bestehende Settings änderst du genauso: Setting öffnen, ganz unten **„Auf GitHub
+bearbeiten“**, Text ändern, **„Commit changes“**.
+
+Im Hintergrund läuft dafür der Workflow `.github/workflows/update-site.yml`: Er
+prüft die Dateien, baut `docs/` neu und veröffentlicht die Seite. Ob alles
+geklappt hat, siehst du im Repo unter **Actions** (grüner Haken).
+
+### Über die Kommandozeile
+
 ```bash
 bambu-settings add
 ```

@@ -193,8 +193,8 @@ def cmd_build(args) -> int:
 
 def cmd_open(args) -> int:
     index = site.DOCS_DIR / "index.html"
-    if not index.exists():
-        cmd_build(argparse.Namespace(check=False))
+    if cmd_build(argparse.Namespace(check=False)) != 0 and not index.exists():
+        return 1
     webbrowser.open(index.resolve().as_uri())
     print(f"Geöffnet: {index.resolve()}")
     return 0

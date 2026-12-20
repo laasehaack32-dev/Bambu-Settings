@@ -171,9 +171,11 @@
           "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
         }
       ],
-      "updated": "2026-12-20"
+      "updated": "2026-12-20",
+      "file": "settings/stringing/avoid-crossing-walls.yaml"
     }
   ],
+  "repo": "https://github.com/laasehaack32-dev/Bambu-Settings",
   "export": {
     "basePreset": "0.20mm Standard @BBL H2D",
     "version": "2.0.0.0",

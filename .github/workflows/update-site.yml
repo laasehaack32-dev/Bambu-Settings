@@ -1,0 +1,55 @@
+name: Web-App aktualisieren
+
+# Baut docs/ neu, sobald sich Settings oder Profile auf main ändern
+# (z. B. über das Formular "Neues Setting" in der Web-App), und
+# stößt danach den GitHub-Pages-Build an.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "settings/**"
+      - "profiles/**"
+      - "bambu_settings/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Settings prüfen
+        run: python -m bambu_settings validate
+      - name: Web-App bauen
+        run: python -m bambu_settings build
+      - name: Änderungen speichern
+        id: commit
+        run: |
+          if git diff --quiet -- docs; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "Web-App neu gebaut"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Pushes mit GITHUB_TOKEN starten keinen Pages-Build, deshalb hier anstoßen.
+      - name: GitHub Pages neu veröffentlichen
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages-Build konnte nicht angestoßen werden"
