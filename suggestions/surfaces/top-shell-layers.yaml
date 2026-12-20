@@ -1,0 +1,40 @@
+id: top-shell-layers
+title: "Top shell layers"
+category: surfaces
+summary: "Genug massive obere Schichten verhindern, dass sich das Infill auf flachen Oberseiten abzeichnet (\"Pillowing\")."
+recommended: "6 Schichten (mind. 1.0 mm), mehr bei wenig Infill"
+bambu_default: "5 Schichten / 1.0 mm"
+location: "Process > Strength > Top/bottom shells > Top shell layers"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, top-surface, beginner]
+explanation: |
+  Die ersten Solid-Layer über dem Sparse Infill müssen die Infill-Zellen
+  überbrücken. Bei 15 % Gyroid oder Grid sind das Spannweiten von mehreren
+  Millimetern. Die erste Brückenlage hängt zwischen den Infill-Stegen durch, jede
+  weitere Lage glättet diese Welligkeit weiter. Mit zu wenigen Lagen bleibt die
+  Infill-Struktur als Beulen, Rillen oder Löcher sichtbar ("Pillowing"), besonders
+  bei Materialien mit schlechter Brückenfähigkeit (PETG) oder schwacher Kühlung.
+
+  Bambu Studio verwendet den größeren Wert aus "Top shell layers" und "Top shell
+  thickness" (H2D-Standard: 5 Lagen bzw. 1,0 mm). Bei 0,20 mm Layerhöhe greifen
+  beide gleich (1,0 mm); bei 0,12 mm sorgt die Mindestdicke von 1,0 mm automatisch
+  für etwa 9 Lagen. Eine Erhöhung auf 6 Lagen (1,2 mm bei 0,20 mm) gibt Reserve
+  für geringe Infill-Dichten und große Zellen.
+
+  Faustregel: Ab etwa 1,0 bis 1,2 mm Top-Dicke ist Pillowing bei PLA praktisch
+  verschwunden; bei unter 10 % Infill, Lightning-Infill oder PETG eher 1,4 mm und
+  mehr. Alternativ bzw. ergänzend hilft "Internal bridge support thickness" bzw.
+  ein dichteres Infill direkt unter der Oberseite.
+tradeoffs: |
+  Mehr Material und Druckzeit pro Top-Fläche. Ab ausreichender Dicke bringt jede
+  weitere Lage optisch nichts mehr. Bei sehr dünnen Teilen kann die Erhöhung dazu
+  führen, dass gar kein Sparse Infill mehr entsteht.
+preset:
+  type: process
+  values:
+    top_shell_layers: 6
+sources:
+  - title: "Bambu Lab Wiki: Bambu Studio"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio"
+updated: "2026-12-20"

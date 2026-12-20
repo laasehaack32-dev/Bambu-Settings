@@ -1,0 +1,26 @@
+name: Check catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Validate settings
+        run: python -m bambu_settings validate --strict
+      - name: Web app is rebuilt
+        run: python -m bambu_settings build --check
+      - name: Tests
+        run: python -m unittest -v

@@ -1,0 +1,45 @@
+id: tree-supports
+title: "Tree supports"
+category: supports
+summary: "Baumstützen berühren das Modell nur, wo nötig, und lassen sich sauber abbrechen."
+recommended: "tree(auto), Top Z distance 0.2 mm"
+bambu_default: "tree(auto), wenn Stützen aktiviert sind"
+location: "Process > Support > Type"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [supports, surface-quality, overhangs, beginner]
+explanation: |
+  Normal Supports projizieren jede überhängende Fläche senkrecht nach unten und
+  füllen das Volumen mit einem Gittermuster. Kontakt- und Volumenanteil sind hoch,
+  das Entfernen hinterlässt großflächige Spuren. Tree Supports erzeugen dagegen
+  ein verzweigtes Netzwerk: Von den Kontaktpunkten an der Überhangfläche aus
+  werden Äste nach unten geführt, die sich unter dem maximalen "Branch angle"
+  (H2D-Preset 45°) vereinen und als wenige Stämme auf der Platte oder dem Modell
+  stehen. Kollisionen mit dem Modell werden durch den "Support/object xy distance"
+  (0,35 mm) vermieden.
+
+  Für die Oberflächenqualität entscheidend sind die Kontaktparameter: "Top Z
+  distance" (`support_top_z_distance`, 0,2 mm) ist der vertikale Spalt zwischen
+  Interface und Modell. Er sollte ein ganzzahliges Vielfaches der Layerhöhe sein,
+  sonst rundet der Slicer. "Top interface layers" (2) bilden eine dichte
+  Kontaktfläche, auf der die Überhangfläche liegt. Ein größerer Z-Abstand lässt
+  die Stütze leichter brechen, die Unterseite hängt aber stärker durch; ein
+  kleinerer ergibt eine glattere Unterseite mit höherer Haftung.
+
+  tree(auto) erkennt Überhänge ab dem "Threshold angle" (30°) automatisch;
+  tree(manual) nutzt nur gemalte Bereiche. Bei Figuren und organischen Formen sind
+  Bäume fast immer die bessere Wahl.
+tradeoffs: |
+  Für große, ebene Überhänge (Deckel, Brücken über weite Spannweiten) liefert ein
+  dichtes Normal-Support-Interface eine ebenere Unterseite. Tree Supports sind
+  rechenintensiver beim Slicen und auf hohen Modellen weniger stabil. Supports
+  müssen zusätzlich mit "Enable support" eingeschaltet sein.
+preset:
+  type: process
+  values:
+    support_type: "tree(auto)"
+    support_top_z_distance: "0.2"
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (support_type)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+updated: "2026-12-20"

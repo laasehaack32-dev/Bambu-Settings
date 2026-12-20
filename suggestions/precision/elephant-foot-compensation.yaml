@@ -1,0 +1,42 @@
+id: elephant-foot-compensation
+title: "Elephant foot compensation"
+category: precision
+summary: "Verkleinert die erste Schicht leicht, damit die Unterkante nicht nach außen quillt."
+recommended: "0.15 mm (anpassen zwischen 0.1 und 0.2 mm)"
+bambu_default: "0.15 mm"
+location: "Process > Quality > Precision > Elephant foot compensation"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [dimensional-accuracy, first-layer, default]
+explanation: |
+  Der Elefantenfuß entsteht aus zwei Effekten: Die erste Lage wird mit geringem
+  Z-Abstand und erhöhtem Fluss bewusst gequetscht, damit sie haftet, und sie liegt
+  auf dem beheizten Bett, also teils über der Glasübergangstemperatur. Die
+  folgenden Lagen drücken diese weiche Lage zusätzlich in die Breite. Die Kontur
+  der ersten Lage(n) wird dadurch um typischerweise 0,1 bis 0,3 mm breiter als
+  konstruiert.
+
+  "Elephant foot compensation" (`elefant_foot_compensation`) verschiebt die Kontur
+  der ersten Lage um den eingestellten Wert nach innen (negativer XY-Offset, nur
+  Layer 1). Zur Vermeidung, dass sehr schmale Bereiche verschwinden, gibt es eine
+  Mindestbreite (`elefant_foot_min_width`). H2D-Standard ist 0,15 mm.
+
+  Kalibrieren: Einen Würfel drucken und die Unterkante mit dem Messschieber gegen
+  die Mitte messen. Die Differenz pro Seite ist der zusätzlich benötigte
+  Kompensationswert. Einfluss haben Betttemperatur (PETG mit 70 bis 80 °C, ABS mit
+  90 bis 100 °C neigen stärker dazu), Erstlagenfluss, Erstlagenhöhe und
+  Plattentyp. Bei passgenauen Teilen (Steckverbindungen, Gehäuse) ist die
+  Kompensation wichtiger als bei Deko-Teilen.
+tradeoffs: |
+  Zu hohe Werte erzeugen eine sichtbare Einschnürung bzw. Fase an der Unterkante
+  und lassen feine Strukturen der ersten Lage (Text, dünne Stege) verschwinden.
+  Die Kompensation wirkt nur auf Außenkonturen der ersten Lage, nicht auf Löcher
+  in gleichem Maße.
+preset:
+  type: process
+  values:
+    elefant_foot_compensation: "0.15"
+sources:
+  - title: "Bambu Lab Wiki: Elephant foot compensation"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/elephant-foot"
+updated: "2026-12-20"

@@ -1,0 +1,42 @@
+id: slow-down-for-overhang
+title: "Slow down for overhang"
+category: speed
+summary: "Überhängende Wände langsamer drucken, damit sie abkühlen können und sich nicht aufrollen oder durchhängen."
+recommended: "On"
+bambu_default: "On"
+location: "Process > Speed > Other layers speed > Slow down for overhang"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA, TPU]
+tags: [overhangs, surface-quality, default, beginner]
+explanation: |
+  Eine Wandlinie, die seitlich über die Linie darunter hinausragt, hat weniger
+  Auflagefläche und wird nur teilweise gestützt. Je größer der Überhang, desto
+  mehr hängt die Linie durch, bevor sie erstarrt, und desto stärker neigt sie
+  dazu, sich durch Schrumpfung beim Abkühlen nach oben zu rollen (Curling).
+  Hochgerollte Kanten können im nächsten Layer von der Düse getroffen werden.
+
+  Mit `enable_overhang_speed` klassifiziert Bambu Studio jeden Perimeterabschnitt
+  nach seinem Überhanggrad relativ zur Linienbreite und nutzt eigene
+  Geschwindigkeiten: 10 bis 25 %, 25 bis 50 %, 50 bis 75 %, 75 bis 100 % und
+  vollständig frei ("totally"). H2D-Standard: 0 (keine Reduktion), 50, 30, 10 und
+  10 mm/s. Durch die niedrige Geschwindigkeit hat die Linie mehr Kühlzeit unter
+  dem Bauteillüfter und wird mit weniger Zugspannung abgelegt.
+
+  Wichtig ist das Zusammenspiel mit dem Filamentprofil: Überhänge brauchen volle
+  Lüfterleistung ("Overhang fan speed", "Overhang threshold for fan"). "Detect
+  overhang wall" muss aktiv sein, damit Überhänge erkannt werden. Bei Curling
+  trotz aktiver Option zuerst Lüfter und Temperatur prüfen, dann die 50- bis
+  100-%-Stufen weiter senken. Für Brücken gelten separate Werte ("Bridge speed",
+  "Bridge flow").
+tradeoffs: |
+  Mehr Druckzeit bei überhanglastigen Modellen. Abrupte Geschwindigkeitswechsel
+  verändern kurzfristig den Düsendruck, was bei glatten Außenflächen als leichtes
+  Band sichtbar werden kann; "Smooth speed discontinuity area" mildert das.
+preset:
+  type: process
+  values:
+    enable_overhang_speed: true
+sources:
+  - title: "Bambu Lab Wiki: Slow down for overhang"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/slow-down-for-overhang"
+updated: "2026-12-20"

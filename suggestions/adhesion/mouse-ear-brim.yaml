@@ -1,0 +1,45 @@
+id: mouse-ear-brim
+title: "Brim type"
+category: adhesion
+summary: "Mouse-Ear-Brims halten scharfe Ecken unten, ohne einen Brim-Rand um das ganze Teil zu hinterlassen."
+recommended: "Mouse ear (ABS/ASA, hohe oder eckige Teile), sonst Auto"
+bambu_default: "Auto"
+location: "Process > Others > Bed adhesion > Brim type"
+printer: "Bambu Lab H2D"
+materials: [ABS, ASA, PETG]
+tags: [warping, first-layer, ABS, ASA]
+explanation: |
+  Warping entsteht durch thermische Schrumpfung: Jede neue Lage kühlt von
+  Extrusionstemperatur auf Bauraumtemperatur ab und zieht sich dabei zusammen. Die
+  darunterliegenden Lagen sind schon geschrumpft, also baut sich eine Zugspannung
+  auf, die an den Rändern das Teil nach oben biegt. An Ecken konzentriert sich
+  diese Spannung, weil dort zwei Schrumpfrichtungen zusammenkommen und die
+  Haftfläche am kleinsten ist. ABS und ASA mit ihrem höheren Schrumpf sind am
+  stärksten betroffen.
+
+  Ein Brim vergrößert die Haftfläche. Ein voller Außen-Brim (`outer_only`) erhöht
+  sie entlang der gesamten Kontur, Mouse Ears (`brim_ears`) setzen dagegen
+  kreisförmige Brim-Scheiben gezielt an Ecken mit spitzem Winkel. Dort wirkt die
+  Spannung, und genau dort bringt zusätzliche Fläche den größten Hebel. Die übrige
+  Kante bleibt sauber und muss nicht nachbearbeitet werden. "Brim object gap"
+  bestimmt den Abstand zur Kontur und damit, wie leicht der Brim abgelöst werden
+  kann.
+
+  Auf dem H2D mit beheiztem, geschlossenen Bauraum ist der Temperaturgradient
+  zwischen Teil und Umgebung geringer, deshalb reichen Mouse Ears bei ABS und ASA
+  meist aus. "Auto" (`auto_brim`) entscheidet anhand von Material und Geometrie
+  (Verhältnis von Höhe zu Grundfläche) selbst und ist für PLA ausreichend.
+tradeoffs: |
+  Ears hinterlassen kleine Spuren an den Ecken, die bei Sichtflächen
+  nachbearbeitet werden müssen. Bei großen, flachen ABS-Platten mit viel
+  Konturlänge reicht die punktuelle Haftung manchmal nicht, dann ist ein voller
+  Außen-Brim sicherer. Wenig Effekt, wenn die eigentliche Ursache schlechte
+  Plattenhaftung (Fett, falsche Platte) ist.
+preset:
+  type: process
+  values:
+    brim_type: "brim_ears"
+sources:
+  - title: "Bambu Lab Wiki: Auto brim"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/auto-brim"
+updated: "2026-12-20"

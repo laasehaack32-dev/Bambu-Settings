@@ -1,0 +1,46 @@
+id: prime-tower
+title: "Prime tower"
+category: multi-material
+summary: "Bei Drucken mit mehreren Filamenten den Prime Tower anlassen, damit Tropfen und Farbreste auf dem Turm landen statt auf dem Teil."
+recommended: "On bei Mehrmaterial-Drucken (Breite 60 mm)"
+bambu_default: "On, width 60 mm"
+location: "Process > Others > Prime tower > Enable"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [multi-material, dual-nozzle, stringing, surface-quality, default]
+explanation: |
+  Der H2D wechselt Filamente auf zwei Arten: per Nozzle-Wechsel zwischen linkem
+  und rechtem Extruder oder per AMS-Wechsel innerhalb eines Extruders (Cut,
+  Unload, Load, Flush). In beiden Fällen ist der Druckzustand in der Düse beim
+  Wiedereinsetzen nicht definiert. Eine wartende Düse kühlt auf eine Standby-
+  Temperatur ab und verliert dabei Material durch Oozing, ihre Schmelzzone ist
+  teilweise leer. Nach einem AMS-Wechsel enthält die Düse eine Mischzone aus altem
+  und neuem Material, die nicht vollständig im Flush-Abfall landet.
+
+  Der Prime Tower (`enable_prime_tower`) ist ein Opferobjekt, auf dem die Düse
+  nach jedem Wechsel ein definiertes Volumen extrudiert ("Prime volume"), bevor
+  sie zum Teil fährt. Dabei baut sich der Düsendruck wieder auf, Restfarbe wird
+  abgegeben, und die Düsenspitze wird am Turm abgestreift ("Prime tower wipe").
+  Ohne Turm würden genau diese Übergänge auf dem Teil landen: Unterextrusion an
+  der ersten Wand nach dem Wechsel, Farbverschleppung und Blobs.
+
+  H2D-Standard: Breite 60 mm, Brim automatisch (-1). Bei hohen Drucken mit kleiner
+  Grundfläche ist die Turmstabilität der Schwachpunkt; dann "Prime tower brim
+  width" erhöhen, "Internal ribs" (`prime_tower_enable_framework`) bzw. die
+  Rippenwände aktivieren oder die Turmbreite vergrößern. Die Optionen "Flush into
+  this object" bzw. "Flush into objects' infill" können einen Teil des
+  Spülvolumens ins Innere des Teils verlagern und so Abfall reduzieren.
+tradeoffs: |
+  Zusätzliches Material und Druckzeit pro Wechsel, belegt Plattenfläche. Der Turm
+  wird nur erzeugt, wenn ein Druck wirklich mehrere Filamente oder Düsen nutzt
+  (bzw. im Smooth-Timelapse-Modus). Umfallende Türme können den gesamten Druck
+  gefährden.
+preset:
+  type: process
+  values:
+    enable_prime_tower: true
+    prime_tower_width: 60
+sources:
+  - title: "Bambu Lab Wiki: Prime tower"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/prime-tower"
+updated: "2026-12-20"

@@ -1,0 +1,27 @@
+# Bekannte Tags (Schlagworte). Die Tag-Namen bleiben englisch, die
+# Beschreibung ist deutsch. Die Prüfung warnt bei Tags, die hier fehlen,
+# damit Tippfehler auffallen. Neue Tags einfach hier ergänzen.
+example: Beispiel-Eintrag, der das Format zeigt.
+surface-quality: Macht sichtbare Oberflächen sauberer.
+seam: Betrifft die Naht (Start-/Endpunkt der Wandschleifen).
+stringing: Weniger Fäden, Härchen oder Pickel.
+dimensional-accuracy: Teile werden maßhaltiger.
+overhangs: Hilft bei steilen Überhängen und Brücken.
+top-surface: Betrifft flache Oberseiten.
+first-layer: Betrifft die erste Schicht auf der Druckplatte.
+warping: Hilft gegen hochgezogene Ecken.
+supports: Betrifft Stützstrukturen.
+speed: Ändert Geschwindigkeit oder Druckzeit spürbar.
+slower: Der Druck dauert länger.
+strength: Beeinflusst die Festigkeit.
+fine-detail: Hilft bei kleinen Details und Schrift.
+multi-material: Wichtig bei Drucken mit mehreren Filamenten.
+dual-nozzle: Speziell für die zwei Düsen des H2D.
+beginner: Sicher zu ändern, leicht verständlich.
+advanced: Nur ändern, wenn du weißt, warum.
+default: Der empfohlene Wert ist schon der Bambu-Standard für den H2D.
+PLA: Empfohlen für PLA.
+PETG: Empfohlen für PETG.
+ABS: Empfohlen für ABS.
+ASA: Empfohlen für ASA.
+TPU: Empfohlen für TPU.

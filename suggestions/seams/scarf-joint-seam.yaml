@@ -1,0 +1,54 @@
+id: scarf-joint-seam
+title: "Scarf joint seam"
+category: seams
+summary: "Start und Ende jeder Außenwand werden als Rampe gedruckt, sodass die Naht auf runden Flächen fast verschwindet."
+recommended: "Contour (mit Smart scarf seam application an)"
+bambu_default: "None"
+location: "Process > Quality > Seam > Scarf seam type (enable 'Override filament scarf seam setting' first)"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, seam, advanced]
+explanation: |
+  Bei einer normalen Naht beginnt die Außenwand direkt in voller Layerhöhe. Die
+  Fehlstelle (Druckaufbau am Anfang, Nachlauf am Ende) konzentriert sich deshalb
+  auf einen Punkt. Der Scarf Joint verteilt sie über eine Strecke: Die Schleife
+  startet mit reduzierter Z-Höhe ("Scarf start height", Standard 10 % der
+  Layerhöhe) und steigt über die "Scarf length" (Standard 10 mm) in einer Anzahl
+  Stufen ("Scarf steps", Standard 10) auf volle Höhe an. Am Schleifenende fährt
+  die Düse über die Rampe hinweg und baut die fehlende Materialmenge
+  spiegelbildlich ab. Die beiden Rampen überlagern sich zu einer vollen Lage. Die
+  Extrusionsmenge wird entlang der Rampe proportional zur Höhe gesteuert.
+
+  Ergebnis: Statt eines Blobs entsteht ein flacher, langgezogener Übergang, der
+  auf gekrümmten Flächen praktisch nicht zu sehen ist. "Contour" (`external`)
+  wirkt nur auf Außenkonturen, "Contour and hole" (`all`) auch auf Lochkonturen.
+  "Smart scarf seam application" (`seam_slope_conditional`) setzt den Scarf nur
+  ein, wenn die Schleife keinen Winkel unterhalb des "Scarf application angle
+  threshold" (Standard 155°) hat, also keine Ecke, in der eine klassische Naht
+  verschwinden würde. "Scarf joint for inner walls" wendet die Technik auch auf
+  Innenperimeter an; "Scarf slope gap" verkürzt die Schleife leicht, um
+  Überextrusion an der Überlappung zu vermeiden.
+
+  In Bambu Studio 2.x ist der Scarf-Typ primär eine Filament-Einstellung
+  ("Filament scarf seam settings"). Damit das Prozess-Preset greift, muss
+  `override_filament_scarf_seam_setting` aktiv sein; das exportierte Preset setzt
+  das mit.
+tradeoffs: |
+  Die Rampe ist ein Bereich mit verringerter Layerhöhe und dynamisch angepasstem
+  Fluss; Materialien mit starkem Nachlauf (PETG) oder schlecht kalibriertem
+  Pressure Advance zeigen dort teils eine diagonale Spur oder einen Faden. Dann
+  Scarf length erhöhen, Start height anpassen oder Pressure Advance kalibrieren.
+  Etwas mehr G-Code und Slicing-Zeit; auf kantigen Teilen ohne Smart-Option kann
+  eine klassische Ecknaht unauffälliger sein.
+preset:
+  type: process
+  values:
+    override_filament_scarf_seam_setting: true
+    seam_slope_type: "external"
+    seam_slope_conditional: true
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (seam_slope_* options)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+  - title: "OrcaSlicer Wiki: Seam settings"
+    url: "https://www.orcaslicer.com/wiki/print%5Fsettings/quality/quality_settings_seam.html"
+updated: "2026-12-20"

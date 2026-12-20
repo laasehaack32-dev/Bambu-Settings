@@ -1,0 +1,44 @@
+id: fine-layer-height
+title: "Layer height for curved surfaces"
+category: layers
+summary: "Dünnere Schichten (0,12 mm) machen Kuppeln, Schrägen und organische Formen deutlich glatter."
+recommended: "0.12 mm (oder Variable layer height bei gewölbten Teilen)"
+bambu_default: "0.20 mm"
+location: "Process > Quality > Layer height (or pick the '0.12mm Fine @BBL H2D' system preset)"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, fine-detail, slower, beginner]
+explanation: |
+  Auf einer Fläche mit dem Neigungswinkel α zur Horizontalen ergibt sich pro Layer
+  eine Stufenbreite von h / tan(α), bei Layerhöhe h. Die Stufenhöhe selbst ist
+  immer h. Auf senkrechten Wänden ist der Treppeneffekt deshalb unsichtbar, auf
+  flachen Kuppeln und Schrägen (α < 30°) sehr deutlich. Halbiert man h, halbiert
+  sich die Stufenhöhe, und die Lichtreflexe zwischen den Stufen werden feiner, was
+  die Fläche deutlich glatter erscheinen lässt.
+
+  Das System-Preset "0.12mm Fine @BBL H2D" passt neben der Layerhöhe auch
+  Geschwindigkeiten und Wanddicken an, deshalb ist es der saubere Einstieg statt
+  nur den Wert zu ändern. Für gemischte Geometrien ist Variable layer height
+  effizienter: Bambu Studio berechnet die Layerhöhe abhängig von der lokalen
+  Flächenneigung ("Adaptive", Qualitäts-Schieberegler) und glättet die Übergänge
+  ("Smooth"). So werden nur flache Bereiche fein gedruckt.
+
+  Grenzen: Die minimale sinnvolle Layerhöhe liegt bei etwa 25 % des
+  Düsendurchmessers (0,08 mm bei 0,4er Düse). Darunter dominieren Schrittauflösung
+  in Z und Ungenauigkeiten der Extrusion. Bei sehr kleinen Layerhöhen sinkt der
+  volumetrische Fluss, das Material verweilt länger in der Düse, was bei
+  temperaturempfindlichen Filamenten zu Verfärbung führen kann.
+tradeoffs: |
+  Druckzeit steigt annähernd mit 1/h: 0,12 mm benötigt etwa 1,6-mal so lange wie
+  0,20 mm. Die Layerhaftung wird nicht automatisch besser, die Festigkeit in Z
+  kann bei sehr dünnen Lagen sogar leicht sinken. Gegenüber dem Basis-Preset
+  0.20mm Standard ändert der Export nur die Layerhöhe; für konsistente Ergebnisse
+  besser direkt ein Fine-Preset als Basis nehmen.
+preset:
+  type: process
+  values:
+    layer_height: "0.12"
+sources:
+  - title: "Bambu Studio H2D system presets (resources/profiles/BBL/process)"
+    url: "https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/process"
+updated: "2026-12-20"

@@ -1,0 +1,45 @@
+id: support-interface-material
+title: "Different material for support interface"
+category: multi-material
+summary: "PETG als Stützen-Kontaktschicht für PLA (oder umgekehrt) auf der zweiten Düse des H2D ergibt nahezu perfekte Unterseiten."
+recommended: "PLA-Teil + PETG-Interface (oder PETG-Teil + PLA-Interface)"
+bambu_default: "Default (gleiches Filament wie das Teil)"
+location: "Process > Support > Support filament > Support/raft interface"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG]
+tags: [supports, multi-material, dual-nozzle, surface-quality, advanced]
+explanation: |
+  Die Haftung zwischen zwei Thermoplasten hängt von ihrer Mischbarkeit an der
+  Grenzfläche ab. PLA (Polyester aus Milchsäure) und PETG (glykolmodifiziertes
+  PET) sind praktisch nicht mischbar: An der Kontaktfläche diffundieren kaum
+  Polymerketten ineinander, die Grenzflächenfestigkeit ist sehr gering. Das lässt
+  sich gezielt nutzen. Wird die Interface-Schicht der Stütze aus dem jeweils
+  anderen Material gedruckt, kann der "Top Z distance" auf 0 mm gesetzt werden.
+  Die Überhangfläche wird dann direkt auf eine geschlossene Fläche gedruckt, ohne
+  den sonst nötigen Luftspalt, und die Unterseite wird nahezu so glatt wie eine
+  gedruckte Oberseite. Die Stütze lässt sich trotzdem mit geringer Kraft
+  abtrennen.
+
+  Umsetzung in Bambu Studio: "Support filament > Support/raft base" auf das
+  Material des Teils (spart teures Wechseln), "Support/raft interface" auf das
+  andere Material, "Top Z distance" auf 0, "Top interface layers" auf 2 bis 3 und
+  ein dichtes Interface-Muster. "Avoid interface filament for base"
+  (`support_interface_not_for_body`) verhindert, dass das Interface-Material auch
+  im Stützkörper verwendet wird.
+
+  Der Vorteil des H2D: Das Interface-Material liegt auf der zweiten Düse. Ein
+  Wechsel ist ein Düsenwechsel ohne Cut/Flush-Zyklus, der Abfall pro Wechsel fällt
+  viel kleiner aus als bei Single-Nozzle-Druckern mit AMS, und die Druckzeit pro
+  Interface-Lage steigt nur moderat.
+tradeoffs: |
+  Benötigt das zweite Filament und einen Prime Tower, damit mehr Material und
+  Zeit. PETG als Interface unter PLA kann beim Entfernen feine PETG-Reste
+  hinterlassen. Nicht geeignet, wenn das Teil sortenrein sein muss. Die Filament-
+  Slots hängen von der AMS-Belegung ab und lassen sich daher nicht sinnvoll in ein
+  Preset exportieren.
+preset:
+  type: manual
+sources:
+  - title: "Bambu Studio source: Tab.cpp (Support filament group)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/slic3r/GUI/Tab.cpp"
+updated: "2026-12-20"

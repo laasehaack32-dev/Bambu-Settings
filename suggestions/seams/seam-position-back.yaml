@@ -1,0 +1,44 @@
+id: seam-position-back
+title: "Seam position"
+category: seams
+summary: "Lege die Naht dorthin, wo man sie nicht sieht, meistens auf die Rückseite des Modells."
+recommended: "Back (Deko-Teile) / Aligned (alles andere)"
+bambu_default: "Aligned"
+location: "Process > Quality > Seam > Seam position"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA, TPU]
+tags: [surface-quality, seam, beginner]
+explanation: |
+  Jede geschlossene Perimeterschleife hat einen Start- und Endpunkt. Am Start baut
+  sich der Düsendruck erst auf (leichte Unterextrusion bzw. Lücke), am Ende läuft
+  durch den Restdruck noch Material nach (Überextrusion bzw. Blob). Dazu kommen
+  Retraction und Wipe am Schleifenende. Diese Stelle ist die Naht, und sie ist bei
+  jeder Strategie physikalisch vorhanden. Die Frage ist nur, wo sie liegt.
+
+  Aligned (`aligned`, H2D-Standard) richtet die Nähte layerübergreifend zu einer
+  möglichst geraden vertikalen Linie aus und bevorzugt konkave Ecken, wo die Naht
+  geometrisch versteckt ist. Back (`back`) erzwingt die Platzierung auf der Seite
+  mit größtem Y-Wert, also zur Rückseite der Platte. Nearest wählt pro Layer den
+  Punkt mit kürzester Leerfahrt, was die Naht zufällig verteilt aussehen lässt,
+  aber Druckzeit spart. Random verteilt die Startpunkte bewusst; die Fehlstellen
+  werden über die ganze Fläche "verschmiert", was eine leicht pickelige, aber
+  linienfreie Oberfläche ergibt.
+
+  Für Deko-Teile mit klarer Schauseite: Back und das Modell so drehen, dass die
+  Schauseite nach vorne (-Y) zeigt. Für exakte Kontrolle Seam Painting auf eine
+  Kante oder in eine Innenecke legen. Zusätzlich "Seam placement away from
+  overhangs" aktivieren, damit die Naht nicht auf Überhängen landet, wo der
+  Startblob schlecht gestützt ist.
+tradeoffs: |
+  Aligned und Back erzeugen eine durchgehende sichtbare Linie, auf runden Flächen
+  deutlicher als an Ecken. Random vermeidet die Linie, verschlechtert aber die
+  gesamte Oberflächengüte und kann leicht Fäden erzeugen. Back kann auf glatten
+  Zylindern eine sichtbare Naht erzwingen, wo Aligned eine Ecke gefunden hätte.
+preset:
+  type: process
+  values:
+    seam_position: "back"
+sources:
+  - title: "Bambu Lab Wiki: Seam"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/Seam"
+updated: "2026-12-20"

@@ -1,0 +1,48 @@
+id: ironing-top-surfaces
+title: "Ironing"
+category: surfaces
+summary: "Die heiße Düse fährt mit sehr wenig Material noch einmal über flache Oberseiten und macht sie glatt und glänzend."
+recommended: "Top surfaces (Flow 10 %, Abstand 0.15 mm)"
+bambu_default: "No ironing"
+location: "Process > Quality > Ironing > Ironing type"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG]
+tags: [surface-quality, top-surface, slower]
+explanation: |
+  Nach dem letzten Top-Layer fährt die Düse die Fläche ein zweites Mal ab, in sehr
+  engem Linienabstand ("Ironing line spacing", H2D-Preset 0,15 mm), langsam
+  ("Ironing speed", 30 mm/s) und mit stark reduziertem Fluss ("Ironing flow", 10 %
+  des normalen Flusses). Die Düsenfläche wirkt dabei wie ein Spachtel: Sie
+  schmilzt die Kuppen zwischen den Extrusionslinien oberflächlich an und
+  verstreicht sie, während der kleine Materialzufluss verbleibende Täler und
+  Mikrolücken füllt. Die Rauheit sinkt deutlich, die Oberfläche wird je nach
+  Material seidig bis glänzend.
+
+  Ironing type: "Top surfaces" (`top`) bügelt alle nach oben offenen Flächen, auch
+  Absätze; "Topmost surface" (`topmost`) nur den höchsten Layer; "All solid layer"
+  (`solid`) jeden Solid-Layer, was nur selten (z. B. für Dichtheit) Sinn ergibt.
+  "Ironing pattern" und "Ironing direction" steuern Muster und Winkel; ein Winkel
+  abweichend von der Top-Layer-Richtung kaschiert Linien besser.
+
+  Tuning: Bleiben Rillen parallel zum Bügelweg, ist der Flow zu niedrig oder der
+  Abstand zu groß. Entstehen Wülste oder Material schiebt sich an Kanten auf, ist
+  der Flow zu hoch. Voraussetzung ist ein sauberer, ausreichend dicker Top-Layer,
+  Ironing kann Pillowing nicht reparieren. Die Wirkung hängt stark vom
+  Düsenzustand ab: Eine abgenutzte oder verschmutzte Düsenspitze hinterlässt
+  Spuren.
+tradeoffs: |
+  Erhebliche Mehrzeit bei großen Top-Flächen, da langsam und mit engem
+  Linienabstand. Wirkt nur auf horizontale Flächen, auf flachen Schrägen entstehen
+  eher Stufen mit glänzenden Bändern. Bei PETG neigt die Düse zum Aufsammeln von
+  Material, das dann als Klecks abgelegt wird. Erhöhte Wärmebelastung kann bei
+  dünnen Deckeln zu leichtem Durchsacken führen.
+preset:
+  type: process
+  values:
+    ironing_type: "top"
+    ironing_flow: "10%"
+    ironing_spacing: "0.15"
+sources:
+  - title: "Bambu Lab Wiki: Ironing"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/ironing"
+updated: "2026-12-20"

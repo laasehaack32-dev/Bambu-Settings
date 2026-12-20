@@ -1,0 +1,32 @@
+# Kategorien in der Web-App, in dieser Reihenfolge.
+# Jede Setting-Datei liegt in settings/<kategorie-id>/<setting-id>.yaml
+- id: seams
+  name: Nähte (Seams)
+  description: Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist.
+- id: walls
+  name: Wände (Walls)
+  description: Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden.
+- id: surfaces
+  name: Oberseiten (Top surfaces)
+  description: Flache Oberseiten, Ironing und Muster der oberen Schichten.
+- id: layers
+  name: Schichthöhe (Layer height)
+  description: Vertikale Auflösung und Schichtlinien auf gewölbten Flächen.
+- id: precision
+  name: Präzision (Precision)
+  description: Maßgenauigkeit und Ausgleich der ersten Schicht.
+- id: speed
+  name: Geschwindigkeit & Überhänge
+  description: Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen.
+- id: stringing
+  name: Fäden & Pickel (Stringing)
+  description: Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen.
+- id: supports
+  name: Stützen (Supports)
+  description: Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen.
+- id: adhesion
+  name: Haftung (Bed adhesion)
+  description: Brims und andere Hilfen, damit Teile flach auf der Platte bleiben.
+- id: multi-material
+  name: Mehrmaterial (H2D)
+  description: Funktionen für zwei Düsen und mehrere Filamente beim H2D.

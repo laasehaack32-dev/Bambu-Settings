@@ -1,0 +1,46 @@
+id: wall-order-inner-outer-inner
+title: "Order of walls"
+category: walls
+summary: "Erst eine Innenwand, dann die Außenwand, dann die restlichen Innenwände: knackige Außenflächen und genaue Maße."
+recommended: "inner wall/outer wall/inner wall"
+bambu_default: "inner/outer"
+location: "Process > Quality > Advanced > Order of walls"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, dimensional-accuracy, advanced]
+explanation: |
+  Die Perimeterreihenfolge (`wall_sequence`) bestimmt, gegen welche Struktur die
+  Außenwand gelegt wird, und damit Maßhaltigkeit, Oberfläche und
+  Überhangverhalten.
+
+  Inner/outer (Standard): Innenwände zuerst, Außenwand zuletzt. Die Außenwand wird
+  seitlich an die bereits erstarrte Innenwand gelegt, was bei Überhängen hilft,
+  weil die Außenlinie seitlich Halt hat. Die Extrusion der Außenwand wird dabei
+  aber gegen eine feste Struktur gequetscht. Überschüssiges Material weicht nach
+  außen aus, das Teil wird leicht übermaßig, und Unregelmäßigkeiten der Innenwände
+  (z. B. deren Nähte oder Anfahrpunkte) drücken sich nach außen durch.
+
+  Outer/inner: Außenwand zuerst, frei stehend auf dem Layer darunter. Die
+  Außenkontur wird nicht verdrängt und ist am maßhaltigsten, Innenwände werden
+  anschließend nach innen angelegt. Bei Überhängen fehlt aber der seitliche Halt,
+  die Außenlinie hängt stärker durch.
+
+  Inner-outer-inner (`inner-outer-inner wall`): erst die zweitäußerste Wand, dann
+  die Außenwand, danach die restlichen Innenwände. Die Außenwand hat Halt durch
+  genau eine Wand, wird aber nicht durch mehrere bereits gedruckte Wände nach
+  außen gedrängt. Die übrigen Innenwände werden danach von innen angelegt und
+  übertragen keinen Druck mehr auf die Außenkontur. Ergebnis ist ein guter
+  Kompromiss aus Maßhaltigkeit, Oberflächenqualität und Überhangfähigkeit. Erst ab
+  3 Wandschleifen unterscheidet sich das Verhalten von inner/outer.
+tradeoffs: |
+  Benötigt `wall_loops` von mindestens 3, sonst identisch mit inner/outer. Bei
+  sehr steilen Überhängen jenseits 60° etwas schlechter als reines inner/outer.
+  Leicht mehr Fahrbewegungen pro Layer.
+preset:
+  type: process
+  values:
+    wall_sequence: "inner-outer-inner wall"
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (wall_sequence)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+updated: "2026-12-20"

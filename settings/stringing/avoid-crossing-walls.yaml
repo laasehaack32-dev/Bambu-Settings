@@ -1,0 +1,47 @@
+# BEISPIEL: zeigt nur das Format. Du kannst es bearbeiten oder löschen.
+# Eigene Settings anlegen mit:  bambu-settings add
+id: avoid-crossing-walls
+title: "Avoid crossing wall"
+category: stringing
+summary: "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen."
+recommended: "On"
+bambu_default: "Off"
+location: "Process > Quality > Advanced > Avoid crossing wall"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA, TPU]
+tags: [example, stringing, surface-quality, beginner]
+explanation: |
+  Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und
+  nächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse
+  die bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann
+  Artefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone
+  etwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die
+  Düsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.
+  Ergebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.
+
+  Mit "Avoid crossing wall" (Key `reduce_crossing_wall`) berechnet Bambu Studio
+  einen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht
+  schneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er
+  unsichtbar bleibt. "Avoid crossing wall - Max detour length" begrenzt den Umweg,
+  absolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine
+  Begrenzung (H2D-Standard). Mit "Includes support" werden auch Stützstrukturen
+  umfahren.
+
+  Der Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem
+  Nachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen
+  Leerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt
+  sie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die
+  Überfahrt ganz.
+tradeoffs: |
+  Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während
+  der Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen
+  Inseln kann der Umweg spürbar werden, dann "Max detour length" z. B. auf 200 %
+  setzen. Etwas längere Slicing-Zeit.
+preset:
+  type: process
+  values:
+    reduce_crossing_wall: true
+sources:
+  - title: "Bambu Lab Wiki: Quality advance settings"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
+updated: "2026-12-20"
