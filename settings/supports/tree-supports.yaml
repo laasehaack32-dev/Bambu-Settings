@@ -1,0 +1,32 @@
+id: tree-supports
+title: Tree supports
+category: supports
+summary: Tree supports touch the model only where needed and break away cleanly.
+recommended: "tree(auto), top Z distance 0.2 mm"
+bambu_default: "tree(auto) when supports are enabled on H2D presets"
+location: "Process > Support > Type"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [supports, surface-quality, overhangs, beginner]
+explanation: |
+  Normal supports build a dense block under every overhang. Tree supports grow
+  thin branches from the plate that only touch the model at the overhangs, so
+  there are far fewer contact marks, less material and much easier removal,
+  especially on figures and organic models.
+
+  The top Z distance (gap between support and model) decides how cleanly they
+  come off: 0.2 mm is a good balance for PLA and PETG at 0.2 mm layers. Smaller
+  gaps give smoother undersides but stick harder.
+tradeoffs: |
+  On large flat overhangs (for example the underside of a box lid) normal supports
+  can give a flatter underside. Remember to enable supports first ("Enable
+  support"); the type only matters when they are on.
+preset:
+  type: process
+  values:
+    support_type: "tree(auto)"
+    support_top_z_distance: "0.2"
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (support_type)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+updated: "2026-12-20"

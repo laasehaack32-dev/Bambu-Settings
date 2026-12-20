@@ -1,0 +1,83 @@
+import json
+import unittest
+
+from bambu_settings import export, site
+from bambu_settings.catalog import load_catalog, search, validate_setting
+
+
+class CatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cat = load_catalog()
+
+    def test_catalog_is_valid(self):
+        self.assertEqual([str(p) for p in self.cat.errors], [])
+        self.assertGreater(len(self.cat.settings), 0)
+
+    def test_ids_are_unique(self):
+        ids = [s["id"] for s in self.cat.settings]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_search_text_and_tags(self):
+        self.assertIn("scarf-joint-seam", [s["id"] for s in search(self.cat, "scarf")])
+        for s in search(self.cat, "", ["stringing"]):
+            self.assertIn("stringing", s["tags"])
+        self.assertEqual(search(self.cat, "definitely-not-a-setting"), [])
+
+    def test_validator_flags_problems(self):
+        problems = validate_setting({"id": "Bad Id", "category": "nope", "tags": ["x"]}, "x.yaml", ["seams"], {})
+        text = " ".join(p.message for p in problems)
+        self.assertIn("missing required field 'title'", text)
+        self.assertIn("unknown category", text)
+        self.assertIn("lower-case", text)
+
+    def test_validator_flags_german_text(self):
+        problems = validate_setting({"summary": "Schöner drucken"}, "x.yaml", [], {})
+        self.assertTrue(any("non-English" in p.message for p in problems))
+
+
+class ExportTests(unittest.TestCase):
+    def test_preset_shape(self):
+        settings = [
+            {"id": "a", "preset": {"type": "process", "values": {"seam_position": "back", "reduce_crossing_wall": True}}},
+            {"id": "b", "preset": {"type": "process", "values": {"outer_wall_speed": 120}}},
+            {"id": "c", "preset": {"type": "manual"}},
+        ]
+        preset, skipped = export.build_process_preset(settings, "Test")
+        self.assertEqual(preset["inherits"], export.DEFAULT_BASE_PRESET)
+        self.assertEqual(preset["from"], "User")
+        self.assertEqual(preset["seam_position"], "back")
+        self.assertEqual(preset["reduce_crossing_wall"], "1")
+        self.assertEqual(preset["outer_wall_speed"], ["120"] * export.H2D_VARIANT_COUNT)
+        self.assertEqual([s["id"] for s in skipped], ["c"])
+        json.loads(export.dumps(preset))
+
+    def test_conflict_detected(self):
+        settings = [
+            {"id": "a", "preset": {"type": "process", "values": {"seam_position": "back"}}},
+            {"id": "b", "preset": {"type": "process", "values": {"seam_position": "aligned"}}},
+        ]
+        with self.assertRaises(export.ExportConflict):
+            export.build_process_preset(settings, "Test")
+
+    def test_whole_catalog_exports(self):
+        preset, _ = export.build_process_preset(load_catalog().settings, "All")
+        for key, value in preset.items():
+            self.assertTrue(isinstance(value, str) or isinstance(value, list), key)
+
+
+class SiteTests(unittest.TestCase):
+    def test_render_embeds_catalog(self):
+        cat = load_catalog()
+        html = site.render(cat)
+        self.assertNotIn(site.PLACEHOLDER, html)
+        start = html.index('<script id="catalog-data" type="application/json">') + len('<script id="catalog-data" type="application/json">')
+        data = json.loads(html[start:html.index("</script>", start)])
+        self.assertEqual(len(data["settings"]), len(cat.settings))
+
+    def test_docs_up_to_date(self):
+        self.assertTrue(site.is_up_to_date(load_catalog()), "run: python -m bambu_settings build")
+
+
+if __name__ == "__main__":
+    unittest.main()

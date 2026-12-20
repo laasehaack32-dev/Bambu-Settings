@@ -1,0 +1,32 @@
+# Categories shown in the web app, in this order.
+# Each setting file lives in settings/<category-id>/<setting-id>.yaml
+- id: seams
+  name: Seams
+  description: Where each wall loop starts and ends, and how visible that point is.
+- id: walls
+  name: Walls
+  description: How the outer and inner perimeters are generated and ordered.
+- id: surfaces
+  name: Top surfaces
+  description: Flat top faces, ironing and top shell patterns.
+- id: layers
+  name: Layer height
+  description: Vertical resolution, layer lines on curved surfaces.
+- id: precision
+  name: Precision
+  description: Dimensional accuracy and first-layer compensation.
+- id: speed
+  name: Speed & overhangs
+  description: Print speeds and accelerations that affect surface finish.
+- id: stringing
+  name: Stringing & blobs
+  description: Travel moves, oozing and zits on visible surfaces.
+- id: supports
+  name: Supports
+  description: Support structures that remove cleanly and leave good undersides.
+- id: adhesion
+  name: Bed adhesion
+  description: Brims and other help to keep parts flat on the plate.
+- id: multi-material
+  name: Multi-material (H2D)
+  description: Dual-nozzle and multi-filament features of the H2D.

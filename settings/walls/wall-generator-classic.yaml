@@ -1,0 +1,32 @@
+id: wall-generator-classic
+title: Wall generator
+category: walls
+summary: Classic gives the smoothest outer walls; switch to Arachne only when fine details go missing.
+recommended: "Classic (Arachne for tiny text and thin features)"
+bambu_default: "Classic (H2D system presets)"
+location: "Process > Quality > Wall generator"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA, TPU]
+tags: [surface-quality, fine-detail, default]
+explanation: |
+  Classic prints every wall with a constant line width. Each wall is one closed
+  loop with exactly one seam per layer, which gives very even, clean surfaces.
+
+  Arachne varies the line width to fill narrow areas. That lets it print small
+  text, thin fins and pointy details that Classic would simply drop, but its wall
+  paths can be broken into several pieces, which adds extra seams and can make
+  the surface less uniform.
+
+  Rule of thumb: use Classic for anything where looks matter, and only switch to
+  Arachne (per object, if needed) when the slicer preview shows missing details.
+tradeoffs: |
+  Classic can lose features thinner than about two line widths. Arachne keeps them
+  but may add extra seams and slight width variations.
+preset:
+  type: process
+  values:
+    wall_generator: classic
+sources:
+  - title: "Bambu Lab Wiki: Wall generator"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/wall-generator"
+updated: "2026-12-20"

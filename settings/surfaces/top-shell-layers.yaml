@@ -1,0 +1,30 @@
+id: top-shell-layers
+title: Top shell layers
+category: surfaces
+summary: Enough solid top layers stop the infill from showing through ("pillowing") on flat tops.
+recommended: "6 layers (at least 1.0 mm), more for low infill"
+bambu_default: "5 layers / 1.0 mm"
+location: "Process > Strength > Top/bottom shells > Top shell layers"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, top-surface, beginner]
+explanation: |
+  The first top layers have to bridge across the gaps of the sparse infill. With
+  too few of them, the infill pattern shows through as bumps, holes or a quilted
+  look ("pillowing"). Each extra layer flattens the surface further.
+
+  Bambu Studio uses whichever is larger: the layer count or the "Top shell
+  thickness". At 0.2 mm, 6 layers give 1.2 mm. Use more when you print with
+  very low infill (under 15 %) or with fine layer heights, where a fixed count
+  of layers adds up to a thin shell.
+tradeoffs: |
+  More material and a little more time. Has no effect on surface finish if the
+  top already looks closed.
+preset:
+  type: process
+  values:
+    top_shell_layers: 6
+sources:
+  - title: "Bambu Lab Wiki: Bambu Studio"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio"
+updated: "2026-12-20"

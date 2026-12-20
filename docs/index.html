@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bambu H2D Settings Catalog</title>
+<meta name="description" content="Explained and tagged Bambu Studio settings for cleaner prints on the Bambu Lab H2D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300ae42'/%3E%3Cpath d='M9 22h14M9 17h14M9 12h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    var t = localStorage.getItem("bs-theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --accent: #00ae42;
+    --accent-ink: #ffffff;
+    --radius: 14px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, Menlo, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #0d1110;
+    --bg-2: #141a18;
+    --card: #18201d;
+    --card-hover: #1d2723;
+    --line: #26302c;
+    --text: #e8efeb;
+    --muted: #93a39b;
+    --chip: #1f2a26;
+    --chip-on: #0f3d23;
+    --accent-soft: rgba(0, 174, 66, .16);
+    --accent-text: #2fd36d;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    --code: #101614;
+  }
+  [data-theme="light"] {
+    --bg: #f4f6f5;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --card-hover: #fbfdfc;
+    --line: #e1e7e4;
+    --text: #15201b;
+    --muted: #5f6f67;
+    --chip: #edf1ef;
+    --chip-on: #d7f3e1;
+    --accent-soft: rgba(0, 174, 66, .12);
+    --accent-text: #00792f;
+    --shadow: 0 10px 30px rgba(20, 40, 30, .10);
+    --code: #f1f5f3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner {
+    max-width: 1320px; margin: 0 auto; padding: 14px 20px;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .brand h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .search {
+    flex: 1; position: relative; max-width: 640px; margin-left: auto;
+  }
+  .search input {
+    width: 100%; padding: 11px 44px 11px 40px; border-radius: 12px;
+    background: var(--bg-2); border: 1px solid var(--line); outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .search kbd {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; background: var(--bg);
+  }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg-2); cursor: pointer; display: grid; place-items: center;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  [data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
+
+  /* Layout */
+  .layout {
+    max-width: 1320px; margin: 0 auto; padding: 24px 20px 140px;
+    display: grid; grid-template-columns: 260px 1fr; gap: 28px;
+  }
+  aside.filters { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; padding-right: 4px; }
+  .f-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+    font-weight: 700; margin: 22px 0 10px;
+  }
+  .f-title:first-child { margin-top: 0; }
+  .cat-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .cat-list button {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    border: 0; background: transparent; padding: 8px 10px; border-radius: 10px; cursor: pointer; text-align: left;
+  }
+  .cat-list button:hover { background: var(--chip); }
+  .cat-list button.on { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid transparent; background: var(--chip); border-radius: 999px;
+    padding: 4px 10px; font-size: 13px; cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .chip:hover { border-color: var(--line); }
+  .chip.on { background: var(--chip-on); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+  .chip.static { cursor: default; }
+  .clear { margin-top: 18px; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }
+
+  /* Results */
+  .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .results-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  .results-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .active-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+    transition: transform .15s, border-color .15s, background .15s, box-shadow .15s;
+    position: relative; text-align: left;
+  }
+  .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--card-hover); box-shadow: var(--shadow); }
+  .card:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+  .card .cat { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .card h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; padding-right: 36px; }
+  .value {
+    display: inline-block; font-family: var(--mono); font-size: 13px; padding: 4px 9px;
+    border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .chips { margin-top: auto; }
+  .card .chip { font-size: 12px; padding: 2px 8px; }
+  .pick {
+    position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--bg-2); cursor: pointer; display: grid; place-items: center;
+    color: var(--muted);
+  }
+  .pick:hover { border-color: var(--accent); color: var(--accent); }
+  .pick.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pick[disabled] { opacity: .35; cursor: not-allowed; }
+  mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+  /* Detail panel */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(620px, 100%); z-index: 50;
+    background: var(--bg-2); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+    transform: translateX(100%); transition: transform .25s ease; overflow-y: auto;
+  }
+  .panel.open { transform: none; }
+  .panel-inner { padding: 26px 28px 60px; }
+  .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .panel h2 { margin: 6px 0 10px; font-size: 26px; letter-spacing: -.02em; }
+  .panel .summary { font-size: 16px; color: var(--muted); margin: 0 0 18px; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0 0 22px; font-size: 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .panel h4 { margin: 24px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .panel .prose p { margin: 0 0 12px; }
+  .tradeoff { border-left: 3px solid #e0a800; padding: 10px 14px; background: color-mix(in srgb, #e0a800 10%, transparent); border-radius: 0 10px 10px 0; }
+  pre.keys { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 13px; overflow-x: auto; margin: 0; }
+  .btn {
+    border: 1px solid var(--line); background: var(--bg); padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    display: inline-flex; gap: 8px; align-items: center;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .sources a { display: block; font-size: 14px; margin-bottom: 4px; word-break: break-word; }
+  .muted { color: var(--muted); }
+
+  /* Preset tray */
+  .tray {
+    position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%); z-index: 30;
+    width: min(980px, calc(100% - 24px)); background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; transition: transform .25s ease;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .tray.open { transform: translate(-50%, 0); }
+  .tray .badge { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 13px; }
+  .tray input, .tray select { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .tray input { flex: 1 1 160px; }
+  .tray select { flex: 0 1 230px; }
+  .tray .spacer { flex: 1; }
+  .toast {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
+    padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Mobile */
+  .filter-toggle { display: none; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.filters { position: static; max-height: none; display: none; }
+    aside.filters.open { display: block; }
+    .filter-toggle { display: grid; }
+    .brand small { display: none; }
+  }
+  @media (max-width: 560px) {
+    .brand h1 { display: none; }
+    .search kbd { display: none; }
+    .panel-inner { padding: 20px 18px 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 17h14M5 12h14M5 7h14"/></svg>
+      </div>
+      <div><h1>H2D Settings Catalog</h1><small>Bambu Studio · cleaner prints</small></div>
+    </div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search settings, e.g. seam, stringing, PETG…" autocomplete="off" aria-label="Search settings">
+      <kbd>/</kbd>
+    </label>
+    <button class="icon-btn filter-toggle" id="filterToggle" title="Filters" aria-label="Show filters">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+      <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="filters" id="filters">
+    <div class="f-title">Categories</div>
+    <ul class="cat-list" id="cats"></ul>
+    <div class="f-title">Material</div>
+    <div class="chips" id="materials"></div>
+    <div class="f-title">Tags</div>
+    <div class="chips" id="tags"></div>
+    <button class="clear" id="clearAll">Clear all filters</button>
+  </aside>
+
+  <main>
+    <div class="results-head">
+      <div>
+        <h2 id="resultTitle">All settings</h2>
+        <p id="resultSub"></p>
+      </div>
+    </div>
+    <div class="active-filters" id="active"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="panel-inner" id="panelInner"></div>
+</aside>
+
+<div class="tray" id="tray" aria-live="polite">
+  <span class="badge" id="trayCount">0</span>
+  <strong>in your preset</strong>
+  <input id="presetName" value="Clean Prints @H2D" aria-label="Preset name">
+  <select id="basePreset" aria-label="Base preset"></select>
+  <button class="btn" id="trayClear">Clear</button>
+  <button class="btn primary" id="download">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    Download preset
+  </button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="catalog-data" type="application/json">{"categories": [{"description": "Where each wall loop starts and ends, and how visible that point is.", "id": "seams", "name": "Seams"}, {"description": "How the outer and inner perimeters are generated and ordered.", "id": "walls", "name": "Walls"}, {"description": "Flat top faces, ironing and top shell patterns.", "id": "surfaces", "name": "Top surfaces"}, {"description": "Vertical resolution, layer lines on curved surfaces.", "id": "layers", "name": "Layer height"}, {"description": "Dimensional accuracy and first-layer compensation.", "id": "precision", "name": "Precision"}, {"description": "Print speeds and accelerations that affect surface finish.", "id": "speed", "name": "Speed & overhangs"}, {"description": "Travel moves, oozing and zits on visible surfaces.", "id": "stringing", "name": "Stringing & blobs"}, {"description": "Support structures that remove cleanly and leave good undersides.", "id": "supports", "name": "Supports"}, {"description": "Brims and other help to keep parts flat on the plate.", "id": "adhesion", "name": "Bed adhesion"}, {"description": "Dual-nozzle and multi-filament features of the H2D.", "id": "multi-material", "name": "Multi-material (H2D)"}], "export": {"basePreset": "0.20mm Standard @BBL H2D", "perExtruderKeys": ["bridge_speed", "default_acceleration", "enable_height_slowdown", "enable_overhang_speed", "gap_infill_speed", "initial_layer_acceleration", "initial_layer_infill_speed", "initial_layer_speed", "initial_layer_travel_acceleration", "inner_wall_acceleration", "inner_wall_speed", "internal_solid_infill_speed", "outer_wall_acceleration", "outer_wall_speed", "overhang_1_4_speed", "overhang_2_4_speed", "overhang_3_4_speed", "overhang_4_4_speed", "overhang_totally_speed", "slowdown_end_acc", "slowdown_end_height", "slowdown_end_speed", "slowdown_start_acc", "slowdown_start_height", "slowdown_start_speed", "small_perimeter_speed", "small_perimeter_threshold", "sparse_infill_acceleration", "sparse_infill_speed", "support_interface_speed", "support_speed", "top_solid_infill_flow_ratio", "top_surface_acceleration", "top_surface_speed", "travel_acceleration", "travel_short_distance_acceleration", "travel_speed", "travel_speed_z", "vertical_shell_speed"], "variantCount": 7, "version": "2.0.0.0"}, "settings": [{"bambu_default": "None", "category": "seams", "explanation": "A normal seam starts the outer wall at full height, which leaves a visible step\nor blob. A scarf joint instead starts the loop low and ramps it up over a length\n(default 10 mm), and the end of the loop ramps down over the start, like two\npieces of wood joined with a scarf cut. On smooth, round surfaces such as vases,\ncylinders and organic shapes the seam becomes nearly invisible.\n\n\"Contour\" applies the scarf to outer walls only, \"Contour and hole\" also to the\nwalls around holes. With \"Smart scarf seam application\" enabled, the scarf is\nonly used where the loop has no sharp corner to hide a normal seam in, so boxy\nparts keep their classic corner seams.\n\nIn Bambu Studio 2.x the scarf type is a filament setting. To set it per print in\nthe process preset, enable \"Override filament scarf seam setting\"; the exported\npreset does that for you.\n", "id": "scarf-joint-seam", "location": "Process > Quality > Seam > Scarf seam type (enable 'Override filament scarf seam setting' first)", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"override_filament_scarf_seam_setting": true, "seam_slope_conditional": true, "seam_slope_type": "external"}}, "printer": "Bambu Lab H2D", "recommended": "Contour (with Smart scarf seam application on)", "sources": [{"title": "Bambu Studio source: PrintConfig.cpp (seam_slope_* options)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"}, {"title": "OrcaSlicer Wiki: Seam settings", "url": "https://www.orcaslicer.com/wiki/print%5Fsettings/quality/quality_settings_seam.html"}], "summary": "Ramp the start and end of each outer wall so the seam almost disappears on round surfaces.", "tags": ["surface-quality", "seam", "advanced"], "title": "Scarf joint seam", "tradeoffs": "Slightly longer slicing and a few extra moves. On some filaments (especially\nstringy PETG) the ramp can leave a faint diagonal mark or a small string; tune\n\"Scarf length\" and \"Scarf start height\" if you see that.\n", "updated": "2026-12-20"}, {"bambu_default": "Aligned", "category": "seams", "explanation": "Every closed wall loop has to start and end somewhere, and that point leaves a\nsmall bump or notch: the seam. Bambu Studio offers four strategies:\n\nAligned stacks the seams on top of each other in one straight vertical line, so\nthe seam is visible but tidy. Back does the same but always places the line on\nthe side of the model facing the back of the plate, which is perfect for figures\nand display parts that have a \"front\". Nearest picks the closest point (fast but\nscatters the seam), and Random spreads seams all over the surface, which hides\nthe line but gives a slightly rough, \"zitty\" texture.\n\nFor the cleanest look, use Back and rotate the part on the plate so its back\nfaces the rear. For full control you can also paint the seam with the seam\npainting tool on a sharp edge or in a corner, where it is nearly invisible.\n", "id": "seam-position-back", "location": "Process > Quality > Seam > Seam position", "materials": ["PLA", "PETG", "ABS", "ASA", "TPU"], "preset": {"type": "process", "values": {"seam_position": "back"}}, "printer": "Bambu Lab H2D", "recommended": "Back (display parts) / Aligned (everything else)", "sources": [{"title": "Bambu Lab Wiki: Seam", "url": "https://wiki.bambulab.com/en/software/bambu-studio/Seam"}], "summary": "Put the seam where you will not see it, usually on the back of the model.", "tags": ["surface-quality", "seam", "beginner"], "title": "Seam position", "tradeoffs": "Back and Aligned make the seam a visible line instead of hiding it; Random\nhides the line but roughens the whole surface. Seams on sharp corners are much\nless visible than seams on smooth round surfaces (see scarf joint seam).\n", "updated": "2026-12-20"}, {"bambu_default": "inner/outer", "category": "walls", "explanation": "The order in which wall loops are printed changes how the outside looks.\n\nInner/outer (default) prints the inner walls first and then the outer wall\nagainst them. That is great for overhangs, but the outer wall gets pushed\nslightly outwards, which can show the inner seams and slightly oversize parts.\n\nOuter/inner prints the outer wall first onto nothing, which gives the most\naccurate outer dimensions but hurts overhangs.\n\nInner-outer-inner is the compromise: it prints one inner wall, then the outer\nwall, then the remaining inner walls. The outer wall has support on one side\n(good for overhangs) and is not squeezed outwards by several inner walls, so you\nget crisper surfaces and better dimensions. It needs at least 3 walls to make a\ndifference.\n", "id": "wall-order-inner-outer-inner", "location": "Process > Quality > Advanced > Order of walls", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"wall_sequence": "inner-outer-inner wall"}}, "printer": "Bambu Lab H2D", "recommended": "inner wall/outer wall/inner wall", "sources": [{"title": "Bambu Studio source: PrintConfig.cpp (wall_sequence)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"}], "summary": "Print inner, then outer, then remaining inner walls for crisp outer surfaces and accurate sizes.", "tags": ["surface-quality", "dimensional-accuracy", "advanced"], "title": "Order of walls", "tradeoffs": "Needs 3 or more wall loops to have an effect. Very steep overhangs can be\nslightly worse than with inner/outer.\n", "updated": "2026-12-20"}, {"bambu_default": "Classic (H2D system presets)", "category": "walls", "explanation": "Classic prints every wall with a constant line width. Each wall is one closed\nloop with exactly one seam per layer, which gives very even, clean surfaces.\n\nArachne varies the line width to fill narrow areas. That lets it print small\ntext, thin fins and pointy details that Classic would simply drop, but its wall\npaths can be broken into several pieces, which adds extra seams and can make\nthe surface less uniform.\n\nRule of thumb: use Classic for anything where looks matter, and only switch to\nArachne (per object, if needed) when the slicer preview shows missing details.\n", "id": "wall-generator-classic", "location": "Process > Quality > Wall generator", "materials": ["PLA", "PETG", "ABS", "ASA", "TPU"], "preset": {"type": "process", "values": {"wall_generator": "classic"}}, "printer": "Bambu Lab H2D", "recommended": "Classic (Arachne for tiny text and thin features)", "sources": [{"title": "Bambu Lab Wiki: Wall generator", "url": "https://wiki.bambulab.com/en/software/bambu-studio/wall-generator"}], "summary": "Classic gives the smoothest outer walls; switch to Arachne only when fine details go missing.", "tags": ["surface-quality", "fine-detail", "default"], "title": "Wall generator", "tradeoffs": "Classic can lose features thinner than about two line widths. Arachne keeps them\nbut may add extra seams and slight width variations.\n", "updated": "2026-12-20"}, {"bambu_default": "No ironing", "category": "surfaces", "explanation": "After the last top layer, ironing drives the nozzle over the same surface again\nwhile extruding only a tiny amount of plastic. The hot nozzle melts down the\nridges between the top lines and fills tiny gaps, so flat tops come out almost\nglossy and without visible lines.\n\n\"Top surfaces\" irons every surface that faces up (also lower steps of a part),\n\"Topmost surface\" only the very highest one, and \"All solid layer\" every solid\nlayer (rarely useful). Start with the Bambu defaults of 10 % flow and 0.15 mm\nspacing; if you see grooves, raise the flow a little, if you see ridges or\nblobs, lower it.\n", "id": "ironing-top-surfaces", "location": "Process > Quality > Ironing > Ironing type", "materials": ["PLA", "PETG"], "preset": {"type": "process", "values": {"ironing_flow": "10%", "ironing_spacing": "0.15", "ironing_type": "top"}}, "printer": "Bambu Lab H2D", "recommended": "Top surfaces (flow 10 %, spacing 0.15 mm)", "sources": [{"title": "Bambu Lab Wiki: Ironing", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/ironing"}], "summary": "Run the hot nozzle over flat top faces again with very little flow to make them smooth and shiny.", "tags": ["surface-quality", "top-surface", "slower"], "title": "Ironing", "tradeoffs": "Adds noticeable time on parts with large flat tops. Only flat, horizontal\nsurfaces benefit; curved tops do not. With PETG keep an eye on residue building\nup on the nozzle.\n", "updated": "2026-12-20"}, {"bambu_default": "5 layers / 1.0 mm", "category": "surfaces", "explanation": "The first top layers have to bridge across the gaps of the sparse infill. With\ntoo few of them, the infill pattern shows through as bumps, holes or a quilted\nlook (\"pillowing\"). Each extra layer flattens the surface further.\n\nBambu Studio uses whichever is larger: the layer count or the \"Top shell\nthickness\". At 0.2 mm, 6 layers give 1.2 mm. Use more when you print with\nvery low infill (under 15 %) or with fine layer heights, where a fixed count\nof layers adds up to a thin shell.\n", "id": "top-shell-layers", "location": "Process > Strength > Top/bottom shells > Top shell layers", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"top_shell_layers": 6}}, "printer": "Bambu Lab H2D", "recommended": "6 layers (at least 1.0 mm), more for low infill", "sources": [{"title": "Bambu Lab Wiki: Bambu Studio", "url": "https://wiki.bambulab.com/en/software/bambu-studio"}], "summary": "Enough solid top layers stop the infill from showing through (\"pillowing\") on flat tops.", "tags": ["surface-quality", "top-surface", "beginner"], "title": "Top shell layers", "tradeoffs": "More material and a little more time. Has no effect on surface finish if the\ntop already looks closed.\n", "updated": "2026-12-20"}, {"bambu_default": "Monotonic line", "category": "surfaces", "explanation": "With a plain rectilinear (zig-zag) pattern, neighbouring top lines are printed\nin alternating directions and in a jumping order, so some lines overlap their\nneighbours differently. Under light this shows as a patchy, uneven sheen.\n\nMonotonic patterns always print lines next to each other in one sweep, so every\nline is laid against its neighbour the same way. The top looks uniform and\nmatte or glossy everywhere. Monotonic line is already the Bambu default; keep\nit, and pair it with ironing for the smoothest result.\n", "id": "top-surface-monotonic-line", "location": "Process > Strength > Top/bottom shells > Top surface pattern", "materials": ["PLA", "PETG", "ABS", "ASA", "TPU"], "preset": {"type": "process", "values": {"top_surface_pattern": "monotonicline"}}, "printer": "Bambu Lab H2D", "recommended": "Monotonic line", "sources": [{"title": "Bambu Lab Wiki: Fill patterns", "url": "https://wiki.bambulab.com/en/software/bambu-studio/fill-patterns"}], "summary": "Monotonic line lays every top line in the same direction, so tops reflect light evenly.", "tags": ["surface-quality", "top-surface", "default", "beginner"], "title": "Top surface pattern", "tradeoffs": "Slightly more travel than rectilinear; the difference in print time is tiny.\n", "updated": "2026-12-20"}, {"bambu_default": "0.20 mm", "category": "layers", "explanation": "On vertical walls layer height hardly matters, but on shallow slopes and domes\nevery layer leaves a visible step (\"stair-stepping\"). Halving the layer height\nhalves the step size, so curved tops and organic models look much smoother.\n\nThe easiest way is to start from the \"0.12mm Fine @BBL H2D\" system preset. For\nparts that are only partly curved, use Variable layer height instead (right-click\nthe object > Variable layer height > Adaptive, then Smooth): Bambu Studio then\nuses thin layers only where the surface is shallow and thick ones elsewhere.\n", "id": "fine-layer-height", "location": "Process > Quality > Layer height (or pick the '0.12mm Fine @BBL H2D' system preset)", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"layer_height": "0.12"}}, "printer": "Bambu Lab H2D", "recommended": "0.12 mm (or Variable layer height on curved parts)", "sources": [{"title": "Bambu Studio H2D system presets (resources/profiles/BBL/process)", "url": "https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/process"}], "summary": "Thinner layers (0.12 mm) make domes, slopes and organic shapes much smoother.", "tags": ["surface-quality", "fine-detail", "slower", "beginner"], "title": "Layer height for curved surfaces", "tradeoffs": "Print time grows almost proportionally: 0.12 mm takes roughly 1.6x as long as\n0.20 mm. Layers also bond a little differently, so very thin layers are not\nstronger by default.\n", "updated": "2026-12-20"}, {"bambu_default": "0.15 mm", "category": "precision", "explanation": "The first layer is squished onto the hot plate, and the layers above press down\non it while it is still soft. The result is a lip around the bottom of the\npart, called elephant foot. It looks untidy and stops parts from fitting\ntogether.\n\nElephant foot compensation shrinks the outline of the first layer inwards by the\ngiven amount. The Bambu default of 0.15 mm works well on a smooth or textured PEI\nplate. If you still see a lip, raise it in 0.05 mm steps; if the bottom edge\nlooks rounded or the corners lift, lower it. A hotter bed (for example for PETG)\nusually needs a little more.\n", "id": "elephant-foot-compensation", "location": "Process > Quality > Precision > Elephant foot compensation", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"elefant_foot_compensation": "0.15"}}, "printer": "Bambu Lab H2D", "recommended": "0.15 mm (tune 0.1-0.2 mm)", "sources": [{"title": "Bambu Lab Wiki: Elephant foot compensation", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/elephant-foot"}], "summary": "Shrinks the first layer slightly so the bottom edge does not bulge outwards.", "tags": ["dimensional-accuracy", "first-layer", "default"], "title": "Elephant foot compensation", "tradeoffs": "Too much compensation rounds off the bottom edge and makes small first-layer\ndetails disappear.\n", "updated": "2026-12-20"}, {"bambu_default": "200 mm/s, 5000 mm/s² (standard nozzle, 0.20mm Standard)", "category": "speed", "explanation": "The outer wall is the only part of a print you actually see. The H2D can print\nit very fast thanks to input shaping, but at high speed and acceleration small\nvibrations can still show as ripples after corners (\"ringing\"), and the flow is\nless even, which makes walls look duller and less uniform.\n\nLowering only the outer wall speed and acceleration costs surprisingly little\ntime, because inner walls and infill keep their full speed. For figures, cosmetic\nparts and anything with large visible walls, 100-150 mm/s with about 3000 mm/s²\nis a good starting point. PETG in particular looks better when printed slower.\n", "id": "slower-outer-wall", "location": "Process > Speed > Other layers speed > Outer wall / Acceleration > Outer wall", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"outer_wall_acceleration": 3000, "outer_wall_speed": 120}}, "printer": "Bambu Lab H2D", "recommended": "120 mm/s, acceleration 3000 mm/s² (show pieces)", "sources": [{"title": "Bambu Studio H2D preset: 0.20mm Standard @BBL H2D", "url": "https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/process/0.20mm%20Standard%20%40BBL%20H2D.json"}], "summary": "A slower, gentler outer wall reduces ringing and gives more even, glossier walls.", "tags": ["surface-quality", "speed", "slower"], "title": "Outer wall speed and acceleration", "tradeoffs": "Prints take a bit longer, mostly on tall parts with lots of outer wall.\nFunctional parts rarely benefit.\n", "updated": "2026-12-20"}, {"bambu_default": "On", "category": "speed", "explanation": "The more a wall hangs out over the layer below, the less support it has and the\nmore it needs cooling before the next layer. With this option on, Bambu Studio\nmeasures how far each wall section overhangs (10 %, 25 %, 50 %, 75 % of the\nline width and fully unsupported) and uses the slower speeds you set for each\nrange.\n\nKeep it on. If overhangs still curl up, lower the speeds for the 50 %, 75 % and\n100 % ranges a bit and make sure the part cooling fan is not limited by the\nfilament profile.\n", "id": "slow-down-for-overhang", "location": "Process > Speed > Other layers speed > Slow down for overhang", "materials": ["PLA", "PETG", "ABS", "ASA", "TPU"], "preset": {"type": "process", "values": {"enable_overhang_speed": true}}, "printer": "Bambu Lab H2D", "recommended": "On", "sources": [{"title": "Bambu Lab Wiki: Slow down for overhang", "url": "https://wiki.bambulab.com/en/software/bambu-studio/slow-down-for-overhang"}], "summary": "Print overhanging walls slower so they have time to cool and do not curl or droop.", "tags": ["overhangs", "surface-quality", "default", "beginner"], "title": "Slow down for overhang", "tradeoffs": "Parts with many overhangs take a little longer. Sudden speed changes can show a\nslight band on the wall in rare cases.\n", "updated": "2026-12-20"}, {"bambu_default": "Off", "category": "stringing", "explanation": "When the nozzle travels from one spot to another, it normally takes the shortest\npath, even straight across an outer wall. Any plastic oozing out on the way, or\nthe nozzle tip touching the wall, leaves small blobs, zits or fine strings on\nthe outside of the part.\n\nWith \"Avoid crossing wall\" the travel is routed around the walls (inside the\npart) whenever the detour is not too long. This is especially helpful with PETG\nand TPU, which ooze more, and on parts with several separate islands per layer.\n", "id": "avoid-crossing-walls", "location": "Process > Quality > Advanced > Avoid crossing wall", "materials": ["PLA", "PETG", "ABS", "ASA", "TPU"], "preset": {"type": "process", "values": {"reduce_crossing_wall": true}}, "printer": "Bambu Lab H2D", "recommended": "On", "sources": [{"title": "Bambu Lab Wiki: Quality advance settings", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"}], "summary": "Travel moves go around walls instead of over them, so fewer blobs and strings land on visible surfaces.", "tags": ["stringing", "surface-quality", "beginner"], "title": "Avoid crossing wall", "tradeoffs": "Slightly longer travel paths and print time. \"Max detour length\" limits how far\nthe slicer will go out of its way.\n", "updated": "2026-12-20"}, {"bambu_default": "tree(auto) when supports are enabled on H2D presets", "category": "supports", "explanation": "Normal supports build a dense block under every overhang. Tree supports grow\nthin branches from the plate that only touch the model at the overhangs, so\nthere are far fewer contact marks, less material and much easier removal,\nespecially on figures and organic models.\n\nThe top Z distance (gap between support and model) decides how cleanly they\ncome off: 0.2 mm is a good balance for PLA and PETG at 0.2 mm layers. Smaller\ngaps give smoother undersides but stick harder.\n", "id": "tree-supports", "location": "Process > Support > Type", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"support_top_z_distance": "0.2", "support_type": "tree(auto)"}}, "printer": "Bambu Lab H2D", "recommended": "tree(auto), top Z distance 0.2 mm", "sources": [{"title": "Bambu Studio source: PrintConfig.cpp (support_type)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"}], "summary": "Tree supports touch the model only where needed and break away cleanly.", "tags": ["supports", "surface-quality", "overhangs", "beginner"], "title": "Tree supports", "tradeoffs": "On large flat overhangs (for example the underside of a box lid) normal supports\ncan give a flatter underside. Remember to enable supports first (\"Enable\nsupport\"); the type only matters when they are on.\n", "updated": "2026-12-20"}, {"bambu_default": "Auto", "category": "adhesion", "explanation": "Materials that shrink while cooling, like ABS and ASA, pull the corners of a\npart up off the plate. A full brim helps, but it leaves a rough edge all the way\naround the bottom that you have to trim.\n\nMouse ears are small round brim discs placed only at sharp corners, where\nwarping starts. They hold the corners down just as well and peel off with\nalmost no trace. In the H2D's heated, enclosed chamber you often need nothing\nmore than this for ABS and ASA. \"Auto\" lets Bambu Studio decide per object and\nis fine for PLA.\n", "id": "mouse-ear-brim", "location": "Process > Others > Bed adhesion > Brim type", "materials": ["ABS", "ASA", "PETG"], "preset": {"type": "process", "values": {"brim_type": "brim_ears"}}, "printer": "Bambu Lab H2D", "recommended": "Mouse ear (ABS/ASA, tall or sharp-cornered parts); Auto otherwise", "sources": [{"title": "Bambu Lab Wiki: Auto brim", "url": "https://wiki.bambulab.com/en/software/bambu-studio/auto-brim"}], "summary": "Mouse-ear brims hold sharp corners down without leaving a brim edge around the whole part.", "tags": ["warping", "first-layer", "ABS", "ASA"], "title": "Brim type", "tradeoffs": "Ears still leave small marks at the corners. For very large flat ABS parts a\nfull outer brim can still be safer.\n", "updated": "2026-12-20"}, {"bambu_default": "Default (same filament as the part)", "category": "multi-material", "explanation": "PLA and PETG barely stick to each other. If the layers that touch the model\n(the support interface) are printed in the other material, the support can sit\nwith a top Z distance of 0 mm and still pop off by hand. The underside of the\noverhang comes out almost as smooth as a top surface.\n\nOn single-nozzle printers this costs a lot of purging for every interface layer.\nOn the H2D you load the interface material on the other nozzle, so switching is\nfast and wastes much less filament. Set the main support filament to the part's\nmaterial (it is cheaper) and only the interface to the other one, then set\n\"Top Z distance\" to 0 mm.\n", "id": "support-interface-material", "location": "Process > Support > Support filament > Support/raft interface", "materials": ["PLA", "PETG"], "preset": {"type": "manual"}, "printer": "Bambu Lab H2D", "recommended": "PLA part + PETG support interface (or PETG part + PLA interface)", "sources": [{"title": "Bambu Studio source: Tab.cpp (Support filament group)", "url": "https://github.com/bambulab/BambuStudio/blob/master/src/slic3r/GUI/Tab.cpp"}], "summary": "Use PETG as the support interface for PLA (or vice versa) on the H2D's second nozzle for near-perfect undersides.", "tags": ["supports", "multi-material", "dual-nozzle", "surface-quality", "advanced"], "title": "Different material for support interface", "tradeoffs": "Needs the second filament loaded and a prime tower. Not suitable for parts that\nmust be food-safe or single-material. The filament slot numbers depend on your\nAMS setup, so this setting cannot be exported to a preset.\n", "updated": "2026-12-20"}, {"bambu_default": "On, width 60 mm", "category": "multi-material", "explanation": "On the H2D, filament changes happen either by switching between the left and\nright nozzle or by swapping filament in one nozzle via the AMS. In both cases\nthe nozzle that starts printing may have leaked a little plastic, may still\ncontain the previous color, or may not yet be at full pressure.\n\nThe prime tower gives the nozzle a place to purge and re-prime before it goes\nback to the part. Without it, the first centimeters after each change print\nunder-extruded or in the wrong color, and blobs from the idle nozzle end up on\nthe model. Keep it enabled for anything with more than one filament.\nIf towers fall over on tall prints, increase \"Prime tower brim width\" or enable\nthe internal ribs option.\n", "id": "prime-tower", "location": "Process > Others > Prime tower > Enable", "materials": ["PLA", "PETG", "ABS", "ASA"], "preset": {"type": "process", "values": {"enable_prime_tower": true, "prime_tower_width": 60}}, "printer": "Bambu Lab H2D", "recommended": "On for multi-material prints (width 60 mm)", "sources": [{"title": "Bambu Lab Wiki: Prime tower", "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/prime-tower"}], "summary": "Keep the prime tower on for multi-filament prints so ooze and color bleed end up on the tower, not on the part.", "tags": ["multi-material", "dual-nozzle", "stringing", "surface-quality", "default"], "title": "Prime tower", "tradeoffs": "Uses extra filament and plate space. It is only generated when a print actually\nuses more than one filament (or smooth time-lapse mode).\n", "updated": "2026-12-20"}], "tags": {"ABS": "Recommended for ABS.", "ASA": "Recommended for ASA.", "PETG": "Recommended for PETG.", "PLA": "Recommended for PLA.", "TPU": "Recommended for TPU.", "advanced": "Change only when you know why.", "beginner": "Safe to change, easy to understand.", "default": "The recommended value is already the Bambu Studio default for the H2D.", "dimensional-accuracy": "Helps parts match their designed size.", "dual-nozzle": "Specific to the H2D's two nozzles.", "fine-detail": "Helps small features and text.", "first-layer": "Affects the first layer on the build plate.", "multi-material": "Relevant for prints with more than one filament.", "overhangs": "Helps steep overhangs and bridges.", "seam": "Affects the seam (start/end point of wall loops).", "slower": "Makes the print take longer.", "speed": "Changes print speed or time noticeably.", "strength": "Affects part strength.", "stringing": "Reduces strings, hairs or blobs between parts.", "supports": "Affects support structures.", "surface-quality": "Makes visible surfaces look cleaner.", "top-surface": "Affects flat top faces.", "warping": "Helps against corners lifting off the plate."}}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("catalog-data").textContent);
+  var S = DATA.settings;
+  var CATS = DATA.categories;
+  var catName = {};
+  CATS.forEach(function (c) { catName[c.id] = c.name; });
+  var MATERIALS = ["PLA", "PETG", "ABS", "ASA", "TPU"];
+  var BASES = [
+    "0.20mm Standard @BBL H2D", "0.16mm Balanced Quality @BBL H2D", "0.16mm Standard @BBL H2D",
+    "0.12mm Fine @BBL H2D", "0.08mm Extra Fine @BBL H2D", "0.20mm Balanced Strength @BBL H2D",
+    "0.24mm Standard @BBL H2D"
+  ];
+
+  var state = { q: "", cat: null, tags: [], material: null, picked: load("bs-picked", []) };
+  state.picked = state.picked.filter(function (id) { return byId(id) && exportable(byId(id)); });
+
+  function $(id) { return document.getElementById(id); }
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function byId(id) { for (var i = 0; i < S.length; i++) if (S[i].id === id) return S[i]; return null; }
+  function exportable(s) { return s.preset && s.preset.type === "process" && s.preset.values; }
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function words() { return state.q.toLowerCase().split(/\s+/).filter(Boolean); }
+  function hl(text) {
+    var out = esc(text), ws = words();
+    if (!ws.length) return out;
+    var re = new RegExp("(" + ws.map(function (w) { return esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "gi");
+    return out.replace(re, "<mark>$1</mark>");
+  }
+  function hay(s) {
+    return [s.id, s.title, s.summary, s.explanation, s.location, s.recommended, (s.tags || []).join(" "),
+      (s.materials || []).join(" "), Object.keys((s.preset && s.preset.values) || {}).join(" "), catName[s.category]]
+      .join(" ").toLowerCase();
+  }
+  function matches(s, ignore) {
+    if (ignore !== "cat" && state.cat && s.category !== state.cat) return false;
+    if (ignore !== "mat" && state.material && (s.materials || []).indexOf(state.material) < 0) return false;
+    if (ignore !== "tags") for (var i = 0; i < state.tags.length; i++) if ((s.tags || []).indexOf(state.tags[i]) < 0) return false;
+    var h = hay(s), ws = words();
+    for (var j = 0; j < ws.length; j++) if (h.indexOf(ws[j]) < 0) return false;
+    return true;
+  }
+
+  // ---------------------------------------------------------------- filters
+  function renderFilters() {
+    var cats = $("cats");
+    var html = '<li><button data-cat="" class="' + (state.cat ? "" : "on") + '"><span>All settings</span><span class="count">' +
+      S.filter(function (s) { return matches(s, "cat"); }).length + "</span></button></li>";
+    CATS.forEach(function (c) {
+      var n = S.filter(function (s) { return s.category === c.id && matches(s, "cat"); }).length;
+      var total = S.filter(function (s) { return s.category === c.id; }).length;
+      if (!total) return;
+      html += '<li><button data-cat="' + esc(c.id) + '" title="' + esc(c.description) + '" class="' + (state.cat === c.id ? "on" : "") +
+        '"><span>' + esc(c.name) + '</span><span class="count">' + n + "</span></button></li>";
+    });
+    cats.innerHTML = html;
+
+    $("materials").innerHTML = MATERIALS.map(function (m) {
+      return '<button class="chip ' + (state.material === m ? "on" : "") + '" data-mat="' + m + '">' + m + "</button>";
+    }).join("");
+
+    var counts = {};
+    S.forEach(function (s) { if (matches(s, "tags")) (s.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    var all = {};
+    S.forEach(function (s) { (s.tags || []).forEach(function (t) { all[t] = (all[t] || 0) + 1; }); });
+    var tagList = Object.keys(all).filter(function (t) { return MATERIALS.indexOf(t) < 0; })
+      .sort(function (a, b) { return (all[b] - all[a]) || a.localeCompare(b); });
+    $("tags").innerHTML = tagList.map(function (t) {
+      var on = state.tags.indexOf(t) >= 0;
+      var n = counts[t] || 0;
+      return '<button class="chip ' + (on ? "on" : "") + '" data-tag="' + esc(t) + '" title="' + esc(DATA.tags[t] || "") +
+        '"' + (!on && !n ? ' style="opacity:.45"' : "") + ">#" + esc(t) + ' <span class="count">' + n + "</span></button>";
+    }).join("");
+  }
+
+  // ---------------------------------------------------------------- grid
+  function renderGrid() {
+    var list = S.filter(function (s) { return matches(s); });
+    $("resultTitle").textContent = state.cat ? catName[state.cat] : "All settings";
+    var c = state.cat && CATS.filter(function (x) { return x.id === state.cat; })[0];
+    $("resultSub").textContent = (c ? c.description + " · " : "") + list.length + " of " + S.length + " settings";
+
+    var act = [];
+    if (state.q) act.push('<button class="chip on" data-rm="q">“' + esc(state.q) + '” ✕</button>');
+    if (state.material) act.push('<button class="chip on" data-rm="mat">' + esc(state.material) + " ✕</button>");
+    state.tags.forEach(function (t) { act.push('<button class="chip on" data-rm-tag="' + esc(t) + '">#' + esc(t) + " ✕</button>"); });
+    $("active").innerHTML = act.join("");
+
+    if (!list.length) {
+      $("grid").innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>No settings match.</strong><br>Try fewer tags or another search word.</div>';
+      return;
+    }
+    $("grid").innerHTML = list.map(function (s) {
+      var picked = state.picked.indexOf(s.id) >= 0, can = exportable(s);
+      return '<article class="card" tabindex="0" data-id="' + esc(s.id) + '">' +
+        '<button class="pick ' + (picked ? "on" : "") + '" data-pick="' + esc(s.id) + '"' + (can ? "" : " disabled") +
+        ' title="' + (can ? (picked ? "Remove from preset" : "Add to preset") : "Set this one by hand – not exportable") + '" aria-label="Add to preset">' +
+        (picked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'
+                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>') +
+        "</button>" +
+        '<div class="cat">' + esc(catName[s.category] || s.category) + "</div>" +
+        "<h3>" + hl(s.title) + "</h3>" +
+        '<div><span class="value">' + hl(s.recommended) + "</span></div>" +
+        "<p>" + hl(s.summary) + "</p>" +
+        '<div class="chips">' + (s.tags || []).slice(0, 5).map(function (t) { return '<span class="chip static">#' + esc(t) + "</span>"; }).join("") + "</div>" +
+        "</article>";
+    }).join("");
+  }
+
+  // ---------------------------------------------------------------- detail
+  var lastFocus = null;
+  function openPanel(id) {
+    var s = byId(id);
+    if (!s) return;
+    lastFocus = document.activeElement;
+    var paras = String(s.explanation || "").trim().split(/\n\s*\n/).map(function (p) { return "<p>" + hl(p.replace(/\s+/g, " ")) + "</p>"; }).join("");
+    var vals = (s.preset && s.preset.values) || {};
+    var keys = Object.keys(vals).map(function (k) { return k + " = " + bambuValue(vals[k]); }).join("\n");
+    var picked = state.picked.indexOf(s.id) >= 0;
+    $("panelInner").innerHTML =
+      '<div class="panel-top"><span class="cat muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">' +
+      esc(catName[s.category] || s.category) + '</span><button class="icon-btn" id="closePanel" aria-label="Close">✕</button></div>' +
+      '<h2 id="pTitle">' + esc(s.title) + "</h2>" +
+      '<p class="summary">' + esc(s.summary) + "</p>" +
+      '<dl class="facts">' +
+      '<dt>Recommended</dt><dd><span class="value">' + esc(s.recommended) + "</span></dd>" +
+      (s.bambu_default ? "<dt>Bambu default</dt><dd>" + esc(s.bambu_default) + "</dd>" : "") +
+      "<dt>Where</dt><dd>" + esc(s.location) + "</dd>" +
+      "<dt>Printer</dt><dd>" + esc(s.printer) + "</dd>" +
+      (s.materials && s.materials.length ? "<dt>Materials</dt><dd>" + s.materials.map(esc).join(", ") + "</dd>" : "") +
+      (s.updated ? "<dt>Updated</dt><dd>" + esc(s.updated) + "</dd>" : "") +
+      "</dl>" +
+      '<div class="chips">' + (s.tags || []).map(function (t) { return '<button class="chip" data-tag-go="' + esc(t) + '">#' + esc(t) + "</button>"; }).join("") + "</div>" +
+      "<h4>Why it helps</h4><div class='prose'>" + paras + "</div>" +
+      (s.tradeoffs ? "<h4>Trade-offs</h4><div class='tradeoff'>" + esc(String(s.tradeoffs).replace(/\s+/g, " ")) + "</div>" : "") +
+      (keys ? "<h4>Bambu Studio keys · " + esc(s.preset.type) + " preset</h4><pre class='keys'>" + esc(keys) + "</pre>" :
+        "<h4>Bambu Studio</h4><p class='muted'>Set this one by hand in Bambu Studio – it cannot be exported to a preset.</p>") +
+      '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
+      (exportable(s) ? '<button class="btn ' + (picked ? "" : "primary") + '" data-pick="' + esc(s.id) + '">' + (picked ? "Remove from preset" : "Add to preset") + "</button>" : "") +
+      (keys ? '<button class="btn" id="copyKeys">Copy keys</button>' : "") + "</div>" +
+      (s.sources && s.sources.length ? "<h4>Sources</h4><div class='sources'>" + s.sources.map(function (x) {
+        return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.url) + "</a>";
+      }).join("") + "</div>" : "");
+    $("panel").classList.add("open");
+    $("panel").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("open");
+    $("panel").scrollTop = 0;
+    $("closePanel").focus();
+    var ck = $("copyKeys");
+    if (ck) ck.onclick = function () { copy(keys); };
+    if (location.hash !== "#" + s.id) history.replaceState(null, "", "#" + s.id);
+  }
+  function closePanel() {
+    if (!$("panel").classList.contains("open")) return;
+    $("panel").classList.remove("open");
+    $("panel").setAttribute("aria-hidden", "true");
+    $("scrim").classList.remove("open");
+    history.replaceState(null, "", location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // ---------------------------------------------------------------- preset export
+  function bambuValue(v) {
+    if (v === true) return "1";
+    if (v === false) return "0";
+    return String(v);
+  }
+  function buildPreset() {
+    var name = $("presetName").value.trim() || "Clean Prints @H2D";
+    var preset = { from: "User", inherits: $("basePreset").value, is_custom_defined: "0", name: name, print_settings_id: name, version: DATA.export.version };
+    var owner = {}, overrides = {};
+    for (var i = 0; i < state.picked.length; i++) {
+      var s = byId(state.picked[i]);
+      if (!s || !exportable(s)) continue;
+      var vals = s.preset.values;
+      for (var k in vals) {
+        var v = bambuValue(vals[k]);
+        if (k in overrides && overrides[k] !== v) {
+          toast("Conflict: " + s.title + " and " + byId(owner[k]).title + " both set " + k);
+          return null;
+        }
+        overrides[k] = v; owner[k] = s.id;
+      }
+    }
+    Object.keys(overrides).sort().forEach(function (k) {
+      if (DATA.export.perExtruderKeys.indexOf(k) >= 0) {
+        var arr = []; for (var n = 0; n < DATA.export.variantCount; n++) arr.push(overrides[k]);
+        preset[k] = arr;
+      } else preset[k] = overrides[k];
+    });
+    return preset;
+  }
+  function download() {
+    var p = buildPreset();
+    if (!p) return;
+    var blob = new Blob([JSON.stringify(p, null, 4) + "\n"], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = p.name.replace(/[^\w.@ -]+/g, "_") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast("Saved. In Bambu Studio: File › Import › Import Configs…");
+  }
+  function togglePick(id) {
+    var i = state.picked.indexOf(id);
+    if (i >= 0) state.picked.splice(i, 1); else state.picked.push(id);
+    save("bs-picked", state.picked);
+    renderTray(); renderGrid();
+    if ($("panel").classList.contains("open")) openPanel(id);
+  }
+  function renderTray() {
+    $("trayCount").textContent = state.picked.length;
+    $("tray").classList.toggle("open", state.picked.length > 0);
+  }
+
+  // ---------------------------------------------------------------- misc
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3200);
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast("Copied"); });
+    else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copied"); }
+  }
+  function render() { renderFilters(); renderGrid(); }
+
+  // ---------------------------------------------------------------- events
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button, .card");
+    if (!t) return;
+    if (t.dataset.pick) { e.stopPropagation(); togglePick(t.dataset.pick); return; }
+    if (t.hasAttribute("data-cat")) { state.cat = t.dataset.cat || null; render(); return; }
+    if (t.dataset.mat) { state.material = state.material === t.dataset.mat ? null : t.dataset.mat; render(); return; }
+    if (t.dataset.tag) {
+      var i = state.tags.indexOf(t.dataset.tag);
+      if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t.dataset.tag);
+      render(); return;
+    }
+    if (t.dataset.tagGo) {
+      var tg = t.dataset.tagGo;
+      if (MATERIALS.indexOf(tg) >= 0) state.material = tg; else state.tags = [tg];
+      state.cat = null; closePanel(); render(); return;
+    }
+    if (t.dataset.rm === "q") { state.q = ""; $("q").value = ""; render(); return; }
+    if (t.dataset.rm === "mat") { state.material = null; render(); return; }
+    if (t.dataset.rmTag) { state.tags = state.tags.filter(function (x) { return x !== t.dataset.rmTag; }); render(); return; }
+    if (t.id === "closePanel") { closePanel(); return; }
+    if (t.classList.contains("card")) { openPanel(t.dataset.id); return; }
+  });
+  $("grid").addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); openPanel(e.target.dataset.id); }
+  });
+  $("scrim").addEventListener("click", closePanel);
+  $("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+  $("clearAll").addEventListener("click", function () { state = { q: "", cat: null, tags: [], material: null, picked: state.picked }; $("q").value = ""; render(); });
+  $("filterToggle").addEventListener("click", function () { $("filters").classList.toggle("open"); });
+  $("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t; localStorage.setItem("bs-theme", t);
+  });
+  $("trayClear").addEventListener("click", function () { state.picked = []; save("bs-picked", []); renderTray(); renderGrid(); });
+  $("download").addEventListener("click", download);
+  $("presetName").addEventListener("change", function (e) { save("bs-name", e.target.value); });
+  $("basePreset").addEventListener("change", function (e) { save("bs-base", e.target.value); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closePanel(); return; }
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") { e.preventDefault(); $("q").focus(); }
+  });
+
+  // ---------------------------------------------------------------- init
+  if (BASES.indexOf(DATA.export.basePreset) < 0) BASES.unshift(DATA.export.basePreset);
+  var savedBase = load("bs-base", DATA.export.basePreset);
+  $("basePreset").innerHTML = BASES.map(function (b) { return "<option" + (b === savedBase ? " selected" : "") + ">" + esc(b) + "</option>"; }).join("");
+  $("presetName").value = load("bs-name", "Clean Prints @H2D");
+  render(); renderTray();
+  if (location.hash.length > 1) openPanel(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>

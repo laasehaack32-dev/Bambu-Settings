@@ -1,0 +1,31 @@
+id: fine-layer-height
+title: Layer height for curved surfaces
+category: layers
+summary: Thinner layers (0.12 mm) make domes, slopes and organic shapes much smoother.
+recommended: "0.12 mm (or Variable layer height on curved parts)"
+bambu_default: "0.20 mm"
+location: "Process > Quality > Layer height (or pick the '0.12mm Fine @BBL H2D' system preset)"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, fine-detail, slower, beginner]
+explanation: |
+  On vertical walls layer height hardly matters, but on shallow slopes and domes
+  every layer leaves a visible step ("stair-stepping"). Halving the layer height
+  halves the step size, so curved tops and organic models look much smoother.
+
+  The easiest way is to start from the "0.12mm Fine @BBL H2D" system preset. For
+  parts that are only partly curved, use Variable layer height instead (right-click
+  the object > Variable layer height > Adaptive, then Smooth): Bambu Studio then
+  uses thin layers only where the surface is shallow and thick ones elsewhere.
+tradeoffs: |
+  Print time grows almost proportionally: 0.12 mm takes roughly 1.6x as long as
+  0.20 mm. Layers also bond a little differently, so very thin layers are not
+  stronger by default.
+preset:
+  type: process
+  values:
+    layer_height: "0.12"
+sources:
+  - title: "Bambu Studio H2D system presets (resources/profiles/BBL/process)"
+    url: "https://github.com/bambulab/BambuStudio/tree/master/resources/profiles/BBL/process"
+updated: "2026-12-20"

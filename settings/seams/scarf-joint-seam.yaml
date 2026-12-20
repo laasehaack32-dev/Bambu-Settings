@@ -1,0 +1,41 @@
+id: scarf-joint-seam
+title: Scarf joint seam
+category: seams
+summary: Ramp the start and end of each outer wall so the seam almost disappears on round surfaces.
+recommended: "Contour (with Smart scarf seam application on)"
+bambu_default: "None"
+location: "Process > Quality > Seam > Scarf seam type (enable 'Override filament scarf seam setting' first)"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, seam, advanced]
+explanation: |
+  A normal seam starts the outer wall at full height, which leaves a visible step
+  or blob. A scarf joint instead starts the loop low and ramps it up over a length
+  (default 10 mm), and the end of the loop ramps down over the start, like two
+  pieces of wood joined with a scarf cut. On smooth, round surfaces such as vases,
+  cylinders and organic shapes the seam becomes nearly invisible.
+
+  "Contour" applies the scarf to outer walls only, "Contour and hole" also to the
+  walls around holes. With "Smart scarf seam application" enabled, the scarf is
+  only used where the loop has no sharp corner to hide a normal seam in, so boxy
+  parts keep their classic corner seams.
+
+  In Bambu Studio 2.x the scarf type is a filament setting. To set it per print in
+  the process preset, enable "Override filament scarf seam setting"; the exported
+  preset does that for you.
+tradeoffs: |
+  Slightly longer slicing and a few extra moves. On some filaments (especially
+  stringy PETG) the ramp can leave a faint diagonal mark or a small string; tune
+  "Scarf length" and "Scarf start height" if you see that.
+preset:
+  type: process
+  values:
+    override_filament_scarf_seam_setting: true
+    seam_slope_type: external
+    seam_slope_conditional: true
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (seam_slope_* options)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+  - title: "OrcaSlicer Wiki: Seam settings"
+    url: "https://www.orcaslicer.com/wiki/print%5Fsettings/quality/quality_settings_seam.html"
+updated: "2026-12-20"

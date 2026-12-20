@@ -1,0 +1,32 @@
+id: elephant-foot-compensation
+title: Elephant foot compensation
+category: precision
+summary: Shrinks the first layer slightly so the bottom edge does not bulge outwards.
+recommended: "0.15 mm (tune 0.1-0.2 mm)"
+bambu_default: "0.15 mm"
+location: "Process > Quality > Precision > Elephant foot compensation"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [dimensional-accuracy, first-layer, default]
+explanation: |
+  The first layer is squished onto the hot plate, and the layers above press down
+  on it while it is still soft. The result is a lip around the bottom of the
+  part, called elephant foot. It looks untidy and stops parts from fitting
+  together.
+
+  Elephant foot compensation shrinks the outline of the first layer inwards by the
+  given amount. The Bambu default of 0.15 mm works well on a smooth or textured PEI
+  plate. If you still see a lip, raise it in 0.05 mm steps; if the bottom edge
+  looks rounded or the corners lift, lower it. A hotter bed (for example for PETG)
+  usually needs a little more.
+tradeoffs: |
+  Too much compensation rounds off the bottom edge and makes small first-layer
+  details disappear.
+preset:
+  type: process
+  values:
+    elefant_foot_compensation: "0.15"
+sources:
+  - title: "Bambu Lab Wiki: Elephant foot compensation"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/elephant-foot"
+updated: "2026-12-20"

@@ -1,0 +1,35 @@
+id: ironing-top-surfaces
+title: Ironing
+category: surfaces
+summary: Run the hot nozzle over flat top faces again with very little flow to make them smooth and shiny.
+recommended: "Top surfaces (flow 10 %, spacing 0.15 mm)"
+bambu_default: "No ironing"
+location: "Process > Quality > Ironing > Ironing type"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG]
+tags: [surface-quality, top-surface, slower]
+explanation: |
+  After the last top layer, ironing drives the nozzle over the same surface again
+  while extruding only a tiny amount of plastic. The hot nozzle melts down the
+  ridges between the top lines and fills tiny gaps, so flat tops come out almost
+  glossy and without visible lines.
+
+  "Top surfaces" irons every surface that faces up (also lower steps of a part),
+  "Topmost surface" only the very highest one, and "All solid layer" every solid
+  layer (rarely useful). Start with the Bambu defaults of 10 % flow and 0.15 mm
+  spacing; if you see grooves, raise the flow a little, if you see ridges or
+  blobs, lower it.
+tradeoffs: |
+  Adds noticeable time on parts with large flat tops. Only flat, horizontal
+  surfaces benefit; curved tops do not. With PETG keep an eye on residue building
+  up on the nozzle.
+preset:
+  type: process
+  values:
+    ironing_type: top
+    ironing_flow: "10%"
+    ironing_spacing: "0.15"
+sources:
+  - title: "Bambu Lab Wiki: Ironing"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/ironing"
+updated: "2026-12-20"

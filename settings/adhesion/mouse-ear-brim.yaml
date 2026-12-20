@@ -1,0 +1,31 @@
+id: mouse-ear-brim
+title: Brim type
+category: adhesion
+summary: Mouse-ear brims hold sharp corners down without leaving a brim edge around the whole part.
+recommended: "Mouse ear (ABS/ASA, tall or sharp-cornered parts); Auto otherwise"
+bambu_default: "Auto"
+location: "Process > Others > Bed adhesion > Brim type"
+printer: "Bambu Lab H2D"
+materials: [ABS, ASA, PETG]
+tags: [warping, first-layer, ABS, ASA]
+explanation: |
+  Materials that shrink while cooling, like ABS and ASA, pull the corners of a
+  part up off the plate. A full brim helps, but it leaves a rough edge all the way
+  around the bottom that you have to trim.
+
+  Mouse ears are small round brim discs placed only at sharp corners, where
+  warping starts. They hold the corners down just as well and peel off with
+  almost no trace. In the H2D's heated, enclosed chamber you often need nothing
+  more than this for ABS and ASA. "Auto" lets Bambu Studio decide per object and
+  is fine for PLA.
+tradeoffs: |
+  Ears still leave small marks at the corners. For very large flat ABS parts a
+  full outer brim can still be safer.
+preset:
+  type: process
+  values:
+    brim_type: brim_ears
+sources:
+  - title: "Bambu Lab Wiki: Auto brim"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/auto-brim"
+updated: "2026-12-20"

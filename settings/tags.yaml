@@ -1,0 +1,25 @@
+# Known tags. The validator warns about tags that are not listed here,
+# so typos like "stringng" are caught. Add new tags here when you need them.
+surface-quality: Makes visible surfaces look cleaner.
+seam: Affects the seam (start/end point of wall loops).
+stringing: Reduces strings, hairs or blobs between parts.
+dimensional-accuracy: Helps parts match their designed size.
+overhangs: Helps steep overhangs and bridges.
+top-surface: Affects flat top faces.
+first-layer: Affects the first layer on the build plate.
+warping: Helps against corners lifting off the plate.
+supports: Affects support structures.
+speed: Changes print speed or time noticeably.
+slower: Makes the print take longer.
+strength: Affects part strength.
+fine-detail: Helps small features and text.
+multi-material: Relevant for prints with more than one filament.
+dual-nozzle: Specific to the H2D's two nozzles.
+beginner: Safe to change, easy to understand.
+advanced: Change only when you know why.
+default: The recommended value is already the Bambu Studio default for the H2D.
+PLA: Recommended for PLA.
+PETG: Recommended for PETG.
+ABS: Recommended for ABS.
+ASA: Recommended for ASA.
+TPU: Recommended for TPU.

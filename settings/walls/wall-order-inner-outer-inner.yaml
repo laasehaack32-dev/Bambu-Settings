@@ -1,0 +1,36 @@
+id: wall-order-inner-outer-inner
+title: Order of walls
+category: walls
+summary: Print inner, then outer, then remaining inner walls for crisp outer surfaces and accurate sizes.
+recommended: "inner wall/outer wall/inner wall"
+bambu_default: "inner/outer"
+location: "Process > Quality > Advanced > Order of walls"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA]
+tags: [surface-quality, dimensional-accuracy, advanced]
+explanation: |
+  The order in which wall loops are printed changes how the outside looks.
+
+  Inner/outer (default) prints the inner walls first and then the outer wall
+  against them. That is great for overhangs, but the outer wall gets pushed
+  slightly outwards, which can show the inner seams and slightly oversize parts.
+
+  Outer/inner prints the outer wall first onto nothing, which gives the most
+  accurate outer dimensions but hurts overhangs.
+
+  Inner-outer-inner is the compromise: it prints one inner wall, then the outer
+  wall, then the remaining inner walls. The outer wall has support on one side
+  (good for overhangs) and is not squeezed outwards by several inner walls, so you
+  get crisper surfaces and better dimensions. It needs at least 3 walls to make a
+  difference.
+tradeoffs: |
+  Needs 3 or more wall loops to have an effect. Very steep overhangs can be
+  slightly worse than with inner/outer.
+preset:
+  type: process
+  values:
+    wall_sequence: "inner-outer-inner wall"
+sources:
+  - title: "Bambu Studio source: PrintConfig.cpp (wall_sequence)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp"
+updated: "2026-12-20"

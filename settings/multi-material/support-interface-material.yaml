@@ -1,0 +1,31 @@
+id: support-interface-material
+title: Different material for support interface
+category: multi-material
+summary: Use PETG as the support interface for PLA (or vice versa) on the H2D's second nozzle for near-perfect undersides.
+recommended: "PLA part + PETG support interface (or PETG part + PLA interface)"
+bambu_default: "Default (same filament as the part)"
+location: "Process > Support > Support filament > Support/raft interface"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG]
+tags: [supports, multi-material, dual-nozzle, surface-quality, advanced]
+explanation: |
+  PLA and PETG barely stick to each other. If the layers that touch the model
+  (the support interface) are printed in the other material, the support can sit
+  with a top Z distance of 0 mm and still pop off by hand. The underside of the
+  overhang comes out almost as smooth as a top surface.
+
+  On single-nozzle printers this costs a lot of purging for every interface layer.
+  On the H2D you load the interface material on the other nozzle, so switching is
+  fast and wastes much less filament. Set the main support filament to the part's
+  material (it is cheaper) and only the interface to the other one, then set
+  "Top Z distance" to 0 mm.
+tradeoffs: |
+  Needs the second filament loaded and a prime tower. Not suitable for parts that
+  must be food-safe or single-material. The filament slot numbers depend on your
+  AMS setup, so this setting cannot be exported to a preset.
+preset:
+  type: manual
+sources:
+  - title: "Bambu Studio source: Tab.cpp (Support filament group)"
+    url: "https://github.com/bambulab/BambuStudio/blob/master/src/slic3r/GUI/Tab.cpp"
+updated: "2026-12-20"

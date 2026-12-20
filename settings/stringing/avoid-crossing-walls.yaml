@@ -1,0 +1,30 @@
+id: avoid-crossing-walls
+title: Avoid crossing wall
+category: stringing
+summary: Travel moves go around walls instead of over them, so fewer blobs and strings land on visible surfaces.
+recommended: "On"
+bambu_default: "Off"
+location: "Process > Quality > Advanced > Avoid crossing wall"
+printer: "Bambu Lab H2D"
+materials: [PLA, PETG, ABS, ASA, TPU]
+tags: [stringing, surface-quality, beginner]
+explanation: |
+  When the nozzle travels from one spot to another, it normally takes the shortest
+  path, even straight across an outer wall. Any plastic oozing out on the way, or
+  the nozzle tip touching the wall, leaves small blobs, zits or fine strings on
+  the outside of the part.
+
+  With "Avoid crossing wall" the travel is routed around the walls (inside the
+  part) whenever the detour is not too long. This is especially helpful with PETG
+  and TPU, which ooze more, and on parts with several separate islands per layer.
+tradeoffs: |
+  Slightly longer travel paths and print time. "Max detour length" limits how far
+  the slicer will go out of its way.
+preset:
+  type: process
+  values:
+    reduce_crossing_wall: true
+sources:
+  - title: "Bambu Lab Wiki: Quality advance settings"
+    url: "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
+updated: "2026-12-20"
