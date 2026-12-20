@@ -2,7 +2,7 @@ import json
 import unittest
 
 from bambu_settings import export, site
-from bambu_settings.catalog import load_catalog, search, validate_setting
+from bambu_settings.catalog import SUGGESTIONS_DIR, load_catalog, search, validate_setting
 
 
 class CatalogTests(unittest.TestCase):
@@ -12,15 +12,19 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_is_valid(self):
         self.assertEqual([str(p) for p in self.cat.errors], [])
-        self.assertGreater(len(self.cat.settings), 0)
+
+    def test_suggestions_are_valid(self):
+        sug = load_catalog(SUGGESTIONS_DIR)
+        self.assertEqual([str(p) for p in sug.errors], [])
 
     def test_ids_are_unique(self):
         ids = [s["id"] for s in self.cat.settings]
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_search_text_and_tags(self):
-        self.assertIn("scarf-joint-seam", [s["id"] for s in search(self.cat, "scarf")])
-        for s in search(self.cat, "", ["stringing"]):
+        sug = load_catalog(SUGGESTIONS_DIR)
+        self.assertIn("scarf-joint-seam", [s["id"] for s in search(sug, "scarf")])
+        for s in search(sug, "", ["stringing"]):
             self.assertIn("stringing", s["tags"])
         self.assertEqual(search(self.cat, "definitely-not-a-setting"), [])
 
@@ -61,7 +65,7 @@ class ExportTests(unittest.TestCase):
             export.build_process_preset(settings, "Test")
 
     def test_whole_catalog_exports(self):
-        preset, _ = export.build_process_preset(load_catalog().settings, "All")
+        preset, _ = export.build_process_preset(load_catalog(SUGGESTIONS_DIR).settings, "All")
         for key, value in preset.items():
             self.assertTrue(isinstance(value, str) or isinstance(value, list), key)
 

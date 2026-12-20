@@ -148,6 +148,7 @@
   .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--card-hover); box-shadow: var(--shadow); }
   .card:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
   .card .cat { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .ex { margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #e0a800; color: #1a1400; font-size: 11px; letter-spacing: .04em; }
   .card h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; padding-right: 36px; }
   .value {
     display: inline-block; font-family: var(--mono); font-size: 13px; padding: 4px 9px;
@@ -395,7 +396,8 @@
     $("active").innerHTML = act.join("");
 
     if (!list.length) {
-      $("grid").innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>No settings match.</strong><br>Try fewer tags or another search word.</div>';
+      $("grid").innerHTML = (S.length ? '<div class="empty" style="grid-column:1/-1"><strong>No settings match.</strong><br>Try fewer tags or another search word.</div>'
+        : '<div class="empty" style="grid-column:1/-1"><strong>Your catalog is empty.</strong><br>Add a setting with <code>bambu-settings add</code>, then run <code>bambu-settings build</code>.</div>');
       return;
     }
     $("grid").innerHTML = list.map(function (s) {
@@ -406,7 +408,8 @@
         (picked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'
                 : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>') +
         "</button>" +
-        '<div class="cat">' + esc(catName[s.category] || s.category) + "</div>" +
+        '<div class="cat">' + esc(catName[s.category] || s.category) +
+        ((s.tags || []).indexOf("example") >= 0 ? ' <span class="ex">Example</span>' : "") + "</div>" +
         "<h3>" + hl(s.title) + "</h3>" +
         '<div><span class="value">' + hl(s.recommended) + "</span></div>" +
         "<p>" + hl(s.summary) + "</p>" +

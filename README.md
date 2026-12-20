@@ -1,9 +1,16 @@
 # Bambu H2D Settings Catalog
 
 A personal, searchable catalog of **Bambu Studio slicer settings** for the
-**Bambu Lab H2D**, focused on cleaner, better-looking prints. Every setting is
-stored as a small English YAML file with a recommended value, where to find it
-in Bambu Studio, a plain-language explanation, trade-offs, tags and sources.
+**Bambu Lab H2D**, focused on cleaner, better-looking prints. **You decide what
+goes in:** every setting you document is a small English YAML file with your
+value, where to find it in Bambu Studio, an explanation, trade-offs, tags and
+sources.
+
+- `settings/` is **your catalog**. It starts with a single example file
+  (`settings/stringing/avoid-crossing-walls.yaml`) that you can edit or delete.
+- `suggestions/` holds optional, researched settings. They are **not** part of
+  your catalog or the web app. Browse them with `bambu-settings suggestions`
+  and copy the ones you want with `bambu-settings adopt <id>`.
 
 From those files the tooling builds:
 
@@ -38,6 +45,8 @@ use `python -m bambu_settings <command>` instead (`py -m bambu_settings` on Wind
 | `bambu-settings show scarf-joint-seam` | Show one setting in detail |
 | `bambu-settings tags` | List tags and how often they are used |
 | `bambu-settings add` | Add a new setting (asks questions, writes the YAML) |
+| `bambu-settings suggestions` | Browse optional researched settings |
+| `bambu-settings adopt scarf-joint-seam` | Copy a suggestion into your catalog |
 | `bambu-settings validate` | Check every file |
 | `bambu-settings build` | Regenerate the web app in `docs/` |
 | `bambu-settings export scarf-joint-seam avoid-crossing-walls` | Build a preset from settings |
@@ -45,7 +54,7 @@ use `python -m bambu_settings <command>` instead (`py -m bambu_settings` on Wind
 
 ## Adding a setting
 
-1. Run `bambu-settings add` (or copy an existing file in `settings/<category>/`).
+1. Run `bambu-settings add` (or copy the example file, or `adopt` a suggestion).
 2. Write everything **in English**. The validator flags German umlauts.
 3. Run `bambu-settings validate` and `bambu-settings build`.
 4. Commit and push. GitHub Pages updates automatically.
@@ -95,9 +104,10 @@ a future Bambu Studio version renames a key, it is simply ignored on import.
 ## Project layout
 
 ```
-settings/                 the catalog (one YAML file per setting)
+settings/                 your catalog (one YAML file per setting)
   categories.yaml         categories and their order
   tags.yaml               known tags
+suggestions/              optional researched settings, not published
 bambu_settings/           Python tooling (CLI, validator, site builder, exporter)
   templates/index.html    web app template
 docs/                     generated web app (served by GitHub Pages)

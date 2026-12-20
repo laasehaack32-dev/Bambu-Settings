@@ -22,6 +22,7 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SETTINGS_DIR = REPO_ROOT / "settings"
+SUGGESTIONS_DIR = REPO_ROOT / "suggestions"
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PRESET_TYPES = ("process", "filament", "printer", "manual")
@@ -98,14 +99,17 @@ def _rel(path: Path, root: Path) -> str:
         return path.as_posix()
 
 
-def load_catalog(settings_dir: Path = SETTINGS_DIR) -> Catalog:
+def load_catalog(settings_dir: Path = SETTINGS_DIR, meta_dir: Path = SETTINGS_DIR) -> Catalog:
     """Read every YAML file and validate it. Never raises on bad content:
-    problems are collected in ``Catalog.problems``."""
+    problems are collected in ``Catalog.problems``.
+
+    ``meta_dir`` holds categories.yaml and tags.yaml; it differs from
+    ``settings_dir`` when loading the optional suggestions/ folder."""
     root = settings_dir.parent
     problems: list[Problem] = []
 
-    categories = _read_yaml(settings_dir / "categories.yaml") or []
-    tags = _read_yaml(settings_dir / "tags.yaml") or {}
+    categories = _read_yaml(meta_dir / "categories.yaml") or []
+    tags = _read_yaml(meta_dir / "tags.yaml") or {}
     category_ids = [c["id"] for c in categories]
 
     settings: list[dict[str, Any]] = []

@@ -1,5 +1,6 @@
 # Known tags. The validator warns about tags that are not listed here,
 # so typos like "stringng" are caught. Add new tags here when you need them.
+example: Example entry that shows the file format.
 surface-quality: Makes visible surfaces look cleaner.
 seam: Affects the seam (start/end point of wall loops).
 stringing: Reduces strings, hairs or blobs between parts.

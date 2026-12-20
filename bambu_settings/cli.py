@@ -13,7 +13,9 @@ from pathlib import Path
 
 from . import export as exp
 from . import site
-from .catalog import ID_RE, REPO_ROOT, SETTINGS_DIR, load_catalog, search
+import shutil
+
+from .catalog import ID_RE, REPO_ROOT, SETTINGS_DIR, SUGGESTIONS_DIR, load_catalog, search
 
 # --------------------------------------------------------------------------- output helpers
 
@@ -156,6 +158,8 @@ def cmd_tags(args) -> int:
 
 def cmd_validate(args) -> int:
     cat = load_catalog()
+    if SUGGESTIONS_DIR.exists():
+        cat.problems.extend(load_catalog(SUGGESTIONS_DIR).problems)
     for p in cat.problems:
         print(red(str(p)) if p.level == "error" else yellow(str(p)))
     n_err, n_warn = len(cat.errors), len(cat.warnings)
@@ -228,6 +232,49 @@ def cmd_export(args) -> int:
         for s in skipped:
             print(f"  - {s['title']}: {s['recommended']}  {dim('(' + s['location'] + ')')}")
     print(dim("\nImport in Bambu Studio: File > Import > Import Configs..."))
+    return 0
+
+
+def cmd_suggestions(args) -> int:
+    sug = load_catalog(SUGGESTIONS_DIR)
+    mine = {s["id"] for s in load_catalog().settings}
+    items = search(sug, " ".join(args.query), args.tag) if (args.query or args.tag) else sug.settings
+    print(dim("Optional, researched suggestions. They are NOT in your catalog until you adopt them.\n"))
+    for s in items:
+        mark = green(" (already in your catalog)") if s["id"] in mine else ""
+        print(f"{bold(s['id'])}{mark}  {dim('[' + s.get('category', '') + ']')}")
+        print(f"  {s.get('title')}: {green(s.get('recommended', ''))}")
+        print(f"  {s.get('summary', '')}")
+        print()
+    print(dim("Read one:   bambu-settings suggestions --show <id>" if not args.show else ""))
+    print(dim("Adopt one:  bambu-settings adopt <id>"))
+    if args.show:
+        s = sug.by_id(args.show)
+        if not s:
+            print(red(f"No suggestion '{args.show}'."), file=sys.stderr)
+            return 1
+        print()
+        print_detail(s)
+    return 0
+
+
+def cmd_adopt(args) -> int:
+    sug = load_catalog(SUGGESTIONS_DIR)
+    mine = load_catalog()
+    for sid in args.ids:
+        s = sug.by_id(sid)
+        if not s:
+            print(red(f"No suggestion '{sid}'. See: bambu-settings suggestions"), file=sys.stderr)
+            return 1
+        if mine.by_id(sid):
+            print(yellow(f"'{sid}' is already in your catalog, skipped."))
+            continue
+        src = REPO_ROOT / s["_path"]
+        dst = SETTINGS_DIR / s["category"] / src.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        print(green("added ") + dst.relative_to(REPO_ROOT).as_posix() + dim("  (edit it to make it yours)"))
+    print(dim("Then run: bambu-settings build"))
     return 0
 
 
@@ -348,6 +395,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--title")
     s.add_argument("--category")
     s.set_defaults(func=cmd_add)
+
+    s = sub.add_parser("suggestions", help="browse optional researched settings you can adopt")
+    s.add_argument("query", nargs="*")
+    s.add_argument("-t", "--tag", action="append")
+    s.add_argument("--show", metavar="ID", help="show one suggestion in detail")
+    s.set_defaults(func=cmd_suggestions)
+
+    s = sub.add_parser("adopt", help="copy suggestions into your catalog")
+    s.add_argument("ids", nargs="+")
+    s.set_defaults(func=cmd_adopt)
 
     s = sub.add_parser("validate", help="check all setting files")
     s.add_argument("--strict", action="store_true", help="treat warnings as errors")
