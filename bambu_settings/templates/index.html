@@ -134,6 +134,21 @@
   .clear { margin-top: 18px; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }
 
   /* Results */
+  .tabs { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+  .tabs button { border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .tabs button.on { background: var(--accent); color: var(--accent-ink); }
+  .layout.profiles { grid-template-columns: 1fr; }
+  .layout.profiles aside.filters { display: none; }
+  .pcard h3 { padding-right: 0; }
+  .pmeta { font-size: 13px; color: var(--muted); }
+  .pcard .actions { display: flex; gap: 8px; margin-top: 4px; }
+  table.kv { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.kv td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.kv td:first-child { font-family: var(--mono); }
+  table.kv td.v { font-family: var(--mono); color: var(--accent-text); word-break: break-word; }
+  table.kv td.o { color: var(--muted); white-space: nowrap; }
+  .linklist button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; cursor: pointer; }
+  .linklist button:hover { border-color: var(--accent); }
   .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .results-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
   .results-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
@@ -229,6 +244,11 @@
   }
   @media (max-width: 560px) {
     .brand h1 { display: none; }
+    .brand > div:last-child { display: none; }
+    .top-inner { flex-wrap: wrap; row-gap: 10px; }
+    .search { order: 5; flex-basis: 100%; max-width: none; }
+    .tabs { margin-left: auto; }
+    .tabs button { padding: 7px 10px; }
     .search kbd { display: none; }
     .panel-inner { padding: 20px 18px 60px; }
   }
@@ -243,6 +263,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 17h14M5 12h14M5 7h14"/></svg>
       </div>
       <div><h1>H2D Settings-Katalog</h1><small>Bambu Studio · sauberere Drucke</small></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tabSettings" class="on" role="tab">Settings</button>
+      <button id="tabProfiles" role="tab">Profile</button>
     </div>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -259,7 +283,7 @@
   </div>
 </header>
 
-<div class="layout">
+<div class="layout" id="layout">
   <aside class="filters" id="filters">
     <div class="f-title">Kategorien</div>
     <ul class="cat-list" id="cats"></ul>
@@ -306,6 +330,7 @@
   "use strict";
   var DATA = JSON.parse(document.getElementById("catalog-data").textContent);
   var S = DATA.settings;
+  var P = DATA.profiles || [];
   var CATS = DATA.categories;
   var catName = {};
   CATS.forEach(function (c) { catName[c.id] = c.name; });
@@ -316,7 +341,7 @@
     "0.24mm Standard @BBL H2D"
   ];
 
-  var state = { q: "", cat: null, tags: [], material: null, picked: load("bs-picked", []) };
+  var state = { view: "settings", q: "", cat: null, tags: [], material: null, picked: load("bs-picked", []) };
   state.picked = state.picked.filter(function (id) { return byId(id) && exportable(byId(id)); });
 
   function $(id) { return document.getElementById(id); }
@@ -504,13 +529,7 @@
   function download() {
     var p = buildPreset();
     if (!p) return;
-    var blob = new Blob([JSON.stringify(p, null, 4) + "\n"], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = p.name.replace(/[^\w.@ -]+/g, "_") + ".json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    toast("Gespeichert. In Bambu Studio: File › Import › Import Configs…");
+    saveJson(p);
   }
   function togglePick(id) {
     var i = state.picked.indexOf(id);
@@ -521,7 +540,7 @@
   }
   function renderTray() {
     $("trayCount").textContent = state.picked.length;
-    $("tray").classList.toggle("open", state.picked.length > 0);
+    $("tray").classList.toggle("open", state.picked.length > 0 && state.view === "settings");
   }
 
   // ---------------------------------------------------------------- misc
@@ -534,12 +553,108 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast("Kopiert"); });
     else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Kopiert"); }
   }
-  function render() { renderFilters(); renderGrid(); }
+  // ---------------------------------------------------------------- profiles
+  function pById(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
+  function pHay(p) {
+    return [p.id, p.name, p.description, p.notes, (p.tags || []).join(" "), (p.settings || []).join(" "),
+      Object.keys(p.preset).join(" "), p.base_preset].join(" ").toLowerCase();
+  }
+  function nKeys(p) { return Object.keys(p.preset).length - 6; }
+  function renderProfiles() {
+    var ws = words();
+    var list = P.filter(function (p) { var h = pHay(p); return ws.every(function (w) { return h.indexOf(w) >= 0; }); });
+    $("resultTitle").textContent = "Profilbibliothek";
+    $("resultSub").textContent = "Fertige Presets für bestimmte Drucke · " + list.length + " von " + P.length + " Profilen";
+    $("active").innerHTML = state.q ? '<button class="chip on" data-rm="q">“' + esc(state.q) + '” ✕</button>' : "";
+    if (!list.length) {
+      $("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">' + (P.length ? "<strong>Keine passenden Profile.</strong>" :
+        "<strong>Noch keine Profile.</strong><br>Lege eins an mit <code>bambu-settings profile import &lt;preset.json&gt;</code> oder <code>bambu-settings profile new</code>.") + "</div>";
+      return;
+    }
+    $("grid").innerHTML = list.map(function (p) {
+      var ex = (p.tags || []).indexOf("example") >= 0;
+      return '<article class="card pcard" tabindex="0" data-pid="' + esc(p.id) + '">' +
+        '<div class="cat">Profil' + (ex ? ' <span class="ex">Beispiel</span>' : "") + "</div>" +
+        "<h3>" + hl(p.name) + "</h3>" +
+        '<div class="pmeta">' + (p.settings || []).length + " Katalog-Settings · " + nKeys(p) + " Keys · Basis: " + esc(p.base_preset || DATA.export.basePreset) + "</div>" +
+        "<p>" + hl(String(p.description || "").replace(/\s+/g, " ")) + "</p>" +
+        '<div class="chips">' + (p.tags || []).map(function (t) { return '<span class="chip static">#' + esc(t) + "</span>"; }).join("") + "</div>" +
+        '<div class="actions"><button class="btn primary" data-dl="' + esc(p.id) + '">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> JSON herunterladen</button></div>' +
+        "</article>";
+    }).join("");
+  }
+  function fmtVal(v) { return Array.isArray(v) ? (v.every(function (x) { return x === v[0]; }) ? v[0] + "  (alle Varianten)" : v.join(", ")) : v; }
+  function openProfile(id) {
+    var p = pById(id);
+    if (!p) return;
+    lastFocus = document.activeElement;
+    var keys = Object.keys(p.preset).filter(function (k) { return ["from", "inherits", "is_custom_defined", "name", "print_settings_id", "version"].indexOf(k) < 0; });
+    var setHtml = (p.settings || []).map(function (sid) {
+      var s = byId(sid);
+      return s ? '<button data-open-setting="' + esc(sid) + '"><span>' + esc(s.title) + '</span><span class="value">' + esc(s.recommended) + "</span></button>"
+               : '<button disabled><span>' + esc(sid) + "</span><span class='muted'>fehlt im Katalog</span></button>";
+    }).join("");
+    var paras = String(p.description || "").trim().split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x.replace(/\s+/g, " ")) + "</p>"; }).join("");
+    $("panelInner").innerHTML =
+      '<div class="panel-top"><span class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Profil</span><button class="icon-btn" id="closePanel" aria-label="Schließen">✕</button></div>' +
+      '<h2 id="pTitle">' + esc(p.name) + "</h2>" +
+      "<div class='prose'>" + paras + "</div>" +
+      '<dl class="facts"><dt>Basis-Preset</dt><dd>' + esc(p.base_preset || DATA.export.basePreset) + "</dd>" +
+      (p.materials && p.materials.length ? "<dt>Materialien</dt><dd>" + p.materials.map(esc).join(", ") + "</dd>" : "") +
+      (p.updated ? "<dt>Aktualisiert</dt><dd>" + esc(p.updated) + "</dd>" : "") + "</dl>" +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" data-dl="' + esc(p.id) + '">JSON herunterladen</button><button class="btn" id="copyJson">JSON kopieren</button></div>' +
+      '<p class="muted" style="font-size:14px">Import in Bambu Studio: File › Import › Import Configs…</p>' +
+      ((p.settings || []).length ? "<h4>Settings aus dem Katalog</h4><div class='linklist'>" + setHtml + "</div>" : "") +
+      "<h4>Alle Werte im Preset (" + keys.length + ")</h4><table class='kv'>" + keys.map(function (k) {
+        var o = p.origin[k] === "override" ? "eigener Wert" : ((byId(p.origin[k]) || {}).title || p.origin[k] || "");
+        return "<tr><td>" + esc(k) + "</td><td class='v'>" + esc(fmtVal(p.preset[k])) + "</td><td class='o'>" + esc(o) + "</td></tr>";
+      }).join("") + "</table>" +
+      (p.notes ? "<h4>Notizen</h4><div class='tradeoff'>" + esc(String(p.notes).replace(/\s+/g, " ")) + "</div>" : "");
+    $("panel").classList.add("open");
+    $("panel").setAttribute("aria-hidden", "false");
+    $("scrim").classList.add("open");
+    $("panel").scrollTop = 0;
+    $("closePanel").focus();
+    $("copyJson").onclick = function () { copy(JSON.stringify(p.preset, null, 4)); };
+    history.replaceState(null, "", "#profile:" + p.id);
+  }
+  function downloadProfile(id) {
+    var p = pById(id);
+    if (!p) return;
+    saveJson(p.preset);
+  }
+  function saveJson(obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 4) + "\n"], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = String(obj.name).replace(/[^\w.@ -]+/g, "_") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast("Gespeichert. In Bambu Studio: File › Import › Import Configs…");
+  }
+  function setView(v) {
+    state.view = v;
+    $("tabSettings").classList.toggle("on", v === "settings");
+    $("tabProfiles").classList.toggle("on", v === "profiles");
+    $("layout").classList.toggle("profiles", v === "profiles");
+    $("q").placeholder = v === "profiles" ? "Profile suchen, z. B. Vase…" : "Settings suchen, z. B. Naht, seam, PETG…";
+    save("bs-view", v);
+    render();
+  }
+
+  function render() {
+    if (state.view === "profiles") { renderProfiles(); renderTray(); return; }
+    renderFilters(); renderGrid(); renderTray();
+  }
 
   // ---------------------------------------------------------------- events
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button, .card");
     if (!t) return;
+    if (t.dataset.dl) { e.stopPropagation(); downloadProfile(t.dataset.dl); return; }
+    if (t.dataset.openSetting) { setView("settings"); openPanel(t.dataset.openSetting); return; }
+    if (t.dataset.pid) { openProfile(t.dataset.pid); return; }
     if (t.dataset.pick) { e.stopPropagation(); togglePick(t.dataset.pick); return; }
     if (t.hasAttribute("data-cat")) { state.cat = t.dataset.cat || null; render(); return; }
     if (t.dataset.mat) { state.material = state.material === t.dataset.mat ? null : t.dataset.mat; render(); return; }
@@ -560,9 +675,14 @@
     if (t.classList.contains("card")) { openPanel(t.dataset.id); return; }
   });
   $("grid").addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); openPanel(e.target.dataset.id); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) {
+      e.preventDefault();
+      if (e.target.dataset.pid) openProfile(e.target.dataset.pid); else openPanel(e.target.dataset.id);
+    }
   });
   $("scrim").addEventListener("click", closePanel);
+  $("tabSettings").addEventListener("click", function () { closePanel(); setView("settings"); });
+  $("tabProfiles").addEventListener("click", function () { closePanel(); setView("profiles"); });
   $("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
   $("clearAll").addEventListener("click", function () { state = { q: "", cat: null, tags: [], material: null, picked: state.picked }; $("q").value = ""; render(); });
   $("filterToggle").addEventListener("click", function () { $("filters").classList.toggle("open"); });
@@ -584,8 +704,9 @@
   var savedBase = load("bs-base", DATA.export.basePreset);
   $("basePreset").innerHTML = BASES.map(function (b) { return "<option" + (b === savedBase ? " selected" : "") + ">" + esc(b) + "</option>"; }).join("");
   $("presetName").value = load("bs-name", "Clean Prints @H2D");
-  render(); renderTray();
-  if (location.hash.length > 1) openPanel(decodeURIComponent(location.hash.slice(1)));
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (h.indexOf("profile:") === 0) { setView("profiles"); openProfile(h.slice(8)); }
+  else { setView(h ? "settings" : load("bs-view", "settings")); if (h) openPanel(h); }
 })();
 </script>
 </body>

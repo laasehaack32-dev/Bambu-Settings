@@ -1,0 +1,24 @@
+# BEISPIEL: zeigt nur das Format eines Profils. Bearbeiten oder löschen.
+# Eigene Profile: bambu-settings profile new  oder  bambu-settings profile import <datei>
+id: example-vase
+name: "Beispiel Vase @H2D"
+description: |
+  BEISPIEL-Profil, zeigt nur das Format. Einwandige Vase im Spiral-Vase-Modus: Die
+  Außenwand wird als durchgehende Spirale ohne Z-Sprung gedruckt, dadurch gibt es
+  keine Naht. Bodenschichten massiv, kein Deckel, kein Infill.
+base_preset: "0.20mm Standard @BBL H2D"
+tags: [example, vase]
+# Settings aus dem Katalog (IDs aus settings/):
+settings:
+  - avoid-crossing-walls
+# Eigene Bambu-Studio-Werte (Key: Wert). Diese gewinnen gegen Katalog-Werte.
+overrides:
+  bottom_shell_layers: "4"
+  sparse_infill_density: "0%"
+  spiral_mode: "1"
+  top_shell_layers: "0"
+  wall_loops: "1"
+notes: |
+  Ersetze dieses Beispiel durch dein eigenes Vasen-Profil, z. B. mit:
+  bambu-settings profile import <deine-vase.json>
+updated: "2026-12-20"

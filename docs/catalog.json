@@ -1,58 +1,173 @@
 {
+  "profiles": [
+    {
+      "id": "example-vase",
+      "name": "Beispiel Vase @H2D",
+      "description": "BEISPIEL-Profil, zeigt nur das Format. Einwandige Vase im Spiral-Vase-Modus: Die\nAußenwand wird als durchgehende Spirale ohne Z-Sprung gedruckt, dadurch gibt es\nkeine Naht. Bodenschichten massiv, kein Deckel, kein Infill.\n",
+      "base_preset": "0.20mm Standard @BBL H2D",
+      "tags": [
+        "example",
+        "vase"
+      ],
+      "settings": [
+        "avoid-crossing-walls"
+      ],
+      "overrides": {
+        "bottom_shell_layers": "4",
+        "sparse_infill_density": "0%",
+        "spiral_mode": "1",
+        "top_shell_layers": "0",
+        "wall_loops": "1"
+      },
+      "notes": "Ersetze dieses Beispiel durch dein eigenes Vasen-Profil, z. B. mit:\nbambu-settings profile import <deine-vase.json>\n",
+      "updated": "2026-12-20",
+      "origin": {
+        "reduce_crossing_wall": "avoid-crossing-walls",
+        "bottom_shell_layers": "override",
+        "sparse_infill_density": "override",
+        "spiral_mode": "override",
+        "top_shell_layers": "override",
+        "wall_loops": "override"
+      },
+      "preset": {
+        "from": "User",
+        "inherits": "0.20mm Standard @BBL H2D",
+        "is_custom_defined": "0",
+        "name": "Beispiel Vase @H2D",
+        "print_settings_id": "Beispiel Vase @H2D",
+        "version": "2.0.0.0",
+        "bottom_shell_layers": "4",
+        "reduce_crossing_wall": "1",
+        "sparse_infill_density": "0%",
+        "spiral_mode": "1",
+        "top_shell_layers": "0",
+        "wall_loops": "1"
+      }
+    }
+  ],
   "categories": [
     {
-      "description": "Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist.",
       "id": "seams",
-      "name": "Nähte (Seams)"
+      "name": "Nähte (Seams)",
+      "description": "Wo jede Wandschleife beginnt und endet und wie sichtbar diese Stelle ist."
     },
     {
-      "description": "Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden.",
       "id": "walls",
-      "name": "Wände (Walls)"
+      "name": "Wände (Walls)",
+      "description": "Wie Außen- und Innenwände erzeugt und in welcher Reihenfolge sie gedruckt werden."
     },
     {
-      "description": "Flache Oberseiten, Ironing und Muster der oberen Schichten.",
       "id": "surfaces",
-      "name": "Oberseiten (Top surfaces)"
+      "name": "Oberseiten (Top surfaces)",
+      "description": "Flache Oberseiten, Ironing und Muster der oberen Schichten."
     },
     {
-      "description": "Vertikale Auflösung und Schichtlinien auf gewölbten Flächen.",
       "id": "layers",
-      "name": "Schichthöhe (Layer height)"
+      "name": "Schichthöhe (Layer height)",
+      "description": "Vertikale Auflösung und Schichtlinien auf gewölbten Flächen."
     },
     {
-      "description": "Maßgenauigkeit und Ausgleich der ersten Schicht.",
       "id": "precision",
-      "name": "Präzision (Precision)"
+      "name": "Präzision (Precision)",
+      "description": "Maßgenauigkeit und Ausgleich der ersten Schicht."
     },
     {
-      "description": "Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen.",
       "id": "speed",
-      "name": "Geschwindigkeit & Überhänge"
+      "name": "Geschwindigkeit & Überhänge",
+      "description": "Druckgeschwindigkeiten und Beschleunigungen, die die Oberfläche beeinflussen."
     },
     {
-      "description": "Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen.",
       "id": "stringing",
-      "name": "Fäden & Pickel (Stringing)"
+      "name": "Fäden & Pickel (Stringing)",
+      "description": "Leerfahrten, Nachtropfen und Pickel auf sichtbaren Flächen."
     },
     {
-      "description": "Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen.",
       "id": "supports",
-      "name": "Stützen (Supports)"
+      "name": "Stützen (Supports)",
+      "description": "Stützstrukturen, die sich sauber lösen und gute Unterseiten hinterlassen."
     },
     {
-      "description": "Brims und andere Hilfen, damit Teile flach auf der Platte bleiben.",
       "id": "adhesion",
-      "name": "Haftung (Bed adhesion)"
+      "name": "Haftung (Bed adhesion)",
+      "description": "Brims und andere Hilfen, damit Teile flach auf der Platte bleiben."
     },
     {
-      "description": "Funktionen für zwei Düsen und mehrere Filamente beim H2D.",
       "id": "multi-material",
-      "name": "Mehrmaterial (H2D)"
+      "name": "Mehrmaterial (H2D)",
+      "description": "Funktionen für zwei Düsen und mehrere Filamente beim H2D."
+    }
+  ],
+  "tags": {
+    "example": "Beispiel-Eintrag, der das Format zeigt.",
+    "surface-quality": "Macht sichtbare Oberflächen sauberer.",
+    "seam": "Betrifft die Naht (Start-/Endpunkt der Wandschleifen).",
+    "stringing": "Weniger Fäden, Härchen oder Pickel.",
+    "dimensional-accuracy": "Teile werden maßhaltiger.",
+    "overhangs": "Hilft bei steilen Überhängen und Brücken.",
+    "top-surface": "Betrifft flache Oberseiten.",
+    "first-layer": "Betrifft die erste Schicht auf der Druckplatte.",
+    "warping": "Hilft gegen hochgezogene Ecken.",
+    "supports": "Betrifft Stützstrukturen.",
+    "speed": "Ändert Geschwindigkeit oder Druckzeit spürbar.",
+    "slower": "Der Druck dauert länger.",
+    "strength": "Beeinflusst die Festigkeit.",
+    "fine-detail": "Hilft bei kleinen Details und Schrift.",
+    "multi-material": "Wichtig bei Drucken mit mehreren Filamenten.",
+    "dual-nozzle": "Speziell für die zwei Düsen des H2D.",
+    "beginner": "Sicher zu ändern, leicht verständlich.",
+    "advanced": "Nur ändern, wenn du weißt, warum.",
+    "default": "Der empfohlene Wert ist schon der Bambu-Standard für den H2D.",
+    "PLA": "Empfohlen für PLA.",
+    "PETG": "Empfohlen für PETG.",
+    "ABS": "Empfohlen für ABS.",
+    "ASA": "Empfohlen für ASA.",
+    "TPU": "Empfohlen für TPU.",
+    "vase": "Vasen und einwandige Drucke."
+  },
+  "settings": [
+    {
+      "id": "avoid-crossing-walls",
+      "title": "Avoid crossing wall",
+      "category": "stringing",
+      "summary": "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen.",
+      "recommended": "On",
+      "bambu_default": "Off",
+      "location": "Process > Quality > Advanced > Avoid crossing wall",
+      "printer": "Bambu Lab H2D",
+      "materials": [
+        "PLA",
+        "PETG",
+        "ABS",
+        "ASA",
+        "TPU"
+      ],
+      "tags": [
+        "example",
+        "stringing",
+        "surface-quality",
+        "beginner"
+      ],
+      "explanation": "Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und\nnächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse\ndie bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann\nArtefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone\netwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die\nDüsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.\nErgebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.\n\nMit \"Avoid crossing wall\" (Key `reduce_crossing_wall`) berechnet Bambu Studio\neinen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht\nschneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er\nunsichtbar bleibt. \"Avoid crossing wall - Max detour length\" begrenzt den Umweg,\nabsolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine\nBegrenzung (H2D-Standard). Mit \"Includes support\" werden auch Stützstrukturen\numfahren.\n\nDer Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem\nNachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen\nLeerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt\nsie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die\nÜberfahrt ganz.\n",
+      "tradeoffs": "Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während\nder Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen\nInseln kann der Umweg spürbar werden, dann \"Max detour length\" z. B. auf 200 %\nsetzen. Etwas längere Slicing-Zeit.\n",
+      "preset": {
+        "type": "process",
+        "values": {
+          "reduce_crossing_wall": true
+        }
+      },
+      "sources": [
+        {
+          "title": "Bambu Lab Wiki: Quality advance settings",
+          "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
+        }
+      ],
+      "updated": "2026-12-20"
     }
   ],
   "export": {
     "basePreset": "0.20mm Standard @BBL H2D",
+    "version": "2.0.0.0",
+    "variantCount": 7,
     "perExtruderKeys": [
       "bridge_speed",
       "default_acceleration",
@@ -93,74 +208,6 @@
       "travel_speed",
       "travel_speed_z",
       "vertical_shell_speed"
-    ],
-    "variantCount": 7,
-    "version": "2.0.0.0"
-  },
-  "settings": [
-    {
-      "bambu_default": "Off",
-      "category": "stringing",
-      "explanation": "Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und\nnächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse\ndie bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann\nArtefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone\netwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die\nDüsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.\nErgebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.\n\nMit \"Avoid crossing wall\" (Key `reduce_crossing_wall`) berechnet Bambu Studio\neinen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht\nschneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er\nunsichtbar bleibt. \"Avoid crossing wall - Max detour length\" begrenzt den Umweg,\nabsolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine\nBegrenzung (H2D-Standard). Mit \"Includes support\" werden auch Stützstrukturen\numfahren.\n\nDer Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem\nNachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen\nLeerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt\nsie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die\nÜberfahrt ganz.\n",
-      "id": "avoid-crossing-walls",
-      "location": "Process > Quality > Advanced > Avoid crossing wall",
-      "materials": [
-        "PLA",
-        "PETG",
-        "ABS",
-        "ASA",
-        "TPU"
-      ],
-      "preset": {
-        "type": "process",
-        "values": {
-          "reduce_crossing_wall": true
-        }
-      },
-      "printer": "Bambu Lab H2D",
-      "recommended": "On",
-      "sources": [
-        {
-          "title": "Bambu Lab Wiki: Quality advance settings",
-          "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/quality-advance-settings"
-        }
-      ],
-      "summary": "Leerfahrten fahren um Wände herum statt darüber, dadurch landen weniger Pickel und Fäden auf sichtbaren Flächen.",
-      "tags": [
-        "example",
-        "stringing",
-        "surface-quality",
-        "beginner"
-      ],
-      "title": "Avoid crossing wall",
-      "tradeoffs": "Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während\nder Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen\nInseln kann der Umweg spürbar werden, dann \"Max detour length\" z. B. auf 200 %\nsetzen. Etwas längere Slicing-Zeit.\n",
-      "updated": "2026-12-20"
-    }
-  ],
-  "tags": {
-    "ABS": "Empfohlen für ABS.",
-    "ASA": "Empfohlen für ASA.",
-    "PETG": "Empfohlen für PETG.",
-    "PLA": "Empfohlen für PLA.",
-    "TPU": "Empfohlen für TPU.",
-    "advanced": "Nur ändern, wenn du weißt, warum.",
-    "beginner": "Sicher zu ändern, leicht verständlich.",
-    "default": "Der empfohlene Wert ist schon der Bambu-Standard für den H2D.",
-    "dimensional-accuracy": "Teile werden maßhaltiger.",
-    "dual-nozzle": "Speziell für die zwei Düsen des H2D.",
-    "example": "Beispiel-Eintrag, der das Format zeigt.",
-    "fine-detail": "Hilft bei kleinen Details und Schrift.",
-    "first-layer": "Betrifft die erste Schicht auf der Druckplatte.",
-    "multi-material": "Wichtig bei Drucken mit mehreren Filamenten.",
-    "overhangs": "Hilft bei steilen Überhängen und Brücken.",
-    "seam": "Betrifft die Naht (Start-/Endpunkt der Wandschleifen).",
-    "slower": "Der Druck dauert länger.",
-    "speed": "Ändert Geschwindigkeit oder Druckzeit spürbar.",
-    "strength": "Beeinflusst die Festigkeit.",
-    "stringing": "Weniger Fäden, Härchen oder Pickel.",
-    "supports": "Betrifft Stützstrukturen.",
-    "surface-quality": "Macht sichtbare Oberflächen sauberer.",
-    "top-surface": "Betrifft flache Oberseiten.",
-    "warping": "Hilft gegen hochgezogene Ecken."
+    ]
   }
 }

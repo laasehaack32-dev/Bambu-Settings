@@ -26,6 +26,7 @@ Daraus entstehen:
 | Ordner | Inhalt |
 | --- | --- |
 | `settings/` | **Dein Katalog.** Startet mit einem einzigen Beispiel (`settings/stringing/avoid-crossing-walls.yaml`), das du ändern oder löschen kannst. |
+| `profiles/` | **Deine Profilbibliothek**: fertige Presets für bestimmte Drucke (z. B. Vase). Startet mit einem Beispiel. |
 | `suggestions/` | Optionale, recherchierte Vorschläge. **Nicht** in deinem Katalog und nicht in der Web-App, bis du sie übernimmst. |
 | `docs/` | Die erzeugte Web-App. Nicht von Hand bearbeiten. |
 | `bambu_settings/` | Das Python-Tool. |
@@ -70,6 +71,56 @@ bambu-settings suggestions          # Vorschläge ansehen
 bambu-settings adopt scarf-joint-seam
 bambu-settings build
 ```
+
+## Profilbibliothek (z. B. ein Vasen-Preset)
+
+Ein Profil ist ein gespeichertes Prozess-Preset für eine bestimmte Art von Druck.
+Du findest alle Profile in der Web-App unter **Profile** und kannst sie dort mit
+**JSON herunterladen** holen. Die Datei importierst du in Bambu Studio über
+*File → Import → Import Configs…*, dann sind alle Werte sofort gesetzt.
+
+Ein Profil besteht aus zwei Teilen, die du beliebig kombinierst:
+
+- `settings`: IDs von Settings aus deinem Katalog. Deren Werte kommen ins Preset.
+- `overrides`: beliebige eigene Bambu-Studio-Werte (`key: wert`). Sie haben
+  Vorrang vor den Katalog-Werten.
+
+**Weg 1: Ein Preset aus Bambu Studio übernehmen (empfohlen).** Du hast eine Vase
+gedruckt und die Einstellungen in Bambu Studio als eigenes Preset gespeichert
+(Disketten-Symbol neben dem Prozess-Preset):
+
+1. In Bambu Studio *File → Export → Export process presets* wählen und deinen
+   Drucker auswählen. Das ergibt eine `Process presets.zip` mit all deinen eigenen
+   Prozess-Presets.
+2. Im Repo-Ordner ausführen:
+
+   ```bash
+   bambu-settings profile import "Process presets.zip"
+   ```
+
+   Das Tool zeigt eine nummerierte Liste, du wählst dein Vasen-Preset. Es
+   übernimmt das Basis-Preset und alle Werte, die du geändert hast.
+3. `profiles/<id>.yaml` öffnen, Beschreibung und Tags ergänzen (z. B. was sich bewährt hat).
+4. `bambu-settings build`, dann in GitHub Desktop Commit und Push.
+
+Alternativ liegt jedes eigene Preset auch als einzelne `.json` auf der Festplatte:
+macOS `~/Library/Application Support/BambuStudio/user/<nummer>/process/`,
+Windows `%APPDATA%\BambuStudio\user\<nummer>\process\`. Diese Datei kannst du
+genauso mit `profile import` einlesen.
+
+**Weg 2: Von Hand.** `bambu-settings profile new` fragt Name, Beschreibung,
+Basis-Preset, Settings aus dem Katalog und eigene Werte (`key=wert`) ab.
+
+| Befehl | Was er macht |
+| --- | --- |
+| `bambu-settings profile list` | Alle Profile auflisten |
+| `bambu-settings profile show vase` | Ein Profil mit allen Werten anzeigen |
+| `bambu-settings profile new` | Profil anlegen (fragt nach) |
+| `bambu-settings profile import <datei>` | Profil aus `.json` oder `.zip` von Bambu Studio |
+| `bambu-settings profile export vase` | Profil als `.json` speichern (wie der Download in der Web-App) |
+
+Profile enthalten nur Prozess-Einstellungen (Qualität, Wände, Geschwindigkeit,
+Stützen usw.). Filament- und Druckereinstellungen bleiben in Bambu Studio.
 
 ## Alle Befehle
 

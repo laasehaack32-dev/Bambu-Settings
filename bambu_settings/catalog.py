@@ -263,7 +263,7 @@ def _block(text: str, indent: str = "  ") -> str:
     for i, para in enumerate(paras):
         if i:
             lines.append("")
-        lines.extend(indent + ln for ln in textwrap.wrap(para, 80))
+        lines.extend(indent + ln for ln in textwrap.wrap(para, 80, break_on_hyphens=False, break_long_words=False))
     return "|\n" + "\n".join(lines) + "\n"
 
 
