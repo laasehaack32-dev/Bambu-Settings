@@ -9,20 +9,37 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, speed, slower]
 explanation: |
-  Die Außenwand ist der einzige Teil eines Drucks, den man wirklich sieht. Der H2D
-  kann sie dank Input Shaping sehr schnell drucken, aber bei hoher Geschwindigkeit
-  und Beschleunigung können kleine Vibrationen trotzdem als Wellen nach Ecken
-  auftauchen ("Ringing"), und der Materialfluss ist weniger gleichmäßig. Wände
-  sehen dann matter und unruhiger aus.
+  Die Oberflächenqualität der Außenwand hängt von drei Faktoren ab, die mit
+  Geschwindigkeit und Beschleunigung skalieren:
 
-  Nur die Außenwand langsamer und sanfter zu drucken kostet überraschend wenig
-  Zeit, weil Innenwände und Infill ihre volle Geschwindigkeit behalten. Für
-  Figuren, Deko-Teile und alles mit großen sichtbaren Wänden sind 100 bis 150 mm/s
-  mit etwa 3000 mm/s² ein guter Startpunkt. Besonders PETG sieht langsamer
-  gedruckt besser aus.
+  1. Resonanzen: Jede Richtungsänderung regt die Mechanik an. Input Shaping des
+  H2D unterdrückt die dominanten Resonanzfrequenzen weitgehend, aber nicht
+  vollständig; die Restschwingungen hängen u. a. von Riemenspannung, Bauteilhöhe
+  und Bauteilmasse ab. Restschwingungen erscheinen als Ringing bzw. Ghosting
+  hinter Ecken und Kanten. Ihre Amplitude hängt stark von der Beschleunigung ab.
+
+  2. Flusskonstanz: Bei 200 mm/s und 0,42 x 0,2 mm Linienquerschnitt fordert die
+  Außenwand etwa 17 mm³/s. Bei jedem Abbremsen in Ecken muss Pressure Advance den
+  Düsendruck anpassen. Je größer die Geschwindigkeitsdifferenz, desto größer der
+  Restfehler, sichtbar als Ausbuchtung oder Einzug an Ecken und als
+  ungleichmäßiger Glanz.
+
+  3. Abkühlung: Langsamer gedruckte Außenwände haben mehr Zeit, sich glatt an die
+  darunterliegende Lage zu legen, bevor sie erstarren. Besonders PETG und ASA
+  profitieren.
+
+  Die H2D-Standardwerte (200 mm/s, 5000 mm/s² für die Standarddüse) sind auf
+  Druckzeit optimiert. Mit 120 mm/s und 3000 mm/s² sinken Flussbedarf und Anregung
+  deutlich, während Innenwände (300 mm/s) und Infill unverändert schnell bleiben.
+  Da die Außenwand meist nur einen kleinen Teil des Gesamtvolumens ausmacht,
+  steigt die Druckzeit oft nur um 5 bis 15 %. Die Keys `outer_wall_speed` und
+  `outer_wall_acceleration` sind beim H2D Arrays pro Extruder-Variante; der Export
+  setzt alle Varianten.
 tradeoffs: |
-  Drucke dauern etwas länger, vor allem hohe Teile mit viel Außenwand.
-  Funktionsteile profitieren selten.
+  Längere Druckzeit, vor allem bei hohen, schlanken Teilen mit großem
+  Außenwandanteil. Zu große Geschwindigkeitsunterschiede zwischen Innen- und
+  Außenwand können bei schlecht kalibriertem Pressure Advance selbst wieder
+  Artefakte am Übergang erzeugen. Bei Funktionsteilen kaum Nutzen.
 preset:
   type: process
   values:

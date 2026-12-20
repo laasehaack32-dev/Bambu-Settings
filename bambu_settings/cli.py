@@ -315,7 +315,7 @@ def cmd_add(args) -> int:
     materials = _ask("Materialien, mit Komma getrennt (optional)", required=False)
     print(dim("Bekannte Tags: " + ", ".join(cat.tags)))
     tags = _ask("Tags, mit Komma getrennt", "surface-quality")
-    explanation = _ask("Erklärung, warum es hilft (Deutsch)")
+    explanation = _ask("Erklärung (Deutsch, technisch: Mechanismus, Werte, Wechselwirkungen)")
     tradeoffs = _ask("Nachteile (optional)", required=False)
     key = _ask("Bambu-Studio-Key für den Export (optional, z. B. seam_position)", required=False)
     value = _ask("Wert für das Preset", required=True) if key else ""

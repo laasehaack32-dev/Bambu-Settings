@@ -9,18 +9,32 @@ printer: "Bambu Lab H2D"
 materials: [ABS, ASA, PETG]
 tags: [warping, first-layer, ABS, ASA]
 explanation: |
-  Materialien, die beim Abkühlen schrumpfen, wie ABS und ASA, ziehen die Ecken
-  eines Teils von der Platte hoch. Ein voller Brim hilft, hinterlässt aber rundum
-  an der Unterkante einen rauen Rand, den man wegschneiden muss.
+  Warping entsteht durch thermische Schrumpfung: Jede neue Lage kühlt von
+  Extrusionstemperatur auf Bauraumtemperatur ab und zieht sich dabei zusammen. Die
+  darunterliegenden Lagen sind schon geschrumpft, also baut sich eine Zugspannung
+  auf, die an den Rändern das Teil nach oben biegt. An Ecken konzentriert sich
+  diese Spannung, weil dort zwei Schrumpfrichtungen zusammenkommen und die
+  Haftfläche am kleinsten ist. ABS und ASA mit ihrem höheren Schrumpf sind am
+  stärksten betroffen.
 
-  Mouse Ears sind kleine runde Brim-Scheiben nur an scharfen Ecken, wo das
-  Verziehen beginnt. Sie halten die Ecken genauso gut unten und lassen sich fast
-  spurlos abziehen. Im beheizten, geschlossenen Bauraum des H2D reicht das für ABS
-  und ASA oft schon aus. "Auto" lässt Bambu Studio pro Objekt entscheiden und ist
-  für PLA in Ordnung.
+  Ein Brim vergrößert die Haftfläche. Ein voller Außen-Brim (`outer_only`) erhöht
+  sie entlang der gesamten Kontur, Mouse Ears (`brim_ears`) setzen dagegen
+  kreisförmige Brim-Scheiben gezielt an Ecken mit spitzem Winkel. Dort wirkt die
+  Spannung, und genau dort bringt zusätzliche Fläche den größten Hebel. Die übrige
+  Kante bleibt sauber und muss nicht nachbearbeitet werden. "Brim object gap"
+  bestimmt den Abstand zur Kontur und damit, wie leicht der Brim abgelöst werden
+  kann.
+
+  Auf dem H2D mit beheiztem, geschlossenen Bauraum ist der Temperaturgradient
+  zwischen Teil und Umgebung geringer, deshalb reichen Mouse Ears bei ABS und ASA
+  meist aus. "Auto" (`auto_brim`) entscheidet anhand von Material und Geometrie
+  (Verhältnis von Höhe zu Grundfläche) selbst und ist für PLA ausreichend.
 tradeoffs: |
-  Auch Ears hinterlassen kleine Spuren an den Ecken. Bei sehr großen flachen ABS-
-  Teilen ist ein voller Außen-Brim manchmal sicherer.
+  Ears hinterlassen kleine Spuren an den Ecken, die bei Sichtflächen
+  nachbearbeitet werden müssen. Bei großen, flachen ABS-Platten mit viel
+  Konturlänge reicht die punktuelle Haftung manchmal nicht, dann ist ein voller
+  Außen-Brim sicherer. Wenig Effekt, wenn die eigentliche Ursache schlechte
+  Plattenhaftung (Fett, falsche Platte) ist.
 preset:
   type: process
   values:

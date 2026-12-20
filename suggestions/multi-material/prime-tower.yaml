@@ -9,21 +9,32 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [multi-material, dual-nozzle, stringing, surface-quality, default]
 explanation: |
-  Beim H2D wird das Filament entweder durch Wechsel zwischen linker und rechter
-  Düse oder per AMS in einer Düse getauscht. In beiden Fällen kann die Düse, die
-  wieder druckt, etwas Material verloren haben, noch die vorherige Farbe enthalten
-  oder noch nicht den vollen Druck haben.
+  Der H2D wechselt Filamente auf zwei Arten: per Nozzle-Wechsel zwischen linkem
+  und rechtem Extruder oder per AMS-Wechsel innerhalb eines Extruders (Cut,
+  Unload, Load, Flush). In beiden Fällen ist der Druckzustand in der Düse beim
+  Wiedereinsetzen nicht definiert. Eine wartende Düse kühlt auf eine Standby-
+  Temperatur ab und verliert dabei Material durch Oozing, ihre Schmelzzone ist
+  teilweise leer. Nach einem AMS-Wechsel enthält die Düse eine Mischzone aus altem
+  und neuem Material, die nicht vollständig im Flush-Abfall landet.
 
-  Der Prime Tower gibt der Düse einen Ort zum Spülen und Vorfüllen, bevor sie
-  zurück zum Teil fährt. Ohne ihn werden die ersten Zentimeter nach jedem Wechsel
-  unterextrudiert oder in der falschen Farbe gedruckt, und Tropfen der wartenden
-  Düse landen auf dem Modell. Lass ihn bei allem mit mehr als einem Filament an.
-  Wenn der Turm bei hohen Drucken umfällt, erhöhe "Prime tower brim width" oder
-  aktiviere die Option für innere Rippen.
+  Der Prime Tower (`enable_prime_tower`) ist ein Opferobjekt, auf dem die Düse
+  nach jedem Wechsel ein definiertes Volumen extrudiert ("Prime volume"), bevor
+  sie zum Teil fährt. Dabei baut sich der Düsendruck wieder auf, Restfarbe wird
+  abgegeben, und die Düsenspitze wird am Turm abgestreift ("Prime tower wipe").
+  Ohne Turm würden genau diese Übergänge auf dem Teil landen: Unterextrusion an
+  der ersten Wand nach dem Wechsel, Farbverschleppung und Blobs.
+
+  H2D-Standard: Breite 60 mm, Brim automatisch (-1). Bei hohen Drucken mit kleiner
+  Grundfläche ist die Turmstabilität der Schwachpunkt; dann "Prime tower brim
+  width" erhöhen, "Internal ribs" (`prime_tower_enable_framework`) bzw. die
+  Rippenwände aktivieren oder die Turmbreite vergrößern. Die Optionen "Flush into
+  this object" bzw. "Flush into objects' infill" können einen Teil des
+  Spülvolumens ins Innere des Teils verlagern und so Abfall reduzieren.
 tradeoffs: |
-  Verbraucht zusätzliches Filament und Platz auf der Platte. Er wird nur erzeugt,
-  wenn ein Druck wirklich mehr als ein Filament nutzt (oder im Smooth-
-  Zeitraffermodus).
+  Zusätzliches Material und Druckzeit pro Wechsel, belegt Plattenfläche. Der Turm
+  wird nur erzeugt, wenn ein Druck wirklich mehrere Filamente oder Düsen nutzt
+  (bzw. im Smooth-Timelapse-Modus). Umfallende Türme können den gesamten Druck
+  gefährden.
 preset:
   type: process
   values:

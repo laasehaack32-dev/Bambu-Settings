@@ -9,18 +9,31 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [supports, surface-quality, overhangs, beginner]
 explanation: |
-  Normale Stützen bauen einen dichten Block unter jeden Überhang. Baumstützen
-  wachsen als dünne Äste von der Platte und berühren das Modell nur an den
-  Überhängen. Das bedeutet viel weniger Kontaktspuren, weniger Material und viel
-  leichteres Entfernen, besonders bei Figuren und organischen Modellen.
+  Normal Supports projizieren jede überhängende Fläche senkrecht nach unten und
+  füllen das Volumen mit einem Gittermuster. Kontakt- und Volumenanteil sind hoch,
+  das Entfernen hinterlässt großflächige Spuren. Tree Supports erzeugen dagegen
+  ein verzweigtes Netzwerk: Von den Kontaktpunkten an der Überhangfläche aus
+  werden Äste nach unten geführt, die sich unter dem maximalen "Branch angle"
+  (H2D-Preset 45°) vereinen und als wenige Stämme auf der Platte oder dem Modell
+  stehen. Kollisionen mit dem Modell werden durch den "Support/object xy distance"
+  (0,35 mm) vermieden.
 
-  Der Top Z distance (Abstand zwischen Stütze und Modell) bestimmt, wie sauber sie
-  sich lösen: 0,2 mm ist bei 0,2-mm-Schichten ein guter Kompromiss für PLA und
-  PETG. Kleinere Abstände ergeben glattere Unterseiten, haften aber stärker.
+  Für die Oberflächenqualität entscheidend sind die Kontaktparameter: "Top Z
+  distance" (`support_top_z_distance`, 0,2 mm) ist der vertikale Spalt zwischen
+  Interface und Modell. Er sollte ein ganzzahliges Vielfaches der Layerhöhe sein,
+  sonst rundet der Slicer. "Top interface layers" (2) bilden eine dichte
+  Kontaktfläche, auf der die Überhangfläche liegt. Ein größerer Z-Abstand lässt
+  die Stütze leichter brechen, die Unterseite hängt aber stärker durch; ein
+  kleinerer ergibt eine glattere Unterseite mit höherer Haftung.
+
+  tree(auto) erkennt Überhänge ab dem "Threshold angle" (30°) automatisch;
+  tree(manual) nutzt nur gemalte Bereiche. Bei Figuren und organischen Formen sind
+  Bäume fast immer die bessere Wahl.
 tradeoffs: |
-  Bei großen flachen Überhängen (z. B. die Unterseite eines Deckels) ergeben
-  normale Stützen oft eine ebenere Unterseite. Stützen müssen zuerst aktiviert
-  werden ("Enable support"); der Typ spielt nur dann eine Rolle.
+  Für große, ebene Überhänge (Deckel, Brücken über weite Spannweiten) liefert ein
+  dichtes Normal-Support-Interface eine ebenere Unterseite. Tree Supports sind
+  rechenintensiver beim Slicen und auf hohen Modellen weniger stabil. Supports
+  müssen zusätzlich mit "Enable support" eingeschaltet sein.
 preset:
   type: process
   values:

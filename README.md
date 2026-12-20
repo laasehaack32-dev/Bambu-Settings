@@ -8,6 +8,8 @@ was hineinkommt.**
   Menüpfad (z. B. `Process > Quality > Seam > Seam position`). So findest du es in
   Bambu Studio sofort wieder.
 - **Deutsch** sind die Erklärungen: Kurzbeschreibung, warum es hilft, Nachteile.
+  Die Erklärungen sind bewusst technisch und detailliert: Wirkmechanismus, konkrete
+  Werte und Keys, Wechselwirkungen mit anderen Settings und Tuning-Hinweise.
 
 Daraus entstehen:
 

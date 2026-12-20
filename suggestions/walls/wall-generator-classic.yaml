@@ -9,21 +9,37 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, fine-detail, default]
 explanation: |
-  Classic druckt jede Wand mit konstanter Linienbreite. Jede Wand ist eine
-  geschlossene Schleife mit genau einer Naht pro Schicht, das ergibt sehr
-  gleichmäßige, saubere Oberflächen.
+  Classic erzeugt Perimeter durch wiederholtes Offsetten der Kontur um eine feste
+  Linienbreite (beim H2D 0,42 mm außen, 0,45 mm innen bei 0,4er Düse). Jeder
+  Perimeter ist eine geschlossene Polylinie mit konstanter Extrusionsbreite und
+  genau einem Start-/Endpunkt pro Layer. Konstante Breite bedeutet konstanten
+  volumetrischen Fluss bei konstanter Geschwindigkeit, was die gleichmäßigste
+  Oberflächenstruktur ergibt. Nachteil: Bereiche, in die keine ganze Linienbreite
+  mehr passt, fallen weg oder werden über "Detect thin wall" bzw. Gap Fill mit
+  separaten Pfaden gefüllt, die zu Überlappungen führen können.
 
-  Arachne variiert die Linienbreite, um schmale Bereiche zu füllen. Dadurch kann
-  es kleine Schrift, dünne Stege und spitze Details drucken, die Classic einfach
-  weglassen würde. Seine Wandpfade können aber in mehrere Stücke zerfallen, was
-  zusätzliche Nähte erzeugt und die Oberfläche ungleichmäßiger machen kann.
+  Arachne (aus Cura übernommen) berechnet die Wände über eine Medial-Axis-
+  Transformation (Skelett der Kontur) und variiert die Linienbreite
+  kontinuierlich, um schmale Bereiche exakt zu füllen. Steuerparameter: "Wall
+  transition length" und "Wall transition angle" legen fest, wie Übergänge
+  zwischen unterschiedlichen Wandanzahlen gebaut werden; "Wall distribution count"
+  bestimmt, wie viele Wände (von innen gezählt) ihre Breite anpassen dürfen;
+  "Minimum wall width" und "Minimum feature size" setzen die Untergrenzen. Dadurch
+  werden feine Schrift, dünne Rippen und spitze Geometrie gedruckt, die bei
+  Classic verschwinden.
 
-  Faustregel: Classic für alles, bei dem die Optik zählt. Nur auf Arachne wechseln
-  (bei Bedarf pro Objekt), wenn in der Slicer-Vorschau Details fehlen.
+  Der Preis: Arachne-Pfade sind häufig nicht geschlossen, sondern zerfallen in
+  mehrere offene Segmente. Jedes Segment hat eigene Start-/Endpunkte, also
+  zusätzliche Mini-Nähte, und die variable Breite erzeugt lokale Flussänderungen,
+  die Pressure Advance nicht perfekt ausgleicht. Auf großen glatten Flächen sieht
+  man das als leichte Unruhe. Deshalb verwenden die H2D-System-Presets Classic.
+  Empfehlung: Classic global, Arachne per Objekt (Rechtsklick > Add settings >
+  Quality) nur für Teile mit Details unter etwa zwei Linienbreiten.
 tradeoffs: |
-  Classic kann Strukturen verlieren, die dünner als etwa zwei Linienbreiten sind.
-  Arachne behält sie, kann aber zusätzliche Nähte und leichte Breitenunterschiede
-  erzeugen.
+  Classic verliert Strukturen unterhalb etwa 2 x Linienbreite oder füllt sie mit
+  Gap Fill, was überextrudierte Stellen erzeugen kann. Arachne erhält diese
+  Details, bringt aber zusätzliche Nähte und Flussvariationen auf sichtbaren
+  Flächen.
 preset:
   type: process
   values:

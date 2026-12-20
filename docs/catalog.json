@@ -101,7 +101,7 @@
     {
       "bambu_default": "Off",
       "category": "stringing",
-      "explanation": "Wenn die Düse von einer Stelle zur nächsten fährt, nimmt sie normalerweise den\nkürzesten Weg, auch quer über eine Außenwand. Plastik, das dabei aus der Düse\ntropft, oder die Düsenspitze selbst hinterlassen kleine Pickel, Blobs oder feine\nFäden außen am Teil.\n\nMit \"Avoid crossing wall\" wird die Leerfahrt um die Wände herum (innerhalb des\nTeils) geführt, solange der Umweg nicht zu lang ist. Das hilft besonders bei\nPETG und TPU, die stärker nachtropfen, und bei Teilen mit mehreren getrennten\nInseln pro Schicht.\n",
+      "explanation": "Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und\nnächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse\ndie bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann\nArtefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone\netwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die\nDüsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.\nErgebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.\n\nMit \"Avoid crossing wall\" (Key `reduce_crossing_wall`) berechnet Bambu Studio\neinen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht\nschneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er\nunsichtbar bleibt. \"Avoid crossing wall - Max detour length\" begrenzt den Umweg,\nabsolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine\nBegrenzung (H2D-Standard). Mit \"Includes support\" werden auch Stützstrukturen\numfahren.\n\nDer Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem\nNachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen\nLeerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt\nsie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die\nÜberfahrt ganz.\n",
       "id": "avoid-crossing-walls",
       "location": "Process > Quality > Advanced > Avoid crossing wall",
       "materials": [
@@ -133,7 +133,7 @@
         "beginner"
       ],
       "title": "Avoid crossing wall",
-      "tradeoffs": "Etwas längere Fahrwege und Druckzeit. \"Max detour length\" begrenzt, wie weit der\nSlicer einen Umweg fahren darf.\n",
+      "tradeoffs": "Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während\nder Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen\nInseln kann der Umweg spürbar werden, dann \"Max detour length\" z. B. auf 200 %\nsetzen. Etwas längere Slicing-Zeit.\n",
       "updated": "2026-12-20"
     }
   ],

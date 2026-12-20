@@ -9,27 +9,31 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, seam, beginner]
 explanation: |
-  Jede geschlossene Wandschleife muss irgendwo anfangen und enden. An dieser
-  Stelle entsteht eine kleine Erhebung oder Kerbe: die Naht. Bambu Studio bietet
-  vier Varianten:
+  Jede geschlossene Perimeterschleife hat einen Start- und Endpunkt. Am Start baut
+  sich der Düsendruck erst auf (leichte Unterextrusion bzw. Lücke), am Ende läuft
+  durch den Restdruck noch Material nach (Überextrusion bzw. Blob). Dazu kommen
+  Retraction und Wipe am Schleifenende. Diese Stelle ist die Naht, und sie ist bei
+  jeder Strategie physikalisch vorhanden. Die Frage ist nur, wo sie liegt.
 
-  Aligned legt die Nähte übereinander in eine gerade senkrechte Linie. Die Naht
-  ist sichtbar, aber ordentlich. Back macht dasselbe, legt die Linie aber immer
-  auf die Seite, die zur Rückseite der Druckplatte zeigt. Das ist ideal für
-  Figuren und Deko-Teile mit einer "Vorderseite". Nearest nimmt den
-  nächstgelegenen Punkt (schnell, aber die Naht ist verstreut), und Random
-  verteilt die Nähte über die ganze Oberfläche. Dann sieht man keine Linie, aber
-  die Oberfläche wird leicht rau und pickelig.
+  Aligned (`aligned`, H2D-Standard) richtet die Nähte layerübergreifend zu einer
+  möglichst geraden vertikalen Linie aus und bevorzugt konkave Ecken, wo die Naht
+  geometrisch versteckt ist. Back (`back`) erzwingt die Platzierung auf der Seite
+  mit größtem Y-Wert, also zur Rückseite der Platte. Nearest wählt pro Layer den
+  Punkt mit kürzester Leerfahrt, was die Naht zufällig verteilt aussehen lässt,
+  aber Druckzeit spart. Random verteilt die Startpunkte bewusst; die Fehlstellen
+  werden über die ganze Fläche "verschmiert", was eine leicht pickelige, aber
+  linienfreie Oberfläche ergibt.
 
-  Für den saubersten Look: Back wählen und das Teil so auf der Platte drehen, dass
-  seine Rückseite nach hinten zeigt. Für volle Kontrolle kannst du die Naht auch
-  mit dem Seam-Painting-Werkzeug auf eine scharfe Kante oder in eine Ecke malen,
-  dort ist sie kaum zu sehen.
+  Für Deko-Teile mit klarer Schauseite: Back und das Modell so drehen, dass die
+  Schauseite nach vorne (-Y) zeigt. Für exakte Kontrolle Seam Painting auf eine
+  Kante oder in eine Innenecke legen. Zusätzlich "Seam placement away from
+  overhangs" aktivieren, damit die Naht nicht auf Überhängen landet, wo der
+  Startblob schlecht gestützt ist.
 tradeoffs: |
-  Bei Back und Aligned ist die Naht eine sichtbare Linie statt versteckt; Random
-  versteckt die Linie, macht aber die ganze Oberfläche rauer. Nähte an scharfen
-  Ecken sieht man viel weniger als auf glatten runden Flächen (siehe Scarf joint
-  seam).
+  Aligned und Back erzeugen eine durchgehende sichtbare Linie, auf runden Flächen
+  deutlicher als an Ecken. Random vermeidet die Linie, verschlechtert aber die
+  gesamte Oberflächengüte und kann leicht Fäden erzeugen. Back kann auf glatten
+  Zylindern eine sichtbare Naht erzwingen, wo Aligned eine Ecke gefunden hätte.
 preset:
   type: process
   values:

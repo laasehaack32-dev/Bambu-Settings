@@ -11,18 +11,32 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [example, stringing, surface-quality, beginner]
 explanation: |
-  Wenn die Düse von einer Stelle zur nächsten fährt, nimmt sie normalerweise den
-  kürzesten Weg, auch quer über eine Außenwand. Plastik, das dabei aus der Düse
-  tropft, oder die Düsenspitze selbst hinterlassen kleine Pickel, Blobs oder feine
-  Fäden außen am Teil.
+  Standardmäßig plant der Slicer Leerfahrten als Gerade zwischen Endpunkt und
+  nächstem Startpunkt. Kreuzt diese Gerade eine Perimeterkontur, passiert die Düse
+  die bereits gedruckte Außenwand in geringer Höhe. Zwei Effekte erzeugen dann
+  Artefakte: Erstens tritt trotz Retraction durch den Restdruck in der Schmelzzone
+  etwas Material aus (Oozing), das an der Wand abgestreift wird. Zweitens kann die
+  Düsenspitze die noch warme Wand berühren und eine Kerbe oder einen Grat ziehen.
+  Ergebnis sind Pickel, Fäden und matte Streifen genau auf den sichtbaren Flächen.
 
-  Mit "Avoid crossing wall" wird die Leerfahrt um die Wände herum (innerhalb des
-  Teils) geführt, solange der Umweg nicht zu lang ist. Das hilft besonders bei
-  PETG und TPU, die stärker nachtropfen, und bei Teilen mit mehreren getrennten
-  Inseln pro Schicht.
+  Mit "Avoid crossing wall" (Key `reduce_crossing_wall`) berechnet Bambu Studio
+  einen Pfad innerhalb der Kontur bzw. entlang ihr, der die Außenwand nicht
+  schneidet. Materialaustritt landet dadurch im Inneren des Teils (Infill), wo er
+  unsichtbar bleibt. "Avoid crossing wall - Max detour length" begrenzt den Umweg,
+  absolut in mm oder relativ in % der direkten Strecke. 0 bedeutet keine
+  Begrenzung (H2D-Standard). Mit "Includes support" werden auch Stützstrukturen
+  umfahren.
+
+  Der Effekt ist am größten bei Materialien mit niedriger Viskosität bzw. starkem
+  Nachlaufen (PETG, TPU) und bei Modellen mit vielen Inseln pro Layer, also vielen
+  Leerfahrten über Außenkonturen hinweg. Es ergänzt Retraction und Z-Hop, ersetzt
+  sie aber nicht: Z-Hop hebt die Düse an, Avoid crossing wall vermeidet die
+  Überfahrt ganz.
 tradeoffs: |
-  Etwas längere Fahrwege und Druckzeit. "Max detour length" begrenzt, wie weit der
-  Slicer einen Umweg fahren darf.
+  Längere Fahrwege, damit mehr Druckzeit und mehr Gelegenheit zum Oozing während
+  der Fahrt (das dann aber innen landet). Bei sehr großen Modellen mit vielen
+  Inseln kann der Umweg spürbar werden, dann "Max detour length" z. B. auf 200 %
+  setzen. Etwas längere Slicing-Zeit.
 preset:
   type: process
   values:

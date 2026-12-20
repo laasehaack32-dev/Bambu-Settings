@@ -9,18 +9,29 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA, TPU]
 tags: [surface-quality, top-surface, default, beginner]
 explanation: |
-  Beim einfachen Rectilinear-Muster (Zickzack) werden benachbarte obere Linien in
-  wechselnder Richtung und in springender Reihenfolge gedruckt. Manche Linien
-  überlappen ihre Nachbarn deshalb unterschiedlich. Im Licht sieht man das als
-  fleckigen, ungleichmäßigen Glanz.
+  Bei Rectilinear werden die Top-Linien als Zickzack gelegt, und die Reihenfolge,
+  in der benachbarte Linienzüge gedruckt werden, hängt von der Pfadoptimierung ab.
+  Dadurch wird eine Linie mal an eine bereits erstarrte, mal an eine noch fehlende
+  Nachbarlinie gelegt. Die Überlappung und damit das Mikroprofil der Oberfläche
+  variieren zwischen Bereichen, was unter Streiflicht als fleckiger
+  Glanzunterschied sichtbar wird.
 
-  Monotone Muster drucken nebeneinanderliegende Linien immer in einem Zug, sodass
-  jede Linie gleich an ihre Nachbarin gelegt wird. Die Oberseite sieht überall
-  gleich matt oder glänzend aus. Monotonic line ist bereits der Bambu-Standard.
-  Behalte es und kombiniere es mit Ironing für das glatteste Ergebnis.
+  Monotone Muster erzwingen, dass benachbarte Linien immer in derselben Richtung
+  fortschreitend gedruckt werden: Jede neue Linie wird an eine bereits vorhandene
+  Linie gelegt, nie in eine Lücke zwischen zwei bestehenden. Dadurch ist die
+  Überlappung über die gesamte Fläche konstant. "Monotonic" (`monotonic`) behält
+  das Zickzack, "Monotonic line" (`monotonicline`, H2D-Standard) verbindet die
+  Linien zusätzlich nicht über Kontur-Umläufe, was an Rändern sauberere Abschlüsse
+  ergibt. "Global monotonic line" führt die monotone Richtung auch über getrennte
+  Inseln hinweg.
+
+  Zusammen mit Ironing liefert Monotonic line die gleichmäßigsten Top-Flächen.
+  Auch "Top surface density" und "Top solid infill flow ratio" wirken auf das
+  Ergebnis: Ein leicht reduzierter Top-Fluss (z. B. 0,95) kann bei glänzenden
+  Filamenten Wülste an Linienrändern verringern.
 tradeoffs: |
-  Etwas mehr Fahrwege als Rectilinear; der Unterschied in der Druckzeit ist
-  winzig.
+  Etwas mehr Leerfahrten als Rectilinear, weil die Reihenfolge erzwungen ist. Der
+  Zeitunterschied liegt typischerweise im Bereich weniger Sekunden pro Top-Layer.
 preset:
   type: process
   values:

@@ -9,24 +9,33 @@ printer: "Bambu Lab H2D"
 materials: [PLA, PETG, ABS, ASA]
 tags: [surface-quality, dimensional-accuracy, advanced]
 explanation: |
-  Die Reihenfolge, in der die Wandschleifen gedruckt werden, verändert, wie die
-  Außenseite aussieht.
+  Die Perimeterreihenfolge (`wall_sequence`) bestimmt, gegen welche Struktur die
+  Außenwand gelegt wird, und damit Maßhaltigkeit, Oberfläche und
+  Überhangverhalten.
 
-  Inner/outer (Standard) druckt zuerst die Innenwände und dann die Außenwand
-  daran. Das ist gut für Überhänge, aber die Außenwand wird leicht nach außen
-  gedrückt. Dadurch können sich die inneren Nähte abzeichnen und Teile werden
-  etwas zu groß.
+  Inner/outer (Standard): Innenwände zuerst, Außenwand zuletzt. Die Außenwand wird
+  seitlich an die bereits erstarrte Innenwand gelegt, was bei Überhängen hilft,
+  weil die Außenlinie seitlich Halt hat. Die Extrusion der Außenwand wird dabei
+  aber gegen eine feste Struktur gequetscht. Überschüssiges Material weicht nach
+  außen aus, das Teil wird leicht übermaßig, und Unregelmäßigkeiten der Innenwände
+  (z. B. deren Nähte oder Anfahrpunkte) drücken sich nach außen durch.
 
-  Outer/inner druckt die Außenwand zuerst ins Leere. Das gibt die genauesten
-  Außenmaße, schadet aber Überhängen.
+  Outer/inner: Außenwand zuerst, frei stehend auf dem Layer darunter. Die
+  Außenkontur wird nicht verdrängt und ist am maßhaltigsten, Innenwände werden
+  anschließend nach innen angelegt. Bei Überhängen fehlt aber der seitliche Halt,
+  die Außenlinie hängt stärker durch.
 
-  Inner-outer-inner ist der Kompromiss: eine Innenwand, dann die Außenwand, dann
-  die restlichen Innenwände. Die Außenwand hat auf einer Seite Halt (gut für
-  Überhänge) und wird nicht von mehreren Innenwänden nach außen gedrückt.
-  Ergebnis: sauberere Oberflächen und bessere Maße. Wirkt erst ab 3 Wänden.
+  Inner-outer-inner (`inner-outer-inner wall`): erst die zweitäußerste Wand, dann
+  die Außenwand, danach die restlichen Innenwände. Die Außenwand hat Halt durch
+  genau eine Wand, wird aber nicht durch mehrere bereits gedruckte Wände nach
+  außen gedrängt. Die übrigen Innenwände werden danach von innen angelegt und
+  übertragen keinen Druck mehr auf die Außenkontur. Ergebnis ist ein guter
+  Kompromiss aus Maßhaltigkeit, Oberflächenqualität und Überhangfähigkeit. Erst ab
+  3 Wandschleifen unterscheidet sich das Verhalten von inner/outer.
 tradeoffs: |
-  Braucht 3 oder mehr Wandschleifen, um etwas zu bewirken. Sehr steile Überhänge
-  können etwas schlechter werden als mit inner/outer.
+  Benötigt `wall_loops` von mindestens 3, sonst identisch mit inner/outer. Bei
+  sehr steilen Überhängen jenseits 60° etwas schlechter als reines inner/outer.
+  Leicht mehr Fahrbewegungen pro Layer.
 preset:
   type: process
   values:
